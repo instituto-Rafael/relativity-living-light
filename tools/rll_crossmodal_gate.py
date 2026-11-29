@@ -7,6 +7,7 @@ This gate must remain effective under Python -O (no assert statements).
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import re
 from collections import Counter
@@ -25,10 +26,60 @@ def require(condition: Any, reason: str) -> None:
         raise ValueError("BLOCKED_CROSSMODAL_CONTRACT:" + reason)
 
 
+def verify_governance_sources(doc: dict[str, Any]) -> None:
+    """Every claimed local governance source must exist and match its pinned blob."""
+    sources = doc.get("governance_sources")
+    pins = doc.get("governance_source_git_blobs")
+    unknowns = doc.get("unresolved_governance_sources")
+    require(isinstance(sources, list) and len(sources) >= 3
+            and all(isinstance(s, str) for s in sources),
+            "GOVERNANCE_SOURCE_LIST")
+    require(isinstance(pins, dict) and set(pins) == set(sources)
+            and len(sources) == len(set(sources)), "GOVERNANCE_PIN_SET")
+    require(isinstance(unknowns, list) and len(unknowns) >= 2,
+            "UNRESOLVED_SOURCE_LEDGER")
+    for path_string in sources:
+        rel = Path(path_string)
+        require(not rel.is_absolute() and ".." not in rel.parts
+                and rel.as_posix() == path_string,
+                "UNSAFE_GOVERNANCE_SOURCE_PATH")
+        location = ROOT / rel
+        require(location.is_file() and not location.is_symlink(),
+                "TOKEN_VAZIO_GOVERNANCE_SOURCE_MISSING:" + path_string)
+        expected = pins[path_string]
+        require(isinstance(expected, str)
+                and re.fullmatch(r"[0-9a-f]{40}", expected),
+                "INVALID_GOVERNANCE_BLOB_PIN:" + path_string)
+        content = location.read_bytes()
+        actual = hashlib.sha1(
+            b"blob " + str(len(content)).encode("ascii") + b"\0" + content
+        ).hexdigest()
+        require(actual == expected, "GOVERNANCE_SOURCE_BLOB_DRIFT:" + path_string)
+    unknown_paths = set()
+    for ref in unknowns:
+        require(isinstance(ref, dict), "INVALID_UNRESOLVED_SOURCE")
+        path_string = ref.get("path")
+        require(isinstance(path_string, str) and path_string not in unknown_paths,
+                "DUPLICATE_OR_INVALID_UNRESOLVED_SOURCE")
+        unknown_paths.add(path_string)
+        rel = Path(path_string)
+        require(not rel.is_absolute() and ".." not in rel.parts
+                and rel.as_posix() == path_string, "UNSAFE_UNRESOLVED_SOURCE_PATH")
+        require(path_string not in sources and not (ROOT / rel).exists(),
+                "UNRESOLVED_SOURCE_MISCLASSIFIED:" + path_string)
+        require(ref.get("state") == "TOKEN_VAZIO_NOT_PRESENT_ON_RLL_LAB"
+                and ref.get("observed_other_branch") == "main"
+                and ref.get("authority_effect") == "NOT_IMPORTED_NOT_EXECUTED"
+                and isinstance(ref.get("other_branch_blob_sha"), str)
+                and re.fullmatch(r"[0-9a-f]{40}", ref["other_branch_blob_sha"]),
+                "INVALID_UNRESOLVED_SOURCE_PROVENANCE:" + path_string)
+
+
 def validate(doc: dict[str, Any]) -> dict[str, int]:
     require(isinstance(doc, dict), "TOPLEVEL_NOT_OBJECT")
     require(doc.get("schema") == SCHEMA, "SCHEMA_MISMATCH")
     require(doc.get("claim_allowed") is False, "CLAIM_PROMOTION")
+    verify_governance_sources(doc)
     gates = doc.get("gates")
     require(isinstance(gates, dict)
             and gates.get("SENSITIVE_DATA") == "FORBIDDEN_IN_PUBLIC_REPO",
