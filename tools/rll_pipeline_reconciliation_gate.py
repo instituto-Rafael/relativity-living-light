@@ -118,6 +118,47 @@ def ancestry_probe(root: Path) -> dict[str, Any]:
             "pairs": results, "remote_fetch_performed": False}
 
 
+def branch_inventory_probe(root: Path) -> dict[str, Any]:
+    """Observe each remote branch's executable workflow/contract snapshot.
+
+    No network, writes, ref creation or implicit promotion; missing refs are None.
+    """
+    branches: list[dict[str, Any]] = []
+    for branch in BRANCHES:
+        ref = "refs/remotes/origin/" + branch
+        commit = git_output(root, "rev-parse", "--verify", ref + "^{commit}")
+        if not commit or not re.fullmatch(r"[0-9a-f]{40}", commit):
+            branches.append({"name": branch, "commit": None,
+                             "workflow_count": None, "contract_count": None,
+                             "state": "TOKEN_VAZIO_REF_NOT_FETCHED"})
+            continue
+        paths_raw = git_output(root, "ls-tree", "-r", "--name-only", commit,
+                               "--", ".github/workflows")
+        if paths_raw is None:
+            branches.append({"name": branch, "commit": commit,
+                             "workflow_count": None, "contract_count": None,
+                             "state": "TOKEN_VAZIO_TREE_NOT_READ"})
+            continue
+        paths = sorted({p for p in paths_raw.splitlines()
+                        if re.fullmatch(r"\.github/workflows/[^/]+\.(?:yml|yaml)", p)})
+        source = git_output(root, "show", commit + ":.github/workflow-contract.yml")
+        try:
+            expected = workflow_contract_sync.read_expected(source) if source is not None else None
+        except ValueError:
+            expected = None
+        state = ("TOKEN_VAZIO_CONTRACT_MISSING_OR_INVALID" if expected is None
+                 else "MATCH" if expected == len(paths) else "DRIFT")
+        branches.append({"name": branch, "commit": commit,
+                         "workflow_count": len(paths), "contract_count": expected,
+                         "state": state,
+                         "workflow_path_sha256": hashlib.sha256(
+                             "\n".join(paths).encode("utf-8")).hexdigest()})
+    return {"branches": branches, "all_contracts_match":
+            all(row["state"] == "MATCH" for row in branches),
+            "scope": "REMOTE_REF_SNAPSHOTS_ONLY", "claim_allowed": False}
+
+
+
 def _needs_as_list(value: Any) -> list[str]:
     if value is None:
         return []
@@ -240,6 +281,9 @@ def evaluate(root: Path) -> tuple[dict[str, Any], bool]:
     except (ValueError, TypeError) as exc:
         residuals.append("TOPOLOGY_GATE_ERROR:" + str(exc))
     branch = ancestry_probe(root)
+    branch_inventory = branch_inventory_probe(root)
+    if not branch_inventory["all_contracts_match"]:
+        risks.append("BRANCH_WORKFLOW_CONTRACT_DRIFT_OR_UNKNOWN_REVIEW_REQUIRED")
     if any(v["state"].startswith("TOKEN_VAZIO") for v in branch["pairs"]):
         risks.append("TOKEN_VAZIO_BRANCH_ANCESTRY_NOT_FETCHED")
     elif any(v["state"] == "DIVERGED" for v in branch["pairs"]):
@@ -256,7 +300,8 @@ def evaluate(root: Path) -> tuple[dict[str, Any], bool]:
         "catalog_sha256": catalog.get("catalog_sha256") if catalog else None,
         "catalog_profiles": profiles,
         "workflow_nodes": nodes, "edges": edges,
-        "branch_ancestry": branch, "sources": hashes,
+        "branch_ancestry": branch, "branch_workflow_inventory": branch_inventory,
+        "sources": hashes,
         "source_set_sha256": hashlib.sha256(material).hexdigest(),
         "blocking_residuals": sorted(set(residuals)),
         "scoped_risks": sorted(set(risks)),
