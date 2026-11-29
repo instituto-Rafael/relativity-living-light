@@ -29,7 +29,9 @@ def validate(doc: dict[str, Any]) -> dict[str, int]:
     require(isinstance(doc, dict), "TOPLEVEL_NOT_OBJECT")
     require(doc.get("schema") == SCHEMA, "SCHEMA_MISMATCH")
     require(doc.get("claim_allowed") is False, "CLAIM_PROMOTION")
-    require(doc.get("gates", {}).get("SENSITIVE_DATA") == "FORBIDDEN_IN_PUBLIC_REPO",
+    gates = doc.get("gates")
+    require(isinstance(gates, dict)
+            and gates.get("SENSITIVE_DATA") == "FORBIDDEN_IN_PUBLIC_REPO",
             "SENSITIVE_DATA_BOUNDARY")
     lanes = doc.get("lanes")
     directions = doc.get("seven_semantic_directions")
