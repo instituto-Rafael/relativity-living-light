@@ -4,9 +4,10 @@ from __future__ import annotations
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from tools.rll_pipeline_reconciliation_gate import (
-    ROOT, ancestry_probe, evaluate, missing_type, verify_job_graph,
+    ROOT, ancestry_probe, branch_inventory_probe, evaluate, missing_type, verify_job_graph,
 )
 
 
@@ -77,6 +78,46 @@ class PipelineReconciliationGateTests(unittest.TestCase):
                             for x in result["pairs"]))
         self.assertTrue(all(x["state"].startswith("TOKEN_VAZIO")
                             for x in result["pairs"]))
+
+    def test_branch_inventory_reports_drift_without_approving_merge(self):
+        sha = "a" * 40
+        def fake_git(_root, *argv):
+            if argv[0] == "rev-parse":
+                return None if "rll/lab" in argv[-1] else sha
+            if argv[0] == "ls-tree":
+                return ".github/workflows/a.yml\n.github/workflows/b.yaml\n.github/workflows/sub/ignored.yml"
+            if argv[0] == "show":
+                return "inventory:\n  active_workflows: 1\n"
+            self.fail("unexpected command " + str(argv))
+        with patch("tools.rll_pipeline_reconciliation_gate.git_output",
+                   side_effect=fake_git):
+            data = branch_inventory_probe(Path("."))
+        assert len(data["branches"]) == 4
+        assert data["all_contracts_match"] is False
+        main = next(b for b in data["branches"] if b["name"] == "main")
+        lab = next(b for b in data["branches"] if b["name"] == "rll/lab")
+        self.assertEqual((main["workflow_count"], main["contract_count"]), (2, 1))
+        self.assertEqual(main["state"], "DRIFT")
+        self.assertIsNone(lab["workflow_count"])
+        self.assertEqual(lab["state"], "TOKEN_VAZIO_REF_NOT_FETCHED")
+        self.assertFalse(data["claim_allowed"])
+
+    def test_branch_inventory_matches_when_all_four_snapshots_are_valid(self):
+        sha = "b" * 40
+        def fake_git(_root, *argv):
+            if argv[0] == "rev-parse":
+                return sha
+            if argv[0] == "ls-tree":
+                return ".github/workflows/one.yml"
+            if argv[0] == "show":
+                return "inventory:\n  active_workflows: 1\n"
+            self.fail("unexpected command " + str(argv))
+        with patch("tools.rll_pipeline_reconciliation_gate.git_output",
+                   side_effect=fake_git):
+            result = branch_inventory_probe(Path("."))
+        self.assertTrue(result["all_contracts_match"])
+        self.assertTrue(all(r["state"] == "MATCH" for r in result["branches"]))
+        self.assertFalse(result["claim_allowed"])
 
     def test_existing_repository_scope_and_claim_boundary(self):
         report, valid = evaluate(ROOT)
