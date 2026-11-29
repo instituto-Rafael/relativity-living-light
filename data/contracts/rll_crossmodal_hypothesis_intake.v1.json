@@ -3,11 +3,12 @@
   "date": "2026-11-29",
   "scope": "Research-intake and literature-routing only: no personal records, no new cosmological theory, no diagnosis and no automated profiling",
   "claim_allowed": false,
-  "source_notice": "User-session concepts and external literature pointers; neither full conversation nor original medical sources fully inspected. References are leads, not evidence for the assertion.",
+  "source_notice": "Governance sources are resolved to exact Git blobs on the rll/lab ancestry. Four related contracts exist only on main and are explicitly unresolved here; source leads are not evidence for hypotheses. The complete private conversation corpus and individual biomedical data were not inspected.",
   "governance_sources": [
+    "AGENTS.md",
     "docs/architecture/30_SEVEN_DIRECTION_SEMANTIC_MATRIX.md",
-    "data/governance/RLL_HUMAN_SOCIETAL_SCIENCE_GATE_V1.json",
-    "data/contracts/rll_cross_domain_falsification_atlas.v1.json"
+    "data/governance/RLL_DATA_USE_PURPOSE_REGISTRY_V1.json",
+    "data/governance/RLL_SECURITY_PRIVACY_RISK_REGISTER_V1.json"
   ],
   "lane_count": 7,
   "lanes": [
@@ -564,6 +565,42 @@
       ],
       "prohibited_promotion": true,
       "clinical_use": false
+    }
+  ],
+  "governance_source_git_blobs": {
+    "AGENTS.md": "dd08bf9d087cb886cd99a3ae2e2a8e79674bfdf6",
+    "docs/architecture/30_SEVEN_DIRECTION_SEMANTIC_MATRIX.md": "52fdd9caf63d3da6b81b11f416112417fb3d061e",
+    "data/governance/RLL_DATA_USE_PURPOSE_REGISTRY_V1.json": "97a1717de1b02c0432220de5404aed980175ec66",
+    "data/governance/RLL_SECURITY_PRIVACY_RISK_REGISTER_V1.json": "33c7c6cae7fa55b0b6f93ff7ed30dd93b5991a4f"
+  },
+  "unresolved_governance_sources": [
+    {
+      "path": "data/governance/RLL_HUMAN_SOCIETAL_SCIENCE_GATE_V1.json",
+      "state": "TOKEN_VAZIO_NOT_PRESENT_ON_RLL_LAB",
+      "observed_other_branch": "main",
+      "other_branch_blob_sha": "66f2409668a90ee715878d5954ff97b688630b4a",
+      "authority_effect": "NOT_IMPORTED_NOT_EXECUTED"
+    },
+    {
+      "path": "data/contracts/rll_cross_domain_falsification_atlas.v1.json",
+      "state": "TOKEN_VAZIO_NOT_PRESENT_ON_RLL_LAB",
+      "observed_other_branch": "main",
+      "other_branch_blob_sha": "0e7f102f90f96baac6418caf36ad1132e21da691",
+      "authority_effect": "NOT_IMPORTED_NOT_EXECUTED"
+    },
+    {
+      "path": "data/contracts/rll_multilingual_semantic_compression_trial.v1.json",
+      "state": "TOKEN_VAZIO_NOT_PRESENT_ON_RLL_LAB",
+      "observed_other_branch": "main",
+      "other_branch_blob_sha": "b26fadf91ee5dbed4e942e6515c06ffdebbd22e3",
+      "authority_effect": "NOT_IMPORTED_NOT_EXECUTED"
+    },
+    {
+      "path": "PapersPub/09_language_entropy_formalism/data/TRANSFILAMENT_FEEDBACK_SCHEMA_V1.json",
+      "state": "TOKEN_VAZIO_NOT_PRESENT_ON_RLL_LAB",
+      "observed_other_branch": "main",
+      "other_branch_blob_sha": "0c92e4b951a4f725aea7628e90255539e0fa1c27",
+      "authority_effect": "NOT_IMPORTED_NOT_EXECUTED"
     }
   ]
 }
