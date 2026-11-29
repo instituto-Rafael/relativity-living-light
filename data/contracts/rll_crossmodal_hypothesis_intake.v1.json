@@ -1,0 +1,569 @@
+{
+  "schema": "rll.crossmodal.hypothesis_intake.v1",
+  "date": "2026-11-29",
+  "scope": "Research-intake and literature-routing only: no personal records, no new cosmological theory, no diagnosis and no automated profiling",
+  "claim_allowed": false,
+  "source_notice": "User-session concepts and external literature pointers; neither full conversation nor original medical sources fully inspected. References are leads, not evidence for the assertion.",
+  "governance_sources": [
+    "docs/architecture/30_SEVEN_DIRECTION_SEMANTIC_MATRIX.md",
+    "data/governance/RLL_HUMAN_SOCIETAL_SCIENCE_GATE_V1.json",
+    "data/contracts/rll_cross_domain_falsification_atlas.v1.json"
+  ],
+  "lane_count": 7,
+  "lanes": [
+    {
+      "id": "L1",
+      "slug": "FONOLOGIA_E_TRADUCAO",
+      "description": "Linguagem, fonética, informação, compressão",
+      "mode": "PARALLEL_INDEPENDENT_NO_CAUSAL_TRANSFER",
+      "feedback_states": [
+        "ALIMENTACAO",
+        "RETROALIMENTACAO",
+        "BLOQUEADO"
+      ],
+      "claim_allowed": false
+    },
+    {
+      "id": "L2",
+      "slug": "LIBRAS_E_MULTIMODAL",
+      "description": "Libras, surdez, expressões gramaticais e afetivas",
+      "mode": "PARALLEL_INDEPENDENT_NO_CAUSAL_TRANSFER",
+      "feedback_states": [
+        "ALIMENTACAO",
+        "RETROALIMENTACAO",
+        "BLOQUEADO"
+      ],
+      "claim_allowed": false
+    },
+    {
+      "id": "L3",
+      "slug": "GESTOS_E_INFERENCIA",
+      "description": "Observação corporal, direção do olhar e validade inferencial",
+      "mode": "PARALLEL_INDEPENDENT_NO_CAUSAL_TRANSFER",
+      "feedback_states": [
+        "ALIMENTACAO",
+        "RETROALIMENTACAO",
+        "BLOQUEADO"
+      ],
+      "claim_allowed": false
+    },
+    {
+      "id": "L4",
+      "slug": "PROTEOMICA_E_EXAMES",
+      "description": "Biomarcadores sanguíneos e proveniência laboratorial",
+      "mode": "PARALLEL_INDEPENDENT_NO_CAUSAL_TRANSFER",
+      "feedback_states": [
+        "ALIMENTACAO",
+        "RETROALIMENTACAO",
+        "BLOQUEADO"
+      ],
+      "claim_allowed": false
+    },
+    {
+      "id": "L5",
+      "slug": "HOMEOSTASE_E_ADAPTACAO",
+      "description": "Energia, treinamento, imunidade e adaptação",
+      "mode": "PARALLEL_INDEPENDENT_NO_CAUSAL_TRANSFER",
+      "feedback_states": [
+        "ALIMENTACAO",
+        "RETROALIMENTACAO",
+        "BLOQUEADO"
+      ],
+      "claim_allowed": false
+    },
+    {
+      "id": "L6",
+      "slug": "SOCIAL_E_EMOCAO",
+      "description": "Redes, proximidade, sincronização e cognição",
+      "mode": "PARALLEL_INDEPENDENT_NO_CAUSAL_TRANSFER",
+      "feedback_states": [
+        "ALIMENTACAO",
+        "RETROALIMENTACAO",
+        "BLOQUEADO"
+      ],
+      "claim_allowed": false
+    },
+    {
+      "id": "L7",
+      "slug": "RLL_EPISTEMOLOGIA",
+      "description": "Fronteiras entre modelos físicos, biológicos e hipóteses",
+      "mode": "PARALLEL_INDEPENDENT_NO_CAUSAL_TRANSFER",
+      "feedback_states": [
+        "ALIMENTACAO",
+        "RETROALIMENTACAO",
+        "BLOQUEADO"
+      ],
+      "claim_allowed": false
+    }
+  ],
+  "seven_semantic_directions": [
+    "D1_RAW_SYMBOLS",
+    "D2_ENTITY_DOMAIN_UNITS",
+    "D3_CONVERGENCE",
+    "D4_ANTAGONISM",
+    "D5_CAUSAL_TIME",
+    "D6_EVIDENCE_GAP",
+    "D7_GOVERNANCE"
+  ],
+  "negative_controls": [
+    "EYE_DIRECTION_NOT_LIE_DETECTOR",
+    "GESTURE_NOT_DIAGNOSIS",
+    "SIGN_FACIAL_GRAMMAR_NOT_EMOTION_ONLY",
+    "PROTEIN_STRUCTURE_NOT_BIOMARKER_VALIDATION",
+    "COSMOLOGY_NOT_CLINICAL_AUTHORITY",
+    "ABSENT_NOT_ZERO",
+    "CI_NOT_PHYSICAL_EXECUTION"
+  ],
+  "gates": {
+    "SOURCE": "PARTIAL",
+    "AUTHORITY": "RLL_GOVERNED",
+    "DATA_ACCESS": "TOKEN_VAZIO_AUTHORIZED_COHORT",
+    "TARGET": "research_intake_only",
+    "EXECUTION": "NOT_RUN",
+    "EVIDENCE": "LITERATURE_DISCOVERY_ONLY",
+    "ROLLBACK": "revert feature branch PR, leave original canon intact",
+    "SENSITIVE_DATA": "FORBIDDEN_IN_PUBLIC_REPO"
+  },
+  "hypotheses": [
+    {
+      "id": "CX-001",
+      "lane": "L1",
+      "assertion_to_test": "Português brasileiro é universalmente mais musical que inglês",
+      "measurement": "prosódia F0, duração, variedades e julgamento cego",
+      "falsifier": "controle por sotaque, sexo vocal e experiência do ouvinte",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://doi.org/10.1126/sciadv.aaw2594",
+        "https://scispace.com/papers/nonmanuals-their-grammatical-and-prosodic-roles-5ab45iwysd"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-002",
+      "lane": "L1",
+      "assertion_to_test": "Inglês é mais fácil para belting que português brasileiro em qualquer contexto",
+      "measurement": "contagem fricativas e oclusivas em performances emparelhadas",
+      "falsifier": "contraexemplo em gênero ou cantor pareado",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://doi.org/10.1126/sciadv.aaw2594",
+        "https://scispace.com/papers/nonmanuals-their-grammatical-and-prosodic-roles-5ab45iwysd"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-003",
+      "lane": "L1",
+      "assertion_to_test": "Todos os idiomas transferem uma taxa constante de informação oral",
+      "measurement": "bits/s de línguas e tarefas controladas",
+      "falsifier": "variância entre línguas e condições significativa",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://doi.org/10.1126/sciadv.aaw2594",
+        "https://scispace.com/papers/nonmanuals-their-grammatical-and-prosodic-roles-5ab45iwysd"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-004",
+      "lane": "L1",
+      "assertion_to_test": "Comprimir bytes preserva automaticamente intenção e prosódia",
+      "measurement": "bytes, âncoras factuais, pragmática e áudio antes/depois",
+      "falsifier": "igual taxa com interpretação discrepante",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://doi.org/10.1126/sciadv.aaw2594",
+        "https://scispace.com/papers/nonmanuals-their-grammatical-and-prosodic-roles-5ab45iwysd"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-005",
+      "lane": "L2",
+      "assertion_to_test": "Expressão facial em Libras é somente emoção",
+      "measurement": "anotação independente de sintaxe e afeto em vídeos consentidos",
+      "falsifier": "marcador facial gramatical com afeto constante",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/nonmanuals-their-grammatical-and-prosodic-roles-5ab45iwysd",
+        "https://scispace.com/papers/eyebrow-position-in-grammatical-and-emotional-expressions-in-4zmgdpse84",
+        "https://www.alphaxiv.org/abs/2406.06648"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-006",
+      "lane": "L2",
+      "assertion_to_test": "Pessoas surdas são necessariamente não falantes e todas usam Libras",
+      "measurement": "autodescrição, experiência linguística e modalidade",
+      "falsifier": "casos documentados fora da equivalência",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/nonmanuals-their-grammatical-and-prosodic-roles-5ab45iwysd",
+        "https://scispace.com/papers/eyebrow-position-in-grammatical-and-emotional-expressions-in-4zmgdpse84",
+        "https://www.alphaxiv.org/abs/2406.06648"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-007",
+      "lane": "L2",
+      "assertion_to_test": "Tradução Libras-texto preserva todos os canais simultâneos",
+      "measurement": "anotações manuais e não manuais, inteligibilidade",
+      "falsifier": "perda semântica por omissão de canais",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/nonmanuals-their-grammatical-and-prosodic-roles-5ab45iwysd",
+        "https://scispace.com/papers/eyebrow-position-in-grammatical-and-emotional-expressions-in-4zmgdpse84",
+        "https://www.alphaxiv.org/abs/2406.06648"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-008",
+      "lane": "L2",
+      "assertion_to_test": "Aprendizagem precoce de língua de sinais não afeta compreensão gramatical",
+      "measurement": "coorte por idade de acesso e repertório",
+      "falsifier": "efeito corrigido por contexto e experiência",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/nonmanuals-their-grammatical-and-prosodic-roles-5ab45iwysd",
+        "https://scispace.com/papers/eyebrow-position-in-grammatical-and-emotional-expressions-in-4zmgdpse84",
+        "https://www.alphaxiv.org/abs/2406.06648"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-009",
+      "lane": "L3",
+      "assertion_to_test": "Olhar para um quadrante identifica mentira",
+      "measurement": "eyetracking e tarefa com verdade conhecida, pré-registro",
+      "falsifier": "acurácia em teste externo no acaso",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/the-eyes-don-t-have-it-lie-detection-and-neuro-linguistic-1f8744w6ia",
+        "https://scispace.com/papers/the-direction-of-deception-neuro-linguistic-programming-as-a-1vy5p8dwty"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-010",
+      "lane": "L3",
+      "assertion_to_test": "Cruzar braços indica defesa independentemente do contexto",
+      "measurement": "vídeo anotado, tarefa, conforto, temperatura e postura",
+      "falsifier": "mesmo gesto com significados divergentes",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/the-eyes-don-t-have-it-lie-detection-and-neuro-linguistic-1f8744w6ia",
+        "https://scispace.com/papers/the-direction-of-deception-neuro-linguistic-programming-as-a-1vy5p8dwty"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-011",
+      "lane": "L3",
+      "assertion_to_test": "Um gesto isolado identifica doença, caráter ou crença",
+      "measurement": "medição independente, avaliação clínica/psicométrica",
+      "falsifier": "erros e vieses entre contextos",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/the-eyes-don-t-have-it-lie-detection-and-neuro-linguistic-1f8744w6ia",
+        "https://scispace.com/papers/the-direction-of-deception-neuro-linguistic-programming-as-a-1vy5p8dwty"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-012",
+      "lane": "L3",
+      "assertion_to_test": "O modelo de 7/38/55 se aplica universalmente a toda comunicação",
+      "measurement": "desenho original, replicação com tarefas variadas",
+      "falsifier": "diferentes proporções por tarefa",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/the-eyes-don-t-have-it-lie-detection-and-neuro-linguistic-1f8744w6ia",
+        "https://scispace.com/papers/the-direction-of-deception-neuro-linguistic-programming-as-a-1vy5p8dwty"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-013",
+      "lane": "L4",
+      "assertion_to_test": "Um biomarcador plasmático permite diagnóstico psiquiátrico individual confiável",
+      "measurement": "medição clínica validada, sensibilidade, especificidade, calibração externa",
+      "falsifier": "queda de calibração em coorte externa",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/systematic-review-and-meta-analysis-of-mass-spectrometry-199mr37q",
+        "https://scispace.com/papers/merits-and-challenges-of-plasma-proteomics-on-association-64vw5iunonyb"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-014",
+      "lane": "L4",
+      "assertion_to_test": "Variáveis de coleta e medicamentos não afetam proteômica",
+      "measurement": "horários, lote, manuseio, medicamentos e idade",
+      "falsifier": "efeito de batch ou confundimento residual",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/systematic-review-and-meta-analysis-of-mass-spectrometry-199mr37q",
+        "https://scispace.com/papers/merits-and-challenges-of-plasma-proteomics-on-association-64vw5iunonyb"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-015",
+      "lane": "L4",
+      "assertion_to_test": "Marcadores sanguíneos e comportamento são causalmente ligados por correlação",
+      "measurement": "coorte temporal, DAG, controles negativos e intervenção",
+      "falsifier": "associação desaparece com desenho causal",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/systematic-review-and-meta-analysis-of-mass-spectrometry-199mr37q",
+        "https://scispace.com/papers/merits-and-challenges-of-plasma-proteomics-on-association-64vw5iunonyb"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-016",
+      "lane": "L4",
+      "assertion_to_test": "Proteína prevista por modelagem molecular é equivalente a biomarcador clínico",
+      "measurement": "sequência/estrutura, ensaio de laboratório e validação independente",
+      "falsifier": "divergência estrutura vs ensaio clínico",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/systematic-review-and-meta-analysis-of-mass-spectrometry-199mr37q",
+        "https://scispace.com/papers/merits-and-challenges-of-plasma-proteomics-on-association-64vw5iunonyb"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-017",
+      "lane": "L5",
+      "assertion_to_test": "Homeostase exige que energia seja constante no tempo",
+      "measurement": "séries de ATP, glicemia, ritmos e variáveis lentas",
+      "falsifier": "oscilações com estabilidade agregada",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/34364741/"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-018",
+      "lane": "L5",
+      "assertion_to_test": "Treino ou uso cria ilimitadamente novos neurônios",
+      "measurement": "imagens longitudinais e medidas funcionais independentes",
+      "falsifier": "ganho funcional sem contagem neuronal",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/34364741/"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-019",
+      "lane": "L5",
+      "assertion_to_test": "Todo ciclo de perda e ganho de peso produz hipercompensação adiposa",
+      "measurement": "massa gorda/magra, energia, intervalo e controles",
+      "falsifier": "coorte sem overshoot após recuperação",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/34364741/"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-020",
+      "lane": "L5",
+      "assertion_to_test": "Fungos melanizados sob radiação obtêm todo ATP da radiação",
+      "measurement": "isótopos, respiração, nutrientes, energia comparada",
+      "falsifier": "crescimento que depende dos nutrientes",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/34364741/"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-021",
+      "lane": "L6",
+      "assertion_to_test": "Musicalidade do português causa menor distância interpessoal",
+      "measurement": "F0, randomização acústica, distância e afeto separados",
+      "falsifier": "efeito some ao controlar cultura e familiaridade",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/musical-ability-and-emotion-recognition-in-speech-prosody-nz04czb34yi5"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-022",
+      "lane": "L6",
+      "assertion_to_test": "Sincronização musical aumenta necessariamente proximidade física",
+      "measurement": "ensaio fatorial com afinidade e centímetros separados",
+      "falsifier": "afinidade aumenta sem reduzir centímetros",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/musical-ability-and-emotion-recognition-in-speech-prosody-nz04czb34yi5"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-023",
+      "lane": "L6",
+      "assertion_to_test": "Laços sociais de qualquer pessoa seguem exatamente 5/15/50/150",
+      "measurement": "amostragem de redes, metodologia de laços e distribuição",
+      "falsifier": "grandes desvios robustos entre populações",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/musical-ability-and-emotion-recognition-in-speech-prosody-nz04czb34yi5"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-024",
+      "lane": "L6",
+      "assertion_to_test": "Ruminação sobre tarefa inacabada implica energia mental infinita",
+      "measurement": "autorrelato, duração, fisiologia e interrupção",
+      "falsifier": "persistência limitada com custo finito",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://scispace.com/papers/musical-ability-and-emotion-recognition-in-speech-prosody-nz04czb34yi5"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-025",
+      "lane": "L7",
+      "assertion_to_test": "RLL cosmológico é validado por associação entre gesto, linguagem e proteína",
+      "measurement": "mecanismo físico com unidades e likelihood observacional",
+      "falsifier": "nenhuma ponte causal identificável",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://github.com/instituto-Rafael/relativity-living-light/blob/main/data/governance/RLL_HUMAN_SOCIETAL_SCIENCE_GATE_V1.json"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-026",
+      "lane": "L7",
+      "assertion_to_test": "RLL-BG, RLL-GR e RLL-CMB já compartilham validação observacional completa",
+      "measurement": "reprodutibilidade por sonda, covariância e leave-one-out",
+      "falsifier": "submódulo sem posterior independente",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://github.com/instituto-Rafael/relativity-living-light/blob/main/data/governance/RLL_HUMAN_SOCIETAL_SCIENCE_GATE_V1.json"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-027",
+      "lane": "L7",
+      "assertion_to_test": "Fatores comuns de feedback em biologia e cosmologia autorizam mesmas equações",
+      "measurement": "análise dimensional, limites e dados de cada domínio",
+      "falsifier": "predição cruzada falha em validação externa",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://github.com/instituto-Rafael/relativity-living-light/blob/main/data/governance/RLL_HUMAN_SOCIETAL_SCIENCE_GATE_V1.json"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    },
+    {
+      "id": "CX-028",
+      "lane": "L7",
+      "assertion_to_test": "Resultados de CI ou modelos de proteína provam efeito no Android ou em clínica",
+      "measurement": "protocolo por ambiente, hardware e validação independente",
+      "falsifier": "CI passa sem resultado físico",
+      "claim_state": "HYPOTHESIS_NOT_TESTED",
+      "evidence_state": "TOKEN_VAZIO_DATA",
+      "source_type": "SESSION_DERIVED_CANDIDATE",
+      "evidence_refs": [
+        "https://github.com/instituto-Rafael/relativity-living-light/blob/main/data/governance/RLL_HUMAN_SOCIETAL_SCIENCE_GATE_V1.json"
+      ],
+      "prohibited_promotion": true,
+      "clinical_use": false
+    }
+  ]
+}
