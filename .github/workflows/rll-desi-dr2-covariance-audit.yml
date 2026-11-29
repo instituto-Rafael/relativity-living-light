@@ -10,6 +10,11 @@ on:
       - "data/navigation/scientific_mechanisms.v1.json"
       - "data/real/cosmology/desi_dr2_bao_primary_points.csv"
       - "data/real/cosmology/desi_dr2_bao_covariance_summary.csv"
+      - "tools/desi_dr2_vector_likelihood_adapter.py"
+      - "tools/ci/rll_source_overlap_gate_s15.py"
+      - "tests/test_rll_vector_likelihood_regression_s15.py"
+      - "tests/test_rll_source_overlap_gate_s15.py"
+      - "data/governance/rll_science_source_lineage_20261129_s15.json"
       - ".github/workflows/rll-desi-dr2-covariance-audit.yml"
   push:
     branches: [main]
@@ -20,6 +25,11 @@ on:
       - "data/navigation/scientific_mechanisms.v1.json"
       - "data/real/cosmology/desi_dr2_bao_primary_points.csv"
       - "data/real/cosmology/desi_dr2_bao_covariance_summary.csv"
+      - "tools/desi_dr2_vector_likelihood_adapter.py"
+      - "tools/ci/rll_source_overlap_gate_s15.py"
+      - "tests/test_rll_vector_likelihood_regression_s15.py"
+      - "tests/test_rll_source_overlap_gate_s15.py"
+      - "data/governance/rll_science_source_lineage_20261129_s15.json"
       - ".github/workflows/rll-desi-dr2-covariance-audit.yml"
 
 permissions:
@@ -61,6 +71,28 @@ jobs:
         run: |
           set -euo pipefail
           python -m pytest -q tests/test_desi_dr2_covariance_blocks.py
+
+      - name: Run strict DESI vector alignment and sample-overlap regressions (S15)
+        run: |
+          set -euo pipefail
+          python -m unittest -v tests.test_rll_vector_likelihood_regression_s15 tests.test_rll_source_overlap_gate_s15
+          python tools/ci/rll_source_overlap_gate_s15.py --manifest data/governance/rll_science_source_lineage_20261129_s15.json
+
+      - name: Negative-control cross-survey duplication gate (S15)
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from tools.ci.rll_source_overlap_gate_s15 import inspect
+          src=Path('data/governance/rll_science_source_lineage_20261129_s15.json')
+          data=json.loads(src.read_text(encoding='utf-8'))
+          out=inspect(data,['DESI_DR2_BAO_2025_13OBS','DESI_DR2_LYA_AP_BAO_2026'])
+          assert out['state']=='BLOCKED' and out['claim_allowed'] is False
+          assert any(b['kind']=='OVERLAPPING_SOURCE_SAMPLES_NO_VALIDATED_CROSS_COVARIANCE'
+                     for b in out['blockers'])
+          print('Expected S15 DESI Ly-alpha cross-probe overlap correctly rejected')
+          PY
 
       - name: Build repository-declared covariance artifact
         run: |
