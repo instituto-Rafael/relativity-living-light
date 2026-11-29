@@ -2,13 +2,23 @@
 
 Escopo: triagem científica de 28 proposições da sessão; nenhuma alegação biomédica, clínica, social ou cosmológica validada por estes arquivos.
 
-## Produtores existentes reutilizados
+## Produtores realmente disponíveis no branch rll/lab
 
-- `docs/architecture/30_SEVEN_DIRECTION_SEMANTIC_MATRIX.md`: D1..D7, direções semânticas.
-- `data/governance/RLL_HUMAN_SOCIETAL_SCIENCE_GATE_V1.json`: riscos humanos, privacidade e proibição de autoridade clínica.
-- `data/contracts/rll_cross_domain_falsification_atlas.v1.json`: atlas anterior mantido íntegro.
-- `data/contracts/rll_multilingual_semantic_compression_trial.v1.json`: piloto de compressão anterior não promovido.
-- `PapersPub/09_language_entropy_formalism/data/TRANSFILAMENT_FEEDBACK_SCHEMA_V1.json`: alimentação e retroalimentação arquiteturais.
+Os caminhos seguintes existem neste branch e têm **Git blob SHA versionado no manifesto**, verificado durante a validação. São controles de governança, não validação das 28 hipóteses.
+
+- `AGENTS.md`: autoridade, proveniência, TOKEN_VAZIO e limites de execução;
+- `docs/architecture/30_SEVEN_DIRECTION_SEMANTIC_MATRIX.md`: direções semânticas D1–D7;
+- `data/governance/RLL_DATA_USE_PURPOSE_REGISTRY_V1.json`: finalidade de uso, necessidade e revisão humana;
+- `data/governance/RLL_SECURITY_PRIVACY_RISK_REGISTER_V1.json`: riscos de segurança e privacidade.
+
+## Referências existentes em main, mas NÃO disponíveis no branch rll/lab
+
+- `data/governance/RLL_HUMAN_SOCIETAL_SCIENCE_GATE_V1.json`
+- `data/contracts/rll_cross_domain_falsification_atlas.v1.json`
+- `data/contracts/rll_multilingual_semantic_compression_trial.v1.json`
+- `PapersPub/09_language_entropy_formalism/data/TRANSFILAMENT_FEEDBACK_SCHEMA_V1.json`
+
+Esses quatro caminhos são preservados em `unresolved_governance_sources`, com hashes Git observados em `main` e estado `TOKEN_VAZIO_NOT_PRESENT_ON_RLL_LAB`. **Não são produtores reutilizados ou executados nesta PR**. Uma integração futura requer reconciliação versionada por caminho e autoridade, sem copiar o corpus automaticamente. Esta distinção corrige uma observação adversarial da revisão de código e evita fluência documental sem fonte reproduzível.
 
 ## Sete eixos paralelos
 
@@ -36,4 +46,4 @@ Nenhum exame, diagnóstico, identidade, vídeo ou dado pessoal deve entrar nesta
 
 ## Rollback
 
-O PR deve ter base `rll/lab` e head `work/*`, sem merge automático. Reverter o PR conserva todo conteúdo anterior.
+O PR tem base `rll/lab` e head `work/*`; a promoção só pode ocorrer após gates e revisão de fontes. Reverter o PR conserva todo conteúdo anterior.
