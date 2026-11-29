@@ -8,6 +8,8 @@ on:
       - ".github/workflow-contract.yml"
       - "tools/workflow_contract_sync.py"
       - "tests/test_workflow_contract_sync.py"
+      - "tools/rll_branch_workflow_topology.py"
+      - "tests/test_rll_branch_workflow_topology.py"
   workflow_dispatch:
 
 permissions:
@@ -29,6 +31,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0  # read-only local Git history for four exact branch refs
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
@@ -37,13 +40,20 @@ jobs:
         run: python -m pip install pytest
       - name: Test synchronizer
         run: python -m pytest -q tests/test_workflow_contract_sync.py
+      - name: Test branch topology and typed unknowns
+        run: python -m pytest -q tests/test_rll_branch_workflow_topology.py
       - name: Compare executable inventory with contract
         run: python tools/workflow_contract_sync.py --write-report
+      - name: Observe branch maturity without auto-merge
+        if: always()
+        run: python tools/rll_branch_workflow_topology.py --output-dir artifacts/workflow-branch-reconciliation
       - name: Upload reconciliation receipt
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: workflow-contract-sync-v2-${{ github.run_id }}-${{ github.run_attempt }}
-          path: artifacts/workflow-contract-sync/
+          path: |
+            artifacts/workflow-contract-sync/
+            artifacts/workflow-branch-reconciliation/
           retention-days: 30
           if-no-files-found: warn
