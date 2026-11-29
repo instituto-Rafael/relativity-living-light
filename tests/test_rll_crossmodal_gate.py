@@ -81,6 +81,39 @@ def test_python_optimized_mode_does_not_bypass_gate():
     assert "CLAIM_PROMOTION" in run.stderr
 
 
+def test_rejects_governance_source_blob_drift(manifest):
+    altered = copy.deepcopy(manifest)
+    source = altered["governance_sources"][0]
+    altered["governance_source_git_blobs"][source] = "0" * 40
+    with pytest.raises(ValueError, match="GOVERNANCE_SOURCE_BLOB_DRIFT"):
+        gate.validate(altered)
+
+
+def test_rejects_absent_local_authority_not_as_zero(manifest):
+    altered = copy.deepcopy(manifest)
+    source = altered["governance_sources"][0]
+    altered["governance_sources"][0] = "docs/not-a-real-governance-source.json"
+    altered["governance_source_git_blobs"][
+        "docs/not-a-real-governance-source.json"
+    ] = altered["governance_source_git_blobs"].pop(source)
+    with pytest.raises(ValueError, match="TOKEN_VAZIO_GOVERNANCE_SOURCE_MISSING"):
+        gate.validate(altered)
+
+
+def test_rejects_undocumented_cross_branch_source_promotion(manifest):
+    altered = copy.deepcopy(manifest)
+    altered["unresolved_governance_sources"][0]["state"] = "PASS"
+    with pytest.raises(ValueError, match="INVALID_UNRESOLVED_SOURCE_PROVENANCE"):
+        gate.validate(altered)
+
+
+def test_rejects_unresolved_source_in_local_source_list(manifest):
+    altered = copy.deepcopy(manifest)
+    altered["unresolved_governance_sources"][0]["path"] = "AGENTS.md"
+    with pytest.raises(ValueError, match="UNRESOLVED_SOURCE_MISCLASSIFIED"):
+        gate.validate(altered)
+
+
 def test_command_runs_negative_controls_and_no_clinical_promotion():
     run = subprocess.run(
         [sys.executable, "-m", "tools.rll_crossmodal_gate"],
