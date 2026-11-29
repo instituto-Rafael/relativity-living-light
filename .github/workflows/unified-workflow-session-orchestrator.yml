@@ -183,7 +183,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m unittest -v tests/test_rll_pipeline_reconciliation_gate.py
-          python tools/rll_pipeline_reconciliation_gate.py             --output-dir artifacts/rll-pipeline-reconciliation
+          python tools/rll_pipeline_reconciliation_gate.py --output-dir artifacts/rll-pipeline-reconciliation
 
       - name: Validate engine and materialize exhaustive dry-run receipt
         run: |
@@ -249,7 +249,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m unittest -v tests/test_rll_pipeline_reconciliation_gate.py
-          python tools/rll_pipeline_reconciliation_gate.py             --output-dir artifacts/rll-pipeline-reconciliation
+          python tools/rll_pipeline_reconciliation_gate.py --output-dir artifacts/rll-pipeline-reconciliation
 
       - name: Run adversarial engine tests before dispatch authority
         run: python -m unittest -v tests/test_workflow_orchestrator.py
