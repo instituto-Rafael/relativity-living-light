@@ -34,6 +34,9 @@ on:
       - "tests/test_rll_ws01_background_decision_evidence.py"
       - "tools/rll_ws01_distance_integration_tolerance.py"
       - "tests/test_rll_ws01_distance_integration_tolerance.py"
+      - "data/contracts/rll_ws01_distance_integration_tolerance.v2.json"
+      - "tools/rll_ws01_distance_integration_tolerance_v2.py"
+      - "tests/test_rll_ws01_distance_integration_tolerance_v2.py"
       - "schemas/rll_observational_topology.v1.schema.json"
       - "tools/validate_rll_observational_topology.py"
       - "tests/test_rll_observational_topology.py"
@@ -205,11 +208,24 @@ jobs:
             > artifacts/governance/RLL_WS01_BACKGROUND_DECISION_EVIDENCE_V1.sha256
 
       - name: "Execute preregistered WS01 distance-integration tolerance gate"
+        id: ws01-v1
         run: |
           python3 -m unittest -v tests.test_rll_ws01_distance_integration_tolerance
-          python3 tools/rll_ws01_distance_integration_tolerance.py --write
+          ws01_status=0
+          python3 tools/rll_ws01_distance_integration_tolerance.py --write || ws01_status=$?
           sha256sum artifacts/science/background/RLL_WS01_DISTANCE_INTEGRATION_TOLERANCE_RECEIPT.json \
             > artifacts/governance/RLL_WS01_DISTANCE_INTEGRATION_TOLERANCE_RECEIPT.sha256
+          exit "$ws01_status"
+
+      - name: "Execute frozen WS01 V2 successor independently (no promotion)"
+        if: ${{ !cancelled() && (steps.ws01-v1.outcome == 'success' || steps.ws01-v1.outcome == 'failure') }}
+        run: |
+          python3 -m unittest -v tests.test_rll_ws01_distance_integration_tolerance_v2
+          ws01_v2_status=0
+          python3 tools/rll_ws01_distance_integration_tolerance_v2.py --write || ws01_v2_status=$?
+          sha256sum artifacts/science/background/RLL_WS01_DISTANCE_INTEGRATION_TOLERANCE_V2_RECEIPT.json \
+            > artifacts/governance/RLL_WS01_DISTANCE_INTEGRATION_TOLERANCE_V2_RECEIPT.sha256
+          exit "$ws01_v2_status"
 
       - name: "Publish non-certification report to job summary"
         if: always()
@@ -229,6 +245,7 @@ jobs:
             artifacts/governance/
             artifacts/science/background/RLL_WS01_BACKGROUND_DECISION_EVIDENCE_V1.json
             artifacts/science/background/RLL_WS01_DISTANCE_INTEGRATION_TOLERANCE_RECEIPT.json
+            artifacts/science/background/RLL_WS01_DISTANCE_INTEGRATION_TOLERANCE_V2_RECEIPT.json
           if-no-files-found: warn
           retention-days: 30
 
