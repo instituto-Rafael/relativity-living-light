@@ -207,9 +207,11 @@ jobs:
       - name: "Execute preregistered WS01 distance-integration tolerance gate"
         run: |
           python3 -m unittest -v tests.test_rll_ws01_distance_integration_tolerance
-          python3 tools/rll_ws01_distance_integration_tolerance.py --write
+          ws01_status=0
+          python3 tools/rll_ws01_distance_integration_tolerance.py --write || ws01_status=$?
           sha256sum artifacts/science/background/RLL_WS01_DISTANCE_INTEGRATION_TOLERANCE_RECEIPT.json \
             > artifacts/governance/RLL_WS01_DISTANCE_INTEGRATION_TOLERANCE_RECEIPT.sha256
+          exit "$ws01_status"
 
       - name: "Publish non-certification report to job summary"
         if: always()
