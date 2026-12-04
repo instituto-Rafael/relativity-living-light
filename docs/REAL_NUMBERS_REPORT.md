@@ -5,15 +5,15 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 
 | Métrica | Valor |
 |---|---:|
-| `tracked_files_total` | 3896 |
-| `cataloged_files` | 3885 |
+| `tracked_files_total` | 3904 |
+| `cataloged_files` | 3893 |
 | `uncataloged_or_error_files` | 0 |
-| `total_bytes` | 57745220 |
-| `total_text_lines` | 573995 |
+| `total_bytes` | 57772332 |
+| `total_text_lines` | 574550 |
 | `markdown_files` | 1247 |
 | `yml_yaml_files` | 258 |
 | `github_workflow_yml_files` | 124 |
-| `data_or_result_files` | 1031 |
+| `data_or_result_files` | 1034 |
 
 ## Contrato operacional
 

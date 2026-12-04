@@ -184,6 +184,10 @@ jobs:
           python3 tools/rll_ws01_distance_integration_tolerance_v2.py --write
           cp artifacts/science/background/RLL_WS01_DISTANCE_INTEGRATION_TOLERANCE_V2_RECEIPT.json artifacts/governance/ws01/dyadic_v2.json
           python3 tools/rll_ws01_distance_v2.py > artifacts/governance/ws01/uniform_v2.json
+
+      - name: "Verify WS01 receipt identities and negative fingerprint"
+        run: |
+          set -eu
           python3 - <<'PY'
           import json
           from pathlib import Path
