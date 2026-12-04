@@ -1,0 +1,21 @@
+# MU-RLL-S15-SCIENCE-OVERLAP-20261129
+
+- Root: instituto-Rafael/relativity-living-light; predecessor rll/lab dadf62da5058f871acda511aae7b15947c3c75cb.
+- Work branch: work/rll-s15-cov-order-overlap-gate-20261129.
+- Scope: fail-closed covariance ordering/SPD, duplicate index checks and cross-sample scientific source lineage metadata.
+- Code: tools/desi_dr2_vector_likelihood_adapter.py; tools/ci/rll_source_overlap_gate_s15.py.
+- Data: data/governance/rll_science_source_lineage_20261129_s15.json (six pointers only, no private raw records).
+- Tests: tests/test_rll_vector_likelihood_regression_s15.py and tests/test_rll_source_overlap_gate_s15.py.
+- CI: existing .github/workflows/rll-desi-dr2-covariance-audit.yml patched additively (no new workflow).
+- Local execution: 25/25 unittest PASS_SCOPED, Python syntax compile PASS.
+- Negative control: DESI DR2 2025 BAO + 2026 Ly-alpha AP+BAO => BLOCKED, exit=2.
+- Invariant regression: chi2_full=4/3, chi2_diagonal=2 on existing synthetic two-row fixture.
+- Exact-HEAD GitHub CI: TOKEN_VAZIO_NOT_YET_VERIFIED (must be read after PR is opened).
+- Source readiness: DESI 2026 source abstract only, numerical joint likelihood NOT_INGESTED; Pantheon+ full covariance not present in selective manifest; NASA LAMBDA catalogue only; private NOVOexport indexed selectively.
+- Claim state: claim_allowed=false, SCIENTIFIC_VALIDATION_NOT_RUN, independent likelihood/model evidence pending.
+- Federation: private Drive B0159 is PARTIAL and B0160 lease-bound. Supabase queries in this session were read-only. No change to Drive, Supabase, Notion, Slack, source data or private history.
+- Origin and citations: see docs/science/RLL_S15_20261129_COVARIANCE_PROVENANCE_RECONCILIATION.md.
+- Rollback: reviewed Git revert (preserving original commits), append successor receipt and verify exact branch/tests; never delete originals.
+- F_ok: additive code/metadata and local adversarial tests.
+- F_gap: exact-HEAD GitHub CI, 2026 official joint sample/covariance, independent cosmology fits and other domain gates.
+- F_next: PR checks and reviewers, then separate science ingestion through source-owning producer.

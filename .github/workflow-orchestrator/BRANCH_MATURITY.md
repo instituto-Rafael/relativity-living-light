@@ -109,8 +109,10 @@ Perfil `auto`:
 |---|---|
 | `rll/lab` | `quick_session` |
 | `rll/integration` | `real_data_session` |
-| `rll/release` | `full_session` |
-| `main` | `full_session` |
+| `rll/release` | `transit_refactor` |
+| `main` | `transit_refactor` |
+
+Correção 2026-11-29: o perfil `auto` acima foi reconciliado com o `case` do YAML executável. O perfil `full_session` continua disponível somente por seleção explícita; a tabela anterior permanece na história Git.
 
 O YML declara rotas e limites. A decisão algorítmica permanece externalizada em
 `tools/branch_maturity_gate.py`, coberta por testes.
