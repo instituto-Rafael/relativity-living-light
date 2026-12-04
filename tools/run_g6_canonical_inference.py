@@ -106,23 +106,40 @@ def _posterior(g4: ModuleType, data: Any, model: str, b: np.ndarray):
 
 
 def _split_rhat(chains: list[np.ndarray]) -> list[float]:
+    """Classical split-Rhat on temporal halves of independent ensembles.
+
+    Accept (step, dim) sequences or (step, walker, dim) ensembles. Pool
+    walkers within each temporal half only; this is a limited diagnostic,
+    not rank-normalized Rhat or a proof that walkers are independent.
+    """
     if len(chains) < 2:
         raise ValueError("Rhat requires at least two chains")
-    n = min(chain.shape[0] for chain in chains)
-    if n < 4:
+    arrays = [np.asarray(chain, dtype=float) for chain in chains]
+    shape = arrays[0].shape[1:]
+    if any(a.ndim not in (2, 3) or a.shape[1:] != shape
+           or any(size == 0 for size in a.shape[1:])
+           or not np.all(np.isfinite(a)) for a in arrays):
+        raise ValueError("Rhat chain shape or finite samples invalid")
+    n_steps = min(a.shape[0] for a in arrays)
+    half = n_steps // 2
+    if half < 2:
         raise ValueError("Rhat chains too short")
-    arr = np.stack([chain[:n] for chain in chains], axis=0)  # m,n,d
-    m = arr.shape[0]
+    # Use equal prefixes and drop the middle step for odd lengths.
+    arr = np.stack([part.reshape(-1, a.shape[-1])
+                    for a in arrays
+                    for part in (a[:half], a[n_steps-half:n_steps])])
+    n = arr.shape[1]
     means = np.mean(arr, axis=1)
     variances = np.var(arr, axis=1, ddof=1)
     w = np.mean(variances, axis=0)
     b = n * np.var(means, axis=0, ddof=1)
     var_hat = ((n - 1.0) / n) * w + b / n
-    with np.errstate(divide="ignore", invalid="ignore"):
-        rhat = np.sqrt(var_hat / w)
-    rhat = np.where((w == 0.0) & (b == 0.0), 1.0, rhat)
+    if np.any(w <= 0.0) or not np.all(np.isfinite(var_hat)):
+        raise ValueError("Rhat undefined for degenerate or nonfinite variance")
+    rhat = np.sqrt(var_hat / w)
+    if not np.all(np.isfinite(rhat)):
+        raise ValueError("Rhat nonfinite")
     return [float(x) for x in rhat]
-
 
 def _rng_state_fingerprint(state: tuple[Any, ...]) -> str:
     """Hash a NumPy RandomState tuple so proposal seeding is receipt-visible."""
@@ -188,7 +205,7 @@ def run_mcmc(
         flat = post.reshape(-1, ndim)
         if not np.all(np.isfinite(flat)):
             raise RuntimeError(f"{model}: non-finite MCMC samples seed={seed}")
-        pooled_chains.append(flat)
+        pooled_chains.append(post)
         all_samples.append(flat)
         acceptance = float(np.mean(sampler.acceptance_fraction))
         ensemble_records.append(
@@ -219,6 +236,7 @@ def run_mcmc(
         "ensembles": ensemble_records,
         "total_postburn_samples": int(combined.shape[0]),
         "Rhat": dict(zip(names, rhats, strict=True)),
+        "Rhat_method": "classical_temporal_split_pooled_walkers",
         "max_Rhat": float(max(rhats)),
         "quantiles": quantiles,
         "boundary_diagnostics": boundary,

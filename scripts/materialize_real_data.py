@@ -4,14 +4,16 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from rx.http import RxHttpError, get_bytes
-
-
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from rx.http import RxHttpError, get_bytes
 REGISTRY = ROOT / "data" / "real_sources" / "real_data_registry.json"
 MANIFEST = ROOT / "data" / "real_sources" / "real_data_manifest.json"
 
