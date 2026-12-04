@@ -293,16 +293,16 @@
     "ext": ".yml",
     "tipo": "config_yml",
     "linhas": 337,
-    "sha256": "76ee0f85c87e53b7f0241a4526f25b58fe0399399962df00529ade64becc68da",
+    "sha256": "5bd680d1d169b396b92b096a253a9b8c2d97dee0f922bbd92b5b99b3f91f8463",
     "flags": "token_vazio_declared"
   },
   {
     "path": ".github/workflow-orchestrator/BRANCH_MATURITY.md",
-    "bytes": 5196,
+    "bytes": 5426,
     "ext": ".md",
     "tipo": "documentation_md",
-    "linhas": 153,
-    "sha256": "039df4073db048aa4564add4186a1a42f2894ba3a32727f9189b28e8ac592b77",
+    "linhas": 155,
+    "sha256": "8caf513e974db1c7127ad11425ac860797e92a2ad6849b8fa9a206a6113c4af1",
     "flags": "token_vazio_declared"
   },
   {
@@ -496,11 +496,11 @@
   },
   {
     "path": ".github/workflows/android-build.yml",
-    "bytes": 7450,
+    "bytes": 7482,
     "ext": ".yml",
     "tipo": "github_workflow_yml",
-    "linhas": 191,
-    "sha256": "7ff2c2cab993067865548b39a68d03c6946807e1d69ec8356881f01ac642d4fd",
+    "linhas": 192,
+    "sha256": "c94f127a4c1a9bbe97cf4940ceaa223e46978c7bb47583e37298ec63002238c0",
     "flags": ""
   },
   {
@@ -707,7 +707,7 @@
     "ext": ".yml",
     "tipo": "github_workflow_yml",
     "linhas": 179,
-    "sha256": "7fa6947394cff7f8ca5bc22edd58fea09154347ad1c12fbce29ab1590766521f",
+    "sha256": "eab1a1e4a9147831474e23960e5df9fc959fd5011f019fba3b89647e74d4cd2a",
     "flags": "token_vazio_declared"
   },
   {
@@ -716,7 +716,7 @@
     "ext": ".yml",
     "tipo": "github_workflow_yml",
     "linhas": 172,
-    "sha256": "8e07d5c5a1f345b6ac3442a0989e78e834075a30f993bfd557f02e412508e2c7",
+    "sha256": "2a77d1887e79687fe8c99d86a55d49418fda18b3f20357014b2ec0a9673d42b2",
     "flags": "token_vazio_declared"
   },
   {
@@ -766,11 +766,11 @@
   },
   {
     "path": ".github/workflows/omega-math-explorer.yml",
-    "bytes": 3231,
+    "bytes": 4643,
     "ext": ".yml",
     "tipo": "github_workflow_yml",
-    "linhas": 93,
-    "sha256": "49c49abac088cf58e0ada2a6f6d75e95909bcb4a8259587eb8597011dc076daf",
+    "linhas": 113,
+    "sha256": "3c1948571a34269b9c33037a1ffe9aa91365faceb3fa37f8f1cecd0016674371",
     "flags": "token_vazio_declared"
   },
   {
@@ -829,12 +829,21 @@
   },
   {
     "path": ".github/workflows/python-tests.yml",
-    "bytes": 6601,
+    "bytes": 7465,
     "ext": ".yml",
     "tipo": "github_workflow_yml",
-    "linhas": 174,
-    "sha256": "85d31949578ce4872e5ef876717ad9e6e100264da3477ed108241f937c59ae70",
+    "linhas": 189,
+    "sha256": "28070fdb96e6a427347c62e017b011db063fe60e62455637c270db0a18cc57a7",
     "flags": "token_vazio_declared"
+  },
+  {
+    "path": ".github/workflows/rafaelia-provider-enforcement.yml",
+    "bytes": 4014,
+    "ext": ".yml",
+    "tipo": "github_workflow_yml",
+    "linhas": 104,
+    "sha256": "5d2583c85d9e5af0ebf25b22a578cc0c0bcc0191a1bcba4f233143fcf4df0a5b",
+    "flags": ""
   },
   {
     "path": ".github/workflows/rare-events-evidence-gate.yml",
@@ -915,6 +924,15 @@
     "tipo": "github_workflow_yml",
     "linhas": 89,
     "sha256": "e0af7d0d28cca2d808001e9a3c21ca5ece394702a7afd0d36fcbcdab879f9e28",
+    "flags": ""
+  },
+  {
+    "path": ".github/workflows/rll-age-gate.yml",
+    "bytes": 931,
+    "ext": ".yml",
+    "tipo": "github_workflow_yml",
+    "linhas": 29,
+    "sha256": "f0856dab13fa7c1a2ecae3bd6dc7c6d9581ecd71647ca561cc7c7bcf5f42453a",
     "flags": ""
   },
   {
@@ -1000,11 +1018,11 @@
   },
   {
     "path": ".github/workflows/rll-desi-dr2-covariance-audit.yml",
-    "bytes": 4060,
+    "bytes": 5809,
     "ext": ".yml",
     "tipo": "github_workflow_yml",
-    "linhas": 101,
-    "sha256": "3e72214b594a31b046cecc395daf2a1cf5fc5a7f64b0fe4df3474199c1abc742",
+    "linhas": 133,
+    "sha256": "cc9f532a52bcfe2b1057d78b04161d89a5ce726774f72af4cadb18e47bb0ea11",
     "flags": "mentions_synthetic,mentions_mock_or_placeholder"
   },
   {
@@ -1396,11 +1414,11 @@
   },
   {
     "path": ".github/workflows/unified-workflow-session-orchestrator.yml",
-    "bytes": 11300,
+    "bytes": 12000,
     "ext": ".yml",
     "tipo": "github_workflow_yml",
-    "linhas": 295,
-    "sha256": "2c6b25ec53253e5a73f2d15d1bfd6bad2e79b8fcf0bd397207bb92cd1de6348e",
+    "linhas": 310,
+    "sha256": "6f7a3fb574b4a42a14b8e7f700cf6f34dee685badb06fbb880d7a0a3eba32619",
     "flags": "token_vazio_declared"
   },
   {
@@ -6174,6 +6192,24 @@
     "flags": ""
   },
   {
+    "path": "data/chronology/oldest_gc_v1.json",
+    "bytes": 228,
+    "ext": ".json",
+    "tipo": "data_or_result",
+    "linhas": 9,
+    "sha256": "3686a180bb489a91d1c818b413839c3b4ca90eef1867888bad2a2cb1b29a1409",
+    "flags": ""
+  },
+  {
+    "path": "data/chronology/publication_seed.json",
+    "bytes": 1204,
+    "ext": ".json",
+    "tipo": "data_or_result",
+    "linhas": 41,
+    "sha256": "57d1859374df9b505e534f4aabdc13b02e906c637fa42d7f78196ad119e9d27a",
+    "flags": ""
+  },
+  {
     "path": "data/ciencia_Hz_superposicao.ipynb",
     "bytes": 2818,
     "ext": ".ipynb",
@@ -6462,6 +6498,15 @@
     "flags": "mentions_synthetic,token_vazio_declared"
   },
   {
+    "path": "data/contracts/multibase_octice_protocol_v2.yml",
+    "bytes": 1578,
+    "ext": ".yml",
+    "tipo": "config_yml",
+    "linhas": 40,
+    "sha256": "217e3cfa77d86ed1b90e4777c683ea6c2431a5e3c8314b57608c4467d3d0c0e4",
+    "flags": ""
+  },
+  {
     "path": "data/contracts/novoexport_formula_crosswalk.v1.json",
     "bytes": 2561,
     "ext": ".json",
@@ -6478,6 +6523,15 @@
     "linhas": 200,
     "sha256": "d489c36e5e167b633c321b8032a7a059e2f39ef2aeb405b648da061f34f27204",
     "flags": "token_vazio_declared"
+  },
+  {
+    "path": "data/contracts/prime_geometry_protocol_v1.yml",
+    "bytes": 964,
+    "ext": ".yml",
+    "tipo": "config_yml",
+    "linhas": 30,
+    "sha256": "1cdde89f94f68feb086601e3c13831495cfdf4ed756b204e440b941d0192c35e",
+    "flags": "mentions_synthetic,token_vazio_declared"
   },
   {
     "path": "data/contracts/public_custody_chain_gate.v1.json",
@@ -6540,6 +6594,15 @@
     "tipo": "data_or_result",
     "linhas": 64,
     "sha256": "61d361737a85959faa2111a8d6236a647a10d6ffcb1d5e37c8a3859f7230769b",
+    "flags": "token_vazio_declared"
+  },
+  {
+    "path": "data/contracts/rll_crossmodal_hypothesis_intake.v1.json",
+    "bytes": 25320,
+    "ext": ".json",
+    "tipo": "data_or_result",
+    "linhas": 606,
+    "sha256": "2c53258d61bc17d53a8bc7a8a4eebd313cbead7330943cfe0705e79e2e932c28",
     "flags": "token_vazio_declared"
   },
   {
@@ -6649,6 +6712,24 @@
     "linhas": 64,
     "sha256": "bc97d50a3b68b88a4001f5296aa3dba385f44e49bc46d141a6ae829864e68bb9",
     "flags": "token_vazio_declared"
+  },
+  {
+    "path": "data/contracts/rll_literature_cc_loubser.v1.json",
+    "bytes": 2714,
+    "ext": ".json",
+    "tipo": "data_or_result",
+    "linhas": 99,
+    "sha256": "d9d2eb88dc4a062540aaede7c9e7ef82331de81178d89b4959f89fcbb7b8ded9",
+    "flags": ""
+  },
+  {
+    "path": "data/contracts/rll_literature_lab_forward_port.v1.json",
+    "bytes": 1353,
+    "ext": ".json",
+    "tipo": "data_or_result",
+    "linhas": 30,
+    "sha256": "d45bc094cef8cdc4c408cf29ec6dfccfdfed2866e51edd0c1e5e4acae09562b0",
+    "flags": ""
   },
   {
     "path": "data/contracts/rll_metar_earth_field.v1.json",
@@ -6766,6 +6847,15 @@
     "linhas": 60,
     "sha256": "74cb861794316f5a67838efb5b3a0628fd6225560946ec1f27e706a6b760105f",
     "flags": "token_vazio_declared"
+  },
+  {
+    "path": "data/contracts/rll_ws01_distance_integration_tolerance.v2.json",
+    "bytes": 2128,
+    "ext": ".json",
+    "tipo": "data_or_result",
+    "linhas": 89,
+    "sha256": "70b924245368057951139380c0d290252720f32da5b22832939aa8dec20a1dd0",
+    "flags": ""
   },
   {
     "path": "data/contracts/rll_ws02_canonical_background_surface.v1.json",
@@ -7353,6 +7443,15 @@
     "flags": "token_vazio_declared"
   },
   {
+    "path": "data/governance/RLL_BRANCH_CONTRACT_V1.json",
+    "bytes": 6521,
+    "ext": ".json",
+    "tipo": "data_or_result",
+    "linhas": 113,
+    "sha256": "86aebd55522220ead25f3b05828a8436c6d4f7386818f0d1a3ea4c03e7e458a6",
+    "flags": "token_vazio_declared"
+  },
+  {
     "path": "data/governance/RLL_BRANCH_GENEALOGY_RECONCILIATION_20260930_V2.json",
     "bytes": 4317,
     "ext": ".json",
@@ -7701,6 +7800,15 @@
     "tipo": "data_or_result",
     "linhas": 42,
     "sha256": "0f1d66fe16dc610b8fc57cd2640488b876c86311ab8896817a8df7c4418a7b74",
+    "flags": "token_vazio_declared"
+  },
+  {
+    "path": "data/governance/RLL_MODEL_BIFURCATION_FCISUG_V1.json",
+    "bytes": 5672,
+    "ext": ".json",
+    "tipo": "data_or_result",
+    "linhas": 108,
+    "sha256": "c04cd93a707ab7c848b413cbf6ab2aafb385e524b84cc9007a4d85f0e0832a2f",
     "flags": "token_vazio_declared"
   },
   {
@@ -8188,6 +8296,15 @@
     "linhas": 40,
     "sha256": "06dbc8e9935104e735e684211cba228d846182b9e0055eb2ba59f0130b8587d2",
     "flags": "mentions_synthetic,mentions_mock_or_placeholder"
+  },
+  {
+    "path": "data/governance/rll_science_source_lineage_20261129_s15.json",
+    "bytes": 5035,
+    "ext": ".json",
+    "tipo": "data_or_result",
+    "linhas": 130,
+    "sha256": "59251be8d91977f0b4e9b871d0e80effa6e172838834242cd3675c8e157ae015",
+    "flags": "token_vazio_declared"
   },
   {
     "path": "data/governance/rll_state_reconciliation_20261115.v1.json",
@@ -8929,11 +9046,11 @@
   },
   {
     "path": "data/pipelines/structure_d/joint_real_likelihood.py",
-    "bytes": 31808,
+    "bytes": 33161,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 725,
-    "sha256": "d3ac28a14469734f01753a6457db474df6efa9c5c10dd7ad6d4511826aefcd4f",
+    "linhas": 743,
+    "sha256": "e4e03458e7299c9b04729d6b22e9b95c02561d59f822f61905eafae35c6b5fee",
     "flags": "mentions_synthetic"
   },
   {
@@ -13338,6 +13455,15 @@
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
+    "path": "docs/audits/RLL_PIPELINE_TOPOLOGY_RECONCILIATION_20261129.md",
+    "bytes": 22937,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 148,
+    "sha256": "0df297059239878099678ac7ccdbfcdf500e848e520b94ecb556a3a441de539f",
+    "flags": "mentions_synthetic,token_vazio_declared,cosmology_validation_marker"
+  },
+  {
     "path": "docs/audits/RLL_VALUE_GAP_CLOSURE_20260906.md",
     "bytes": 13998,
     "ext": ".md",
@@ -15894,6 +16020,15 @@
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
+    "path": "docs/research/RLL_BAO_ONLY_G4_3MODEL_20261118.md",
+    "bytes": 4301,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 56,
+    "sha256": "efa2ebb14515dc68ea3c691648015698ff8d011dbab25dce7952e1f08a11e472",
+    "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
     "path": "docs/research/RLL_BIOPHOTON_METABOLIC_TRANSDUCTION_GATE_20260815.md",
     "bytes": 4312,
     "ext": ".md",
@@ -15918,6 +16053,15 @@
     "tipo": "documentation_md",
     "linhas": 31,
     "sha256": "e259282e2ac6b682add577b0f5826e61080764c76ef0d1b8d36ece22579e5acb",
+    "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "docs/research/RLL_CROSSMODAL_SEVEN_LANES_20261129.md",
+    "bytes": 4173,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 49,
+    "sha256": "973ba545c08954f4357546f680fa0bac213e0b6146395ceb29f62b31bf1df1f7",
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
@@ -15946,6 +16090,15 @@
     "linhas": 565,
     "sha256": "591bca26c75f10c8f193d8aef5ece74feb397e2835e6b33423b67f26c97f33bb",
     "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "docs/research/RLL_G4_NESTED_NULL_OPTIMIZER_GUARD_20261118.md",
+    "bytes": 3839,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 46,
+    "sha256": "78aa00847c999eb6367deb2fbd391a375992c36c5f8650d43228b653aa3b46b9",
+    "flags": "mentions_synthetic,token_vazio_declared,cosmology_validation_marker"
   },
   {
     "path": "docs/research/RLL_GEOMETRIC_DISPERSION_FALSE_POSITIVE_GATE_V1.md",
@@ -15993,6 +16146,15 @@
     "flags": "mentions_synthetic,token_vazio_declared,cosmology_validation_marker"
   },
   {
+    "path": "docs/research/RLL_OPEN_MATH_SPECTRAL_TOPOLOGY_V1.md",
+    "bytes": 4015,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 34,
+    "sha256": "76012afc1bed298fd295e1f2bfe268b938cab4d09604aed644b18665761c5c59",
+    "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
     "path": "docs/research/RLL_PRIME_BASE_ABSCISSA_CURVE_V1.md",
     "bytes": 5109,
     "ext": ".md",
@@ -16000,6 +16162,15 @@
     "linhas": 245,
     "sha256": "aec79f41d012dd69df42e0b9c51c68842c7ae8eabf6a33cdc102d9b50a48669d",
     "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "docs/research/RLL_RADIX_GENERATING_TRAJECTORY_V1.md",
+    "bytes": 5344,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 44,
+    "sha256": "77dfb4eaa9641163b3b783163bdf66b95cb6e67ac1cbddd08ca4953d80d4de4c",
+    "flags": "mentions_synthetic,cosmology_validation_marker"
   },
   {
     "path": "docs/research/RLL_REPDIGIT_3_7_GEOMETRY_MOLDS_V1.md",
@@ -16794,6 +16965,24 @@
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
+    "path": "docs/science/RLL_BAO_BOUNDARY_GATE_V1_20261118.md",
+    "bytes": 3051,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 44,
+    "sha256": "7a525ee293e7721c0146c7e48d4ca5830e71f4c0f6c18ae4850f13f0150cdc06",
+    "flags": "mentions_synthetic,token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "docs/science/RLL_BAO_BOUNDARY_WIRING_INTEGRATION_20261118.md",
+    "bytes": 4500,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 39,
+    "sha256": "ec265aa9bc671a78ee5dde6e5f0a8e6d49b0a75cc21f57df8cd302861749dfbb",
+    "flags": "mentions_synthetic,token_vazio_declared,cosmology_validation_marker"
+  },
+  {
     "path": "docs/science/RLL_CANONICAL_ENVIRONMENTAL_SIGNAL_ORCHESTRATOR.md",
     "bytes": 9643,
     "ext": ".md",
@@ -17062,6 +17251,15 @@
     "linhas": 106,
     "sha256": "6e4ae6a9f1602940f8d737de01edf3fb54fdec94d311e1fb9f66cdade1408991",
     "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "docs/science/RLL_GROWTH_INPUT_FAIL_CLOSED_V1_20261118.md",
+    "bytes": 2368,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 23,
+    "sha256": "2b7301f281109020601707ca3abd150d87ad907064a927989e89b580d58db8d1",
+    "flags": "cosmology_validation_marker"
   },
   {
     "path": "docs/science/RLL_GROWTH_SEMANTICS_ABC_V1.md",
@@ -17424,6 +17622,15 @@
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
+    "path": "docs/science/RLL_S15_20261129_COVARIANCE_PROVENANCE_RECONCILIATION.md",
+    "bytes": 5704,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 102,
+    "sha256": "d8fd404d89eaa59e0010246b1b13364883f850383ae994ac752f587f09ca1c6d",
+    "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
     "path": "docs/science/RLL_SCIENTIFIC_VALIDATION_ORCHESTRATOR_V1_20260819.md",
     "bytes": 12992,
     "ext": ".md",
@@ -17449,6 +17656,15 @@
     "linhas": 989,
     "sha256": "63dea12cd54c74fae3c72bde459c6416ee4675357d768cfa855f0612fcda1410",
     "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "docs/science/RLL_SPATIAL_DIAGONAL_PROJECTION_G0G1_V1.md",
+    "bytes": 2722,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 33,
+    "sha256": "b483a401259cf37990151f24b4825d56b4954dce093bd086de948e913d5caef7",
+    "flags": "mentions_synthetic,token_vazio_declared,cosmology_validation_marker"
   },
   {
     "path": "docs/science/RLL_STRATIFIED_RESERVOIR_AURORA_BRIDGE_V1.md",
@@ -17502,6 +17718,15 @@
     "tipo": "documentation_md",
     "linhas": 414,
     "sha256": "72f1ea35227158282cb7fd7c88e9cff3513e3d2efcdf29aceb77a4972fa5fcda",
+    "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "docs/science/RLL_WA_EFFECTIVE_G4_SIGN_PREFLIGHT_20261118.md",
+    "bytes": 3305,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 42,
+    "sha256": "9f2bd9f3174bf3c74b823d5894c3548c642b3d579361f210487e0b9544e5ca1b",
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
@@ -20745,6 +20970,15 @@
     "flags": ""
   },
   {
+    "path": "receipts/2026-11-26_rll_lab_integration_ancestry_reconciliation_s1.md",
+    "bytes": 1831,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 12,
+    "sha256": "76b9d08e1f38ff7e60ec46670db4d75f8a160a88dddde44b9ff2c57d44b2f593",
+    "flags": ""
+  },
+  {
     "path": "receipts/MU-RLL-SCD1-BENCH-20260920.md",
     "bytes": 1724,
     "ext": ".md",
@@ -20752,6 +20986,24 @@
     "linhas": 34,
     "sha256": "332e7fb32e0815daca66667a5bf6879c1abaad451f9b5394960de7ded175b163",
     "flags": ""
+  },
+  {
+    "path": "receipts/MU_RLL_MODEL_BIFURCATION_FCISUG_V1_20261126.md",
+    "bytes": 2127,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 51,
+    "sha256": "72f0bc70b5fc1cc8e9b48cd220cb94cea048ecbfefc4cdc332303f4eca55e5c1",
+    "flags": "token_vazio_declared"
+  },
+  {
+    "path": "receipts/MU_RLL_S15_SCIENCE_OVERLAP_20261129.md",
+    "bytes": 2144,
+    "ext": ".md",
+    "tipo": "documentation_md",
+    "linhas": 21,
+    "sha256": "50370e5bc93fa91c900ff12bb24d08b06074e965f9bda930ecc91bb7c516e4df",
+    "flags": "mentions_synthetic,token_vazio_declared"
   },
   {
     "path": "receipts/RLL_RP_FORMAL_RECONCILIATION_20260914.json",
@@ -24742,11 +24994,11 @@
   },
   {
     "path": "rx/adaptive_geometry.py",
-    "bytes": 5754,
+    "bytes": 9108,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 162,
-    "sha256": "dc2f86247c2a329f21fe61f15ee61157f5d1dd20c6d74fbfa632c91516fdf1cc",
+    "linhas": 223,
+    "sha256": "55968959ed9ff1d37ada5291cbe473fd93d51c9d5e3699a18909d4c8a5eec0fa",
     "flags": "token_vazio_declared"
   },
   {
@@ -24876,6 +25128,15 @@
     "flags": "token_vazio_declared"
   },
   {
+    "path": "rx/redshift_drift.py",
+    "bytes": 2759,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 77,
+    "sha256": "9ec2faee86ae6a8d427d9ade71884c508c14cd26b113c41ec22d6c03f22e5f96",
+    "flags": ""
+  },
+  {
     "path": "rx/region_router.py",
     "bytes": 5195,
     "ext": ".py",
@@ -24919,6 +25180,15 @@
     "linhas": 192,
     "sha256": "0c8d8cb0d6a68453012d66e574a1d149e517c8a40c42fd36233acdd2253a5c3a",
     "flags": ""
+  },
+  {
+    "path": "rx/spatial_diagonal_geometry.py",
+    "bytes": 6657,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 152,
+    "sha256": "75bab86501ee237ddffc494d39c321da0a7826d71883a6bd8145f2b5cf07a7c1",
+    "flags": "token_vazio_declared"
   },
   {
     "path": "rx/toroidal_geodesic_stability.py",
@@ -25332,6 +25602,15 @@
     "tipo": "data_or_result",
     "linhas": 102,
     "sha256": "f76c343e98d8c64ef107e39992eba8bb3bfcdbef80fbbe69ec6a96dab4441494",
+    "flags": "token_vazio_declared"
+  },
+  {
+    "path": "schemas/rll_bao_boundary_diagnostics_v1.schema.json",
+    "bytes": 2295,
+    "ext": ".json",
+    "tipo": "data_or_result",
+    "linhas": 101,
+    "sha256": "2d6b08ca244b395c8e611323717f997d87e4bf9b021c69a8e7092c586fbcfea2",
     "flags": "token_vazio_declared"
   },
   {
@@ -25759,11 +26038,11 @@
   },
   {
     "path": "scripts/check_rll_growth.py",
-    "bytes": 10745,
+    "bytes": 12502,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 292,
-    "sha256": "cdef9b356a75e2421f4c62a424adb8d9f5322b4541ea24ca58f0bf23cf35cffb",
+    "linhas": 321,
+    "sha256": "cac88de824e903473bb6fee79f816a5ac536ff8cc8b15e9da5bdfa26b3877fbe",
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
@@ -25783,6 +26062,15 @@
     "linhas": 72,
     "sha256": "ad980b2c79fba82b949f18b3bb0337ee34d0b40abcf1106e7d3d40efcec55684",
     "flags": "cosmology_validation_marker"
+  },
+  {
+    "path": "scripts/ci/rafaelia_provider_ruleset_v1.py",
+    "bytes": 21193,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 421,
+    "sha256": "0d642819fe75ade55f9efe96228414014921715385c75a934c79357360633580",
+    "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
     "path": "scripts/close_scientific_cycle.py",
@@ -26502,6 +26790,15 @@
     "tipo": "source_code",
     "linhas": 260,
     "sha256": "d0aaa192e43de68a9597d5c4b60dac09518c4a9caa7569799a961c893b4e39f2",
+    "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "scripts/run_bao_only_from_g4_v1.py",
+    "bytes": 8046,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 172,
+    "sha256": "1ff2c73703b7cf5480ef47451a94269ff4806fcf66837cbc1a51ab53f5e4388c",
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
@@ -27766,11 +28063,11 @@
   },
   {
     "path": "tests/test_adaptive_geometry.py",
-    "bytes": 1472,
+    "bytes": 4877,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 35,
-    "sha256": "bac17651aaf2e32c77f19b17553cf853a7e57cfbb04618d39789512956460027",
+    "linhas": 130,
+    "sha256": "a72e61c474bc286c2143a5fc62e9b98e415e12e70fe5266b5df9d84f1a142a6d",
     "flags": "cosmology_validation_marker"
   },
   {
@@ -27807,6 +28104,33 @@
     "tipo": "source_code",
     "linhas": 70,
     "sha256": "bc5fb62e7f2f85bce8bcafae6e40d6b0529640c3bd8546622a0c3204a834f0d3",
+    "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_bao_boundary_gate_v1.py",
+    "bytes": 2779,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 66,
+    "sha256": "28a86a032beee97ab946f5818fd5cb390f404f9a065f106a37871d045b471226",
+    "flags": "cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_bao_boundary_receipt_contract_v1.py",
+    "bytes": 3390,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 75,
+    "sha256": "bd13c8c4481fab6fe5e837697f66ac4ded5d2e2aba93a703729700d9e1e1d5e5",
+    "flags": "mentions_synthetic,token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_bao_only_g4_v1.py",
+    "bytes": 3719,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 78,
+    "sha256": "920fd4f0749a5b41aee8a4cd6e091040e2e7227b3b105ad73ad96d57af1b5292",
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
@@ -28063,11 +28387,11 @@
   },
   {
     "path": "tests/test_desi_covariance_order_receipt.py",
-    "bytes": 1815,
+    "bytes": 5862,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 44,
-    "sha256": "6022eae2045f6c084a1a4ebd931811e1f69efc6a969f3eb7ece3c87b98b188d1",
+    "linhas": 134,
+    "sha256": "40bbec0cf0b47636491bd667130ac50c0b909efec893e16624ad098ca99430c8",
     "flags": "cosmology_validation_marker"
   },
   {
@@ -28342,11 +28666,11 @@
   },
   {
     "path": "tests/test_g4_background_tournament.py",
-    "bytes": 3386,
+    "bytes": 5061,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 92,
-    "sha256": "0d6938a8b9041ad0cd8f538f5ce8147c9e5e3497d7f5d0abad79ae2556febe75",
+    "linhas": 129,
+    "sha256": "22d0b456b95b2f48343c7b62caccc41087826c79796be582ab79336e36842f80",
     "flags": "cosmology_validation_marker"
   },
   {
@@ -28357,6 +28681,24 @@
     "linhas": 216,
     "sha256": "abe74026e0e294b2b74ecae06e94a6b496bc29e1413dd9573605b14b33269b21",
     "flags": "cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_g4_nested_null_optimization_v1.py",
+    "bytes": 5192,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 119,
+    "sha256": "bd7b549082c9ca38be691cb9b8a782fb9138b377034f56af343570e98ca3cf12",
+    "flags": "mentions_synthetic,cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_g4_rll_effective_wa_v1.py",
+    "bytes": 2485,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 71,
+    "sha256": "579b72033bb33883008ebdd3fd46bcc528283e5c034457ef9f2ce3fed5008038",
+    "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
     "path": "tests/test_g5_canonical_background_manifest.py",
@@ -28674,6 +29016,15 @@
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
+    "path": "tests/test_multibase_octice_roots_v2.py",
+    "bytes": 5161,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 117,
+    "sha256": "54f749aafef89a1f2649a107c465581e185c0f9ec9e92bd57720221f519003cf",
+    "flags": "cosmology_validation_marker"
+  },
+  {
     "path": "tests/test_multilayer_circle_polygon_geometry_v1.py",
     "bytes": 1878,
     "ext": ".py",
@@ -28744,6 +29095,15 @@
     "linhas": 104,
     "sha256": "690fe69f7e76e9ac46e94f15b90613122bd531c1d31eea07648be9b3d2052a50",
     "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_open_math_spectral_topology_v1.py",
+    "bytes": 3952,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 95,
+    "sha256": "1e641bfb66237cd94e932a7037a683931812d1edddac1b2fb48274925d919ddb",
+    "flags": "cosmology_validation_marker"
   },
   {
     "path": "tests/test_orbital_outputs.py",
@@ -28827,6 +29187,15 @@
     "flags": "cosmology_validation_marker"
   },
   {
+    "path": "tests/test_prime_geometry_v1.py",
+    "bytes": 1980,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 46,
+    "sha256": "2caadc3c7f3ac81b036a5a1d2bd7b91da37c180ca3c71663289245205a79d98c",
+    "flags": "mentions_synthetic,cosmology_validation_marker"
+  },
+  {
     "path": "tests/test_project_source_seed.py",
     "bytes": 3043,
     "ext": ".py",
@@ -28881,6 +29250,15 @@
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
+    "path": "tests/test_radix_trajectory_v1.py",
+    "bytes": 3701,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 86,
+    "sha256": "32dde61418b91c78053192f55c810d197a3b3ec31305ee128a366ad5558d292c",
+    "flags": "cosmology_validation_marker"
+  },
+  {
     "path": "tests/test_rafaelia_authorial_formula_registry.py",
     "bytes": 994,
     "ext": ".py",
@@ -28888,6 +29266,15 @@
     "linhas": 29,
     "sha256": "37888e78bab50800fe11dc5eeeb537822aea619c634b5c8b83f9724279ec3acd",
     "flags": "cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_rafaelia_provider_ruleset_v1.py",
+    "bytes": 26645,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 475,
+    "sha256": "4ef05ca5030f990b2a79c40f53865e7bd911c564468621a06513e11d6e32020e",
+    "flags": "mentions_mock_or_placeholder,token_vazio_declared,cosmology_validation_marker"
   },
   {
     "path": "tests/test_rare_events_registry.py",
@@ -29025,6 +29412,15 @@
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
+    "path": "tests/test_rll_age_gate.py",
+    "bytes": 2600,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 59,
+    "sha256": "959badc6b8c87ba9e598673f70ef7e401d822226ec861d57caaff348e0af7bef",
+    "flags": "cosmology_validation_marker"
+  },
+  {
     "path": "tests/test_rll_agent_authority.py",
     "bytes": 11665,
     "ext": ".py",
@@ -29062,11 +29458,11 @@
   },
   {
     "path": "tests/test_rll_android_ci_merge_no_regression.py",
-    "bytes": 3171,
+    "bytes": 3259,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 75,
-    "sha256": "8adbe8dc5549bad4b302f5540c60b3d3f1562199a82c16c34f0b2ee627e0b6cb",
+    "linhas": 76,
+    "sha256": "05a7b0864f946187aa438c114a4b6eb13bf6f5c8a850df3be47b78b40e0aa699",
     "flags": "cosmology_validation_marker"
   },
   {
@@ -29404,11 +29800,11 @@
   },
   {
     "path": "tests/test_rll_credential_authority.py",
-    "bytes": 10264,
+    "bytes": 12788,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 324,
-    "sha256": "fb1faa8b71257dd3b967c8980c637adc19698e4e552914e32e36964320b6c283",
+    "linhas": 379,
+    "sha256": "bdadd7104c21328a0d5a5e897feb441fd485efef304f4bc2ce16078e8648ca8a",
     "flags": "mentions_mock_or_placeholder,cosmology_validation_marker"
   },
   {
@@ -29418,6 +29814,15 @@
     "tipo": "source_code",
     "linhas": 78,
     "sha256": "d693596016c7c0e872bc59f12a9bc5ba20357db8319e990beebbfa01bbef1a28",
+    "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_rll_crossmodal_gate.py",
+    "bytes": 4453,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 129,
+    "sha256": "a61650629401b595989625cf96718d95e2eb8b3b1b2d1c8538dbbcbe49e104f0",
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
@@ -29527,6 +29932,15 @@
     "linhas": 108,
     "sha256": "e73984a91660674f966e6797b919b7372c846daec30efc17bce96e2baa218002",
     "flags": "cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_rll_eboss_dr16_qso_custody_v1.py",
+    "bytes": 2103,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 52,
+    "sha256": "78d7cc30bff4f24a47f3894bb1db8eaeb72166285184f4bdc3eb77da9438315b",
+    "flags": "mentions_synthetic,mentions_mock_or_placeholder,cosmology_validation_marker"
   },
   {
     "path": "tests/test_rll_edge_science_water_matrix.py",
@@ -29718,6 +30132,15 @@
     "flags": "cosmology_validation_marker"
   },
   {
+    "path": "tests/test_rll_growth_input_fail_closed_v1.py",
+    "bytes": 3006,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 74,
+    "sha256": "2ede4e720b2e75dea67cc56b853c8afe92c48ae4def280b1f5930c27806b2466",
+    "flags": "cosmology_validation_marker"
+  },
+  {
     "path": "tests/test_rll_growth_semantics_abc.py",
     "bytes": 1814,
     "ext": ".py",
@@ -29826,6 +30249,42 @@
     "flags": "cosmology_validation_marker"
   },
   {
+    "path": "tests/test_rll_literature_append_plan.py",
+    "bytes": 4294,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 83,
+    "sha256": "34b0918ec4931f47f63212722afaa2caf52818718e15452700f5ab28651b7705",
+    "flags": "cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_rll_literature_cc_loubser.py",
+    "bytes": 3816,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 69,
+    "sha256": "75f7adef8719cfcaa86348e39728ab7c87c0703266760a05620721e69b739f57",
+    "flags": "cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_rll_literature_offline.py",
+    "bytes": 8955,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 155,
+    "sha256": "8e0dfb797cd106231d3475dca62920cc9784fdc703c2c98868ed51cfa84c5664",
+    "flags": "mentions_synthetic,mentions_mock_or_placeholder,cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_rll_literature_writer_preflight.py",
+    "bytes": 6332,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 124,
+    "sha256": "e495e5044921b1b51a8f6feca686876a2e1e5a8433eb6d6449c4f04b81bc2c22",
+    "flags": "cosmology_validation_marker"
+  },
+  {
     "path": "tests/test_rll_main_deployment_path.py",
     "bytes": 3762,
     "ext": ".py",
@@ -29877,6 +30336,15 @@
     "tipo": "source_code",
     "linhas": 107,
     "sha256": "84de1bd5c07caa19cc23951d213d11bff4322c9fc2ce5994e4ffa5abe07a784e",
+    "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_rll_model_bifurcation_gate_v1.py",
+    "bytes": 4875,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 111,
+    "sha256": "36d6529d484ca9c8e532e979990d2215a55ff39ab666180e3b5fdaea5e281651",
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
@@ -30096,6 +30564,15 @@
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
+    "path": "tests/test_rll_pipeline_reconciliation_gate.py",
+    "bytes": 6609,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 135,
+    "sha256": "c98e93787e4649dc7f77d99295dd5eca3ed9167000b6d6b5251603273c132cf4",
+    "flags": "mentions_mock_or_placeholder,token_vazio_declared,cosmology_validation_marker"
+  },
+  {
     "path": "tests/test_rll_prime_base_abscissa_curve_v1.py",
     "bytes": 3113,
     "ext": ".py",
@@ -30174,6 +30651,15 @@
     "tipo": "source_code",
     "linhas": 36,
     "sha256": "79466f565a3d460ab2187ca32e8e5e0a8e6e8843c353c41bfe8aedbf5ecc6dc5",
+    "flags": "cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_rll_receipt_cli.py",
+    "bytes": 2287,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 52,
+    "sha256": "2891eb3881ffa98ad5a60b38cd67e8c5d0fd06e387791961c11c2bed34bf7820",
     "flags": "cosmology_validation_marker"
   },
   {
@@ -30348,6 +30834,15 @@
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
+    "path": "tests/test_rll_source_overlap_gate_s15.py",
+    "bytes": 3665,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 67,
+    "sha256": "d0ebf2e291d394f435ac02db1f1d13a93558a9062d5a22085f6dc7e15b64272d",
+    "flags": "cosmology_validation_marker"
+  },
+  {
     "path": "tests/test_rll_state_reconciliation_gate_v1.py",
     "bytes": 2350,
     "ext": ".py",
@@ -30501,6 +30996,15 @@
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
+    "path": "tests/test_rll_vector_likelihood_regression_s15.py",
+    "bytes": 3158,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 72,
+    "sha256": "4548ce62768da8d8cfa2ad8ee1693446719c160a48abe43c43c447bd8d26cfcf",
+    "flags": "cosmology_validation_marker"
+  },
+  {
     "path": "tests/test_rll_vectras_sqrt3_2_governance.py",
     "bytes": 2415,
     "ext": ".py",
@@ -30564,6 +31068,15 @@
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
+    "path": "tests/test_rll_ws01_distance_v2.py",
+    "bytes": 1248,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 30,
+    "sha256": "7bdc1237e43ca8cf7a1a93b830acaa9a4ed960c3ebd7ecead5b42661cebde119",
+    "flags": "cosmology_validation_marker"
+  },
+  {
     "path": "tests/test_rll_zero_job_workflow_preflight_v1.py",
     "bytes": 973,
     "ext": ".py",
@@ -30607,6 +31120,15 @@
     "linhas": 36,
     "sha256": "7fc36ae222baea41f366c74ad8e06b85316d0d5b9ce2548186e6736f32f31fd4",
     "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_rx_redshift_drift.py",
+    "bytes": 3627,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 75,
+    "sha256": "fa3944e1a7752b01cdd8c526743ce8602114d171d9a5619c0d4df4d4b339b30c",
+    "flags": "mentions_synthetic,mentions_mock_or_placeholder,cosmology_validation_marker"
   },
   {
     "path": "tests/test_rx_scientific_gate_graph.py",
@@ -30760,6 +31282,15 @@
     "linhas": 32,
     "sha256": "936e5c91aa2c2dea2bfa8c20e895cec2963271708bdbe97b5956a2713a6f585a",
     "flags": "cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_spatial_diagonal_geometry.py",
+    "bytes": 3731,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 77,
+    "sha256": "5af90b10f868966f3612924daa16a5d692e84ffddf241e49ba796d4664d9a6e0",
+    "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
     "path": "tests/test_sqrt3_2_freestanding_kernel.py",
@@ -31491,6 +32022,15 @@
     "flags": "token_vazio_declared"
   },
   {
+    "path": "tools/bao_boundary_gate_v1.py",
+    "bytes": 4246,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 83,
+    "sha256": "d5fda9fa4c257d706d5e9d3b276cd44346680181a9f4b44979e0a7d3cd18a24b",
+    "flags": "token_vazio_declared"
+  },
+  {
     "path": "tools/bootstrap_failsafe.py",
     "bytes": 7283,
     "ext": ".py",
@@ -31537,12 +32077,12 @@
   },
   {
     "path": "tools/build_desi_covariance_order_receipt.py",
-    "bytes": 8796,
+    "bytes": 19615,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 199,
-    "sha256": "f735b692e89e97598a2fd8c9527040f7eb04480ae5e7178c907b47a836f466f1",
-    "flags": ""
+    "linhas": 385,
+    "sha256": "b8ba007d1255bcfa23cdcb841437667e9949cdeedfd89da2177f636035314f0d",
+    "flags": "token_vazio_declared"
   },
   {
     "path": "tools/build_g5_canonical_background_manifest.py",
@@ -31653,6 +32193,15 @@
     "flags": ""
   },
   {
+    "path": "tools/ci/rll_model_bifurcation_gate_v1.py",
+    "bytes": 7978,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 187,
+    "sha256": "39aed82990f2d5530ba46deab9d3077284c0acb3359ea10345bbdf9aee6512eb",
+    "flags": "token_vazio_declared"
+  },
+  {
     "path": "tools/ci/rll_pr_merge_guard_offline_v1.py",
     "bytes": 4411,
     "ext": ".py",
@@ -31660,6 +32209,15 @@
     "linhas": 109,
     "sha256": "36f655f95791a67f83e27e38d052fca003ef38598a37dc7ab793ea25ecdd6843",
     "flags": ""
+  },
+  {
+    "path": "tools/ci/rll_source_overlap_gate_s15.py",
+    "bytes": 4898,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 101,
+    "sha256": "c08deb325b8ed4d321b2f072af2ca6859f759d6def8ff0f384708257eb304c57",
+    "flags": "token_vazio_declared"
   },
   {
     "path": "tools/ci/rll_state_reconciliation_gate_v1.py",
@@ -31678,6 +32236,15 @@
     "linhas": 133,
     "sha256": "defbf9ce128a27bd10527727ac9f0e73c7728fe50ea872837a6435220c648166",
     "flags": ""
+  },
+  {
+    "path": "tools/ci/validate_bao_boundary_receipt_v1.py",
+    "bytes": 9629,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 190,
+    "sha256": "65113da625eb830e7d62b8977c35d04f37c260d6302641a75a7eb0d13f4196ce",
+    "flags": "token_vazio_declared"
   },
   {
     "path": "tools/ci_scientific_skills.py",
@@ -31717,11 +32284,11 @@
   },
   {
     "path": "tools/desi_dr2_vector_likelihood_adapter.py",
-    "bytes": 3311,
+    "bytes": 5866,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 69,
-    "sha256": "c791536ad938bbdf39d8d387e1e08fb997903c16c818d7093c490889b1479e74",
+    "linhas": 119,
+    "sha256": "fe474fef02de7126546160162fcce4fb953d3d240d2f2330708113a1a1f8061c",
     "flags": ""
   },
   {
@@ -31887,6 +32454,42 @@
     "flags": "token_vazio_declared"
   },
   {
+    "path": "tools/math/multibase_octice_roots_v2.py",
+    "bytes": 10307,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 261,
+    "sha256": "d272397428e44f92240ba67acc71e25989f9ff8269b789095f850ac25f624872",
+    "flags": "mentions_synthetic,token_vazio_declared"
+  },
+  {
+    "path": "tools/math/open_math_spectral_topology_v1.py",
+    "bytes": 13696,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 289,
+    "sha256": "43f4a399af9cfc603215358fcbad032a7252613368f7f5e0ff9c9c7198086220",
+    "flags": "mentions_synthetic,token_vazio_declared"
+  },
+  {
+    "path": "tools/math/prime_geometry_v1.py",
+    "bytes": 8438,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 216,
+    "sha256": "78a9ac2b05c216b46f6b7b47810134bd363ef7795138ef85dd12b8c2794d1e3d",
+    "flags": "token_vazio_declared"
+  },
+  {
+    "path": "tools/math/radix_trajectory_v1.py",
+    "bytes": 4595,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 121,
+    "sha256": "de710a70fec6b8a0103259471df68e7cba7c4c7da7fc4f1f62c45808709f0418",
+    "flags": "mentions_synthetic"
+  },
+  {
     "path": "tools/normalize_model_comparison_csv.py",
     "bytes": 3219,
     "ext": ".py",
@@ -31983,6 +32586,15 @@
     "tipo": "source_code",
     "linhas": 263,
     "sha256": "0bfdccf2735ffe7e91467b864d1efdd22accd3f8cc7db46cf6e4044a70c70bc5",
+    "flags": ""
+  },
+  {
+    "path": "tools/rll_age_gate.py",
+    "bytes": 2344,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 57,
+    "sha256": "a0fb60b61764e06901f4d369b6872a077be2629d72043488fc3c2b2f11d8ce95",
     "flags": ""
   },
   {
@@ -32121,6 +32733,15 @@
     "flags": "token_vazio_declared"
   },
   {
+    "path": "tools/rll_crossmodal_gate.py",
+    "bytes": 7789,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 164,
+    "sha256": "34d2d342ac8e5d479e62ed4d10d93fff9b9cfb4f391b58ccda0292bdf5a91883",
+    "flags": "token_vazio_declared"
+  },
+  {
     "path": "tools/rll_current_rx_source_freeze.py",
     "bytes": 9200,
     "ext": ".py",
@@ -32145,6 +32766,24 @@
     "tipo": "source_code",
     "linhas": 114,
     "sha256": "d7d4a7298d6781770cfb27c85de758c23645299c66c1bd3de6508d8ace1651e6",
+    "flags": "token_vazio_declared"
+  },
+  {
+    "path": "tools/rll_eboss_dr16_qso_custody_v1.py",
+    "bytes": 4789,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 115,
+    "sha256": "654483eaa19b84c50a7daf299b2d3dd12512f16f7b37ae33afd93fd40e151bb0",
+    "flags": "token_vazio_declared"
+  },
+  {
+    "path": "tools/rll_effective_wa_preflight_v1.py",
+    "bytes": 2675,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 72,
+    "sha256": "f79df092d2ab8a42d4c1f2fc99508bef4d739432fa4adda523fe8a6b02db97ed",
     "flags": "token_vazio_declared"
   },
   {
@@ -32292,6 +32931,42 @@
     "flags": ""
   },
   {
+    "path": "tools/rll_literature.py",
+    "bytes": 5635,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 116,
+    "sha256": "223d22eee9511df3a24c4ce4d0a0ecfd74054e36c16c625a9f3a6af0ab3843ec",
+    "flags": ""
+  },
+  {
+    "path": "tools/rll_literature_append_plan.py",
+    "bytes": 2615,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 60,
+    "sha256": "298d1ce444ee74aaf3fecefd3da0212c594c0a576c4435ff4476ce6d8322b04e",
+    "flags": ""
+  },
+  {
+    "path": "tools/rll_literature_cc_loubser.py",
+    "bytes": 6282,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 126,
+    "sha256": "22571317038f9247c631d278af27988f786bdf37471ff5481a94452aeb7233bc",
+    "flags": ""
+  },
+  {
+    "path": "tools/rll_literature_writer_preflight.py",
+    "bytes": 4235,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 106,
+    "sha256": "16173a47f6172edb0689dd8f56207426c1cb3f0a047396f3f2e7f854c04750c5",
+    "flags": ""
+  },
+  {
     "path": "tools/rll_main_deployment_path.py",
     "bytes": 5152,
     "ext": ".py",
@@ -32427,6 +33102,15 @@
     "flags": "mentions_synthetic,token_vazio_declared"
   },
   {
+    "path": "tools/rll_pipeline_reconciliation_gate.py",
+    "bytes": 17071,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 357,
+    "sha256": "5c96209ba54514769ddd70033b56a81efc04cf937d911552bf7cb9310daee0a8",
+    "flags": "token_vazio_declared"
+  },
+  {
     "path": "tools/rll_prime_base_abscissa_curve_v1.py",
     "bytes": 3632,
     "ext": ".py",
@@ -32443,6 +33127,15 @@
     "linhas": 226,
     "sha256": "fbbd0eb3697f6db2279ec07882f1e0efca7c49a0d474e3e47ae613f33c9efeaa",
     "flags": "token_vazio_declared"
+  },
+  {
+    "path": "tools/rll_publication_cross.py",
+    "bytes": 7517,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 161,
+    "sha256": "476d93395ef1c16f9d5942f2bf3f7555902998e4804059111ab2ff320d7e7800",
+    "flags": ""
   },
   {
     "path": "tools/rll_qcd_s_sector_bound.py",
@@ -32598,6 +33291,15 @@
     "flags": "token_vazio_declared"
   },
   {
+    "path": "tools/rll_ws01_distance_v2.py",
+    "bytes": 4823,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 104,
+    "sha256": "693f607181a1c0c5e28b9e2e5f98836bc903bd0f4a94ae8d951d112ec09d126c",
+    "flags": ""
+  },
+  {
     "path": "tools/rll_ws01_ws02_ws21_ws23_bridge.py",
     "bytes": 9965,
     "ext": ".py",
@@ -32617,11 +33319,11 @@
   },
   {
     "path": "tools/run_g4_background_tournament.py",
-    "bytes": 32370,
+    "bytes": 36472,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 732,
-    "sha256": "60eba84072dc79d663813a375c51d83000c5c7894eb21c864f5a6efa8cbc2362",
+    "linhas": 812,
+    "sha256": "30c0c731fa1f3366cd7ac1c2d9caee209330552996f9cb0902f3861bca015abc",
     "flags": "token_vazio_declared"
   },
   {
@@ -32761,11 +33463,11 @@
   },
   {
     "path": "tools/rx_semantic_parity.py",
-    "bytes": 8301,
+    "bytes": 8862,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 244,
-    "sha256": "610470930205617b72bf4c94b25302c97501b02c81ce5a83fdcbad589d645bbc",
+    "linhas": 251,
+    "sha256": "93a489af3f3fb7aa2f2dab71d8d76f4a68f61069f917e30885828d4eb3568b8a",
     "flags": ""
   },
   {
@@ -33202,11 +33904,11 @@
   },
   {
     "path": "tools/validate_rll_credential_authority.py",
-    "bytes": 21133,
+    "bytes": 21587,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 496,
-    "sha256": "cef8077577f07373cfb79e99a88daff4b3c974688bf8806e1306cd4735fbf041",
+    "linhas": 507,
+    "sha256": "2e3a43964cf8f385fd90431871c9163f8ac88d6e5cbb209558e63291799ddcf1",
     "flags": "token_vazio_declared"
   },
   {
@@ -34075,20 +34777,20 @@
   },
   {
     "path": "validacao_real/run_rx_multiprobe.py",
-    "bytes": 12640,
+    "bytes": 13568,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 394,
-    "sha256": "931bc5e4586f638dd35d456be7c7e8df98289bffa1d8a7ead7430e4b6cc82e29",
+    "linhas": 411,
+    "sha256": "2151c44eef5f28dd3a651f252d94840fcdf43f1dfbb7405c84d738c24794641d",
     "flags": "token_vazio_declared"
   },
   {
     "path": "validacao_real/run_rx_pipeline.py",
-    "bytes": 13912,
+    "bytes": 15061,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 452,
-    "sha256": "afc561f5a27e4baab5b6c59361adaaa9f74ad0fbafb68c0759966390e1ee1a93",
+    "linhas": 473,
+    "sha256": "5a6c14a4ef46571f7981002fe0b7fd6d80b9902590bb902c61de2aa206fae644",
     "flags": "token_vazio_declared"
   },
   {

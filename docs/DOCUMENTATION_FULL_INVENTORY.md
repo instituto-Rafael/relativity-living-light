@@ -7,17 +7,17 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 
 | Métrica | Valor |
 |---|---:|
-| `tracked_files_total` | 3818 |
-| `cataloged_files` | 3807 |
+| `tracked_files_total` | 3896 |
+| `cataloged_files` | 3885 |
 | `uncataloged_or_error_files` | 0 |
-| `total_bytes` | 57277164 |
-| `total_text_lines` | 564579 |
-| `markdown_files` | 1232 |
-| `yml_yaml_files` | 254 |
-| `github_workflow_yml_files` | 122 |
-| `data_or_result_files` | 1021 |
+| `total_bytes` | 57745220 |
+| `total_text_lines` | 573995 |
+| `markdown_files` | 1247 |
+| `yml_yaml_files` | 258 |
+| `github_workflow_yml_files` | 124 |
+| `data_or_result_files` | 1031 |
 
-**Total de arquivos catalogados:** 3807
+**Total de arquivos catalogados:** 3885
 
 ## Inventário completo
 
@@ -55,8 +55,8 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `.github/workflow-architecture/github-actions-capabilities.v1.yml` | 7197 | `.yml` | `config_yml` | 192 | `f264b79ca5362cb00e5cd6e62e5197f2d0da55f6587df994c753bb9c4269b203` | `token_vazio_declared` |
 | `.github/workflow-architecture/github-actions-capabilities.v2.yml` | 3495 | `.yml` | `config_yml` | 89 | `dfba1f7cbcb061dd792112b6e43a074caae69bd0128d98a84bd12c2784f1eb16` | `token_vazio_declared` |
 | `.github/workflow-architecture/invariants.v1.yml` | 9296 | `.yml` | `config_yml` | 306 | `8df78a20a3d1ce421d00fa367e1303dd590b152729702494325c28aafe1c0403` | `token_vazio_declared` |
-| `.github/workflow-contract.yml` | 16590 | `.yml` | `config_yml` | 337 | `76ee0f85c87e53b7f0241a4526f25b58fe0399399962df00529ade64becc68da` | `token_vazio_declared` |
-| `.github/workflow-orchestrator/BRANCH_MATURITY.md` | 5196 | `.md` | `documentation_md` | 153 | `039df4073db048aa4564add4186a1a42f2894ba3a32727f9189b28e8ac592b77` | `token_vazio_declared` |
+| `.github/workflow-contract.yml` | 16590 | `.yml` | `config_yml` | 337 | `5bd680d1d169b396b92b096a253a9b8c2d97dee0f922bbd92b5b99b3f91f8463` | `token_vazio_declared` |
+| `.github/workflow-orchestrator/BRANCH_MATURITY.md` | 5426 | `.md` | `documentation_md` | 155 | `8caf513e974db1c7127ad11425ac860797e92a2ad6849b8fa9a206a6113c4af1` | `token_vazio_declared` |
 | `.github/workflow-orchestrator/README.md` | 1856 | `.md` | `documentation_md` | 23 | `9770d354918ed27b2a60543e483c235b29b1510c322847a9dde385491e680606` | `` |
 | `.github/workflow-orchestrator/catalog.yml` | 2502 | `.yml` | `config_yml` | 96 | `d4ac5943ef247e38700068eefd20b73c2f10d25db3a7f634a6def55ab8c8a4a0` | `` |
 | `.github/workflow-orchestrator/requirements.txt` | 14 | `.txt` | `other` | 1 | `0969da99a0bc2a1b71ed50584560f4588a37567ac63af3ddbaf3c4617ca5621a` | `` |
@@ -78,7 +78,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `.github/workflows/act-dr6-posterior-preflight-v2.yml` | 5056 | `.yml` | `github_workflow_yml` | 106 | `201910a439c38e184f1fc7eead0149fd98ce1baad0abbb34523c0e813b9e788b` | `token_vazio_declared` |
 | `.github/workflows/act-dr6-reference-chain-custody.yml` | 4791 | `.yml` | `github_workflow_yml` | 106 | `6a5010932ed82fb6f7295177c83615fdfa8be4458b33a406dca7de2fa067af53` | `token_vazio_declared` |
 | `.github/workflows/all-ref-topology-census.yml` | 7114 | `.yml` | `github_workflow_yml` | 154 | `44343a109a4e1278bd8a9e4f562b850ed782f352e9d153e257362e1922fbe7df` | `` |
-| `.github/workflows/android-build.yml` | 7450 | `.yml` | `github_workflow_yml` | 191 | `7ff2c2cab993067865548b39a68d03c6946807e1d69ec8356881f01ac642d4fd` | `` |
+| `.github/workflows/android-build.yml` | 7482 | `.yml` | `github_workflow_yml` | 192 | `c94f127a4c1a9bbe97cf4940ceaa223e46978c7bb47583e37298ec63002238c0` | `` |
 | `.github/workflows/bayes_analysis.yml` | 394 | `.yml` | `github_workflow_yml` | 18 | `46d56752d2dbe030389906ce1c1a4d8be4c4b092e87546c98b2edf63b5b508f4` | `` |
 | `.github/workflows/branch-maturity-v2.yml` | 1485 | `.yml` | `github_workflow_yml` | 46 | `387927d8be979a3f239adf87ceb87de3505efb7654eb8d3dd85bee75b1bc148b` | `` |
 | `.github/workflows/calc-data.yml` | 5305 | `.yml` | `github_workflow_yml` | 130 | `1910b44f09a110125f32e4f0bde2d43aee21e958bc6f398f6c4602eaf8fa24cf` | `mentions_synthetic,mentions_mock_or_placeholder` |
@@ -101,21 +101,22 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `.github/workflows/formulas-artifacts.yml` | 1029 | `.yml` | `github_workflow_yml` | 40 | `6fd8a51e669c2633bba93bf0ed3e8c545ff5460a5c7979695664a959f7f8f31f` | `` |
 | `.github/workflows/frontier-research-composition.yml` | 11476 | `.yml` | `github_workflow_yml` | 265 | `ee4a89694e9a7f791fee41204882a289943b7adcca5ea3ab37bd1bce30cafc04` | `token_vazio_declared` |
 | `.github/workflows/geometric-mutation-matrix.yml` | 11066 | `.yml` | `github_workflow_yml` | 277 | `dae014de1cb164d52d0168a51dfcf847c2c7a19d30e3b1ecb2414001b2660b78` | `mentions_synthetic,token_vazio_declared` |
-| `.github/workflows/github-platform-assurance-v2.yml` | 7310 | `.yml` | `github_workflow_yml` | 179 | `7fa6947394cff7f8ca5bc22edd58fea09154347ad1c12fbce29ab1590766521f` | `token_vazio_declared` |
-| `.github/workflows/github-platform-assurance.yml` | 5787 | `.yml` | `github_workflow_yml` | 172 | `8e07d5c5a1f345b6ac3442a0989e78e834075a30f993bfd557f02e412508e2c7` | `token_vazio_declared` |
+| `.github/workflows/github-platform-assurance-v2.yml` | 7310 | `.yml` | `github_workflow_yml` | 179 | `eab1a1e4a9147831474e23960e5df9fc959fd5011f019fba3b89647e74d4cd2a` | `token_vazio_declared` |
+| `.github/workflows/github-platform-assurance.yml` | 5787 | `.yml` | `github_workflow_yml` | 172 | `2a77d1887e79687fe8c99d86a55d49418fda18b3f20357014b2ec0a9673d42b2` | `token_vazio_declared` |
 | `.github/workflows/giza-academic-intake-4h.yml` | 4015 | `.yml` | `github_workflow_yml` | 106 | `92fadd109ad2a05658cbbc0589a1f0e99fa1e769ad9837b518ac940f7c06dcd7` | `` |
 | `.github/workflows/h0-rd-ablation.yml` | 6603 | `.yml` | `github_workflow_yml` | 151 | `2dc98c73d4b94c83cb844452034a46b989cdee4752683c9f01b1d46601236ea4` | `token_vazio_declared` |
 | `.github/workflows/hypothesis-instability-orchestrator.yml` | 3909 | `.yml` | `github_workflow_yml` | 110 | `b342702ae11f4bd24d33911efc304e808a869208fa0d0a45c0265c928ca1412a` | `` |
 | `.github/workflows/iml_artifact.yml` | 1741 | `.yml` | `github_workflow_yml` | 64 | `4b927fcf04fa02a3dac04b1c0898b1e539401f9db98eae7c815c88cf6d6ebf3a` | `` |
 | `.github/workflows/import-data.yml` | 4735 | `.yml` | `github_workflow_yml` | 131 | `968f4cbe79d6a820d727c04b33e02c68762c2af10de346896d2f78028e18917c` | `mentions_synthetic,mentions_mock_or_placeholder` |
-| `.github/workflows/omega-math-explorer.yml` | 3231 | `.yml` | `github_workflow_yml` | 93 | `49c49abac088cf58e0ada2a6f6d75e95909bcb4a8259587eb8597011dc076daf` | `token_vazio_declared` |
+| `.github/workflows/omega-math-explorer.yml` | 4643 | `.yml` | `github_workflow_yml` | 113 | `3c1948571a34269b9c33037a1ffe9aa91365faceb3fa37f8f1cecd0016674371` | `token_vazio_declared` |
 | `.github/workflows/orbital-shape-angular-momentum-validation.yml` | 3023 | `.yml` | `github_workflow_yml` | 83 | `2ed44121d1446c2dc9e17fbc980edbe489c95ab3d7affc0a1359acd0983d4df4` | `mentions_synthetic,mentions_mock_or_placeholder` |
 | `.github/workflows/orbital-state-vector-v2.yml` | 3086 | `.yml` | `github_workflow_yml` | 85 | `c6d76359c4b78db2bb0e484347df5e994985ab6ca0015ad0bb036a5e098aaaa4` | `mentions_synthetic,mentions_mock_or_placeholder` |
 | `.github/workflows/orcid-rll-vector-gate.yml` | 4765 | `.yml` | `github_workflow_yml` | 113 | `1b0746f53107ec7ca97016ad657f4ca9f3a1ddd9526842463df9163195a9eeae` | `mentions_synthetic` |
 | `.github/workflows/pantheon-covariance-materialization.yml` | 16201 | `.yml` | `github_workflow_yml` | 319 | `dcedb428b00891576ffbbf2d6241074e1c6e97447ba9e84f92ebca7c5d92015b` | `token_vazio_declared` |
 | `.github/workflows/poincare-7d-evidence-gate.yml` | 7458 | `.yml` | `github_workflow_yml` | 171 | `167a2fc973be06b3c2c0e446046fc9deac4ae8e966ddce61c62aea043c18bcce` | `mentions_synthetic,token_vazio_declared` |
 | `.github/workflows/polymathic-concept-matrix.yml` | 7958 | `.yml` | `github_workflow_yml` | 186 | `b499802b6cc7830c2c81813751ee1e8931ecf6ab7c98d2f10c4c1a76fcde82d5` | `mentions_synthetic,mentions_mock_or_placeholder,token_vazio_declared` |
-| `.github/workflows/python-tests.yml` | 6601 | `.yml` | `github_workflow_yml` | 174 | `85d31949578ce4872e5ef876717ad9e6e100264da3477ed108241f937c59ae70` | `token_vazio_declared` |
+| `.github/workflows/python-tests.yml` | 7465 | `.yml` | `github_workflow_yml` | 189 | `28070fdb96e6a427347c62e017b011db063fe60e62455637c270db0a18cc57a7` | `token_vazio_declared` |
+| `.github/workflows/rafaelia-provider-enforcement.yml` | 4014 | `.yml` | `github_workflow_yml` | 104 | `5d2583c85d9e5af0ebf25b22a578cc0c0bcc0191a1bcba4f233143fcf4df0a5b` | `` |
 | `.github/workflows/rare-events-evidence-gate.yml` | 2813 | `.yml` | `github_workflow_yml` | 84 | `0c630691c8d1e16540bca6ce0b2fb98a6d92e7c75a0cd6599bca6ec79570b751` | `` |
 | `.github/workflows/raw-data-manifest-status.yml` | 1867 | `.yml` | `github_workflow_yml` | 62 | `1eca35907020e2d810238a6a8cc90996fadd21d6aa758d08d834c775d7b843be` | `` |
 | `.github/workflows/real-data-bootstrap-validation.yml` | 3576 | `.yml` | `github_workflow_yml` | 105 | `fd2b242ec2510184153388e0a01db5c46a96defdf5716ea9b9628e780cdaabc1` | `mentions_synthetic,mentions_mock_or_placeholder` |
@@ -125,6 +126,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `.github/workflows/real-seed-validation-v0.yml` | 3536 | `.yml` | `github_workflow_yml` | 107 | `6f5b35bcba3a7a846429837ca400131cf55441bf7d8b5a879d00a4283ce15fd8` | `mentions_synthetic,mentions_mock_or_placeholder` |
 | `.github/workflows/repo-real-inventory.yml` | 3424 | `.yml` | `github_workflow_yml` | 100 | `f61f669ee02f75e245bfb92bfdb709712839b79b1a519a7f9765642dd73ebff5` | `mentions_synthetic,mentions_mock_or_placeholder` |
 | `.github/workflows/rll-academic-safety-route56.yml` | 3343 | `.yml` | `github_workflow_yml` | 89 | `e0af7d0d28cca2d808001e9a3c21ca5ece394702a7afd0d36fcbcdab879f9e28` | `` |
+| `.github/workflows/rll-age-gate.yml` | 931 | `.yml` | `github_workflow_yml` | 29 | `f0856dab13fa7c1a2ecae3bd6dc7c6d9581ecd71647ca561cc7c7bcf5f42453a` | `` |
 | `.github/workflows/rll-authorial-science-fabric-v1.yml` | 9917 | `.yml` | `github_workflow_yml` | 224 | `8682d258dd7179cb8f5e9cd5919c8a19835276de3464c7f761fab9afb210fc43` | `token_vazio_declared` |
 | `.github/workflows/rll-balance-report.yml` | 6744 | `.yml` | `github_workflow_yml` | 180 | `b1db13d597ccc4026a9ad80865444e0c0df9eb2ce008299e74c87b33d906df49` | `mentions_synthetic,token_vazio_declared` |
 | `.github/workflows/rll-biophoton-metabolic-transduction-gate.yml` | 1263 | `.yml` | `github_workflow_yml` | 36 | `9e91f66dce589802b7369994c9182d9aa3c90914294eb8418deab40d90914af3` | `` |
@@ -134,7 +136,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `.github/workflows/rll-climate-engine-trial-live.yml` | 5750 | `.yml` | `github_workflow_yml` | 159 | `d6a88cdd886c30025f5607a528521d06e816b20978527d5ba8d34f64c8c2611e` | `token_vazio_declared` |
 | `.github/workflows/rll-cosmology-e0-preflight.yml` | 2597 | `.yml` | `github_workflow_yml` | 67 | `991215e9060036726aaf7012cce520ed0f03d9b6f76a0bc824ff02f1275ded1b` | `` |
 | `.github/workflows/rll-data-pipeline.yml` | 6201 | `.yml` | `github_workflow_yml` | 156 | `93d846e6d7f1d0bfd18b37d964a456865756d309cd168b6189afb7babfe6acef` | `` |
-| `.github/workflows/rll-desi-dr2-covariance-audit.yml` | 4060 | `.yml` | `github_workflow_yml` | 101 | `3e72214b594a31b046cecc395daf2a1cf5fc5a7f64b0fe4df3474199c1abc742` | `mentions_synthetic,mentions_mock_or_placeholder` |
+| `.github/workflows/rll-desi-dr2-covariance-audit.yml` | 5809 | `.yml` | `github_workflow_yml` | 133 | `cc9f532a52bcfe2b1057d78b04161d89a5ce726774f72af4cadb18e47bb0ea11` | `mentions_synthetic,mentions_mock_or_placeholder` |
 | `.github/workflows/rll-desi-dr2-live-data.yml` | 1028 | `.yml` | `github_workflow_yml` | 34 | `e4a2fb9a55a3dfec11cb5ef66fc868c0fab8d9532b7eb01ab2d314c39a5a74e6` | `` |
 | `.github/workflows/rll-dual-api-real-calibration.yml` | 4855 | `.yml` | `github_workflow_yml` | 141 | `11a61c45ec9757be511c2569eabe10a5ade19f36c149adce5ceb61d831765918` | `` |
 | `.github/workflows/rll-formula-receipt-source-gate.yml` | 1805 | `.yml` | `github_workflow_yml` | 47 | `f07ec2598a8dd9d1c737a0982e53aaab5f89de9f863241f9fb7abd2972fda71d` | `` |
@@ -178,7 +180,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `.github/workflows/six-sigma-real-data-controls.yml` | 3867 | `.yml` | `github_workflow_yml` | 102 | `5c8890159aa94b1b04a575e4526ee36b81c11f7cca4b5ee802463296f2b0514b` | `mentions_synthetic,mentions_mock_or_placeholder` |
 | `.github/workflows/strong-gravity-photonic-transport.yml` | 1129 | `.yml` | `github_workflow_yml` | 33 | `9cb28dbd6310ac4dac5107ca824119dc620e2fa957fe97433db89f1ef46e579a` | `` |
 | `.github/workflows/unified-geometry.yml` | 1006 | `.yml` | `github_workflow_yml` | 35 | `1085af7b27ac1662b78ef21cfea35e1e1054caf61568b944bc0b64e98fadedeb` | `` |
-| `.github/workflows/unified-workflow-session-orchestrator.yml` | 11300 | `.yml` | `github_workflow_yml` | 295 | `2c6b25ec53253e5a73f2d15d1bfd6bad2e79b8fcf0bd397207bb92cd1de6348e` | `token_vazio_declared` |
+| `.github/workflows/unified-workflow-session-orchestrator.yml` | 12000 | `.yml` | `github_workflow_yml` | 310 | `6f7a3fb574b4a42a14b8e7f700cf6f34dee685badb06fbb880d7a0a3eba32619` | `token_vazio_declared` |
 | `.github/workflows/validacao-real-legacy.yml` | 6513 | `.yml` | `github_workflow_yml` | 152 | `96c01c05c4ab860fdda90506f82813e167be394fd16e841a13bd229e1f83bfb8` | `mentions_synthetic,mentions_mock_or_placeholder` |
 | `.github/workflows/validacao_real.yml` | 16907 | `.yml` | `github_workflow_yml` | 337 | `bca940f20671bd52f6679a604eeaf7fbacdda95e953d31f8323787777ced3a30` | `mentions_synthetic,mentions_mock_or_placeholder` |
 | `.github/workflows/validate-academic-correlation-package.yml` | 6624 | `.yml` | `github_workflow_yml` | 157 | `c99ca6d4b281d4b3a8aa1f251c90200cb5901d7497ad2eea26ddb8a451855bbe` | `` |
@@ -709,6 +711,8 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `data/Hz_superposicao.ipynb` | 3891 | `.ipynb` | `other` | 0 | `26355e77ae4011e8e8d630d02cf555ac29a9fd079f5a2be86b827725e4719427` | `` |
 | `data/RelativityLivingLight_v4_bundle.zip` | 4096271 | `.zip` | `other` | 0 | `957575ff422fb72be0411f1329c649eabdcb9f8212676aa172309e7355ce3859` | `` |
 | `data/bayes_result.json` | 111 | `.json` | `data_or_result` | 1 | `a8d5a4b96b8c784f529cc2ae0e40362ed6c48d8b0a71949151574e8cea33e448` | `` |
+| `data/chronology/oldest_gc_v1.json` | 228 | `.json` | `data_or_result` | 9 | `3686a180bb489a91d1c818b413839c3b4ca90eef1867888bad2a2cb1b29a1409` | `` |
+| `data/chronology/publication_seed.json` | 1204 | `.json` | `data_or_result` | 41 | `57d1859374df9b505e534f4aabdc13b02e906c637fa42d7f78196ad119e9d27a` | `` |
 | `data/ciencia_Hz_superposicao.ipynb` | 2818 | `.ipynb` | `other` | 0 | `45d99f85caf705a2a022b2bb9ad1d27751d2931838e6b1cc1f1f02b701610a53` | `` |
 | `data/climate/rll_climate_multiphysics_registry.v1.json` | 13875 | `.json` | `data_or_result` | 226 | `2d29482cbaa597eb869c01bc94355ea0788c040a0375bd8c3bfe9e53a78220bb` | `token_vazio_declared` |
 | `data/climate/rll_climate_source_registry.v1.json` | 7402 | `.json` | `data_or_result` | 230 | `f825e05460bb0686a0691728154e5f168df6f0fb08fef12e06bd3892c5724b45` | `` |
@@ -741,8 +745,10 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `data/contracts/magnetorotational_jet_bridge.v1.json` | 7916 | `.json` | `data_or_result` | 165 | `a7b0a1612ce5cda14e605dec24f90a672262b4d69de9a18d665e3586d29bc7e2` | `token_vazio_declared` |
 | `data/contracts/model_family_multiseed_receipt.v1.yml` | 2151 | `.yml` | `config_yml` | 72 | `b889b0ad2c8efcb725d0ed02258fab1c03687eb5088ab7646b424c375543d51b` | `token_vazio_declared` |
 | `data/contracts/mpemba_horizon_falsifier.v1.json` | 11520 | `.json` | `data_or_result` | 100 | `c4ebe47acdfdf1bd0520027f9c56f8c0013fcc66e5df25b5fc5ec73bfea33ac3` | `mentions_synthetic,token_vazio_declared` |
+| `data/contracts/multibase_octice_protocol_v2.yml` | 1578 | `.yml` | `config_yml` | 40 | `217e3cfa77d86ed1b90e4777c683ea6c2431a5e3c8314b57608c4467d3d0c0e4` | `` |
 | `data/contracts/novoexport_formula_crosswalk.v1.json` | 2561 | `.json` | `data_or_result` | 87 | `13f47cd9cd13a461f651548c7d4176bef27637494908146ed581815375c0890e` | `token_vazio_declared` |
 | `data/contracts/omega_math_explorer.v1.yml` | 7421 | `.yml` | `config_yml` | 200 | `d489c36e5e167b633c321b8032a7a059e2f39ef2aeb405b648da061f34f27204` | `token_vazio_declared` |
+| `data/contracts/prime_geometry_protocol_v1.yml` | 964 | `.yml` | `config_yml` | 30 | `1cdde89f94f68feb086601e3c13831495cfdf4ed756b204e440b941d0192c35e` | `mentions_synthetic,token_vazio_declared` |
 | `data/contracts/public_custody_chain_gate.v1.json` | 17141 | `.json` | `data_or_result` | 500 | `6c426d0c7815e69204b633770f62d1bf95a35a7c9bfdafe27fd03b50770963f8` | `token_vazio_declared` |
 | `data/contracts/relativistic_compression_radiation_bridge.v1.json` | 1972 | `.json` | `data_or_result` | 45 | `e69e336c7c7de32ae9478307ed4d65a70f4ea88ea407c31762689af2ea95c44d` | `` |
 | `data/contracts/rll_academic_false_positive_feature_roles.v1.json` | 5341 | `.json` | `data_or_result` | 134 | `b0c69c2ee6c9fdc71457f9282f9d8abd46330549c7ddeb7646ca525fb299c3dc` | `token_vazio_declared` |
@@ -750,6 +756,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `data/contracts/rll_chatgpt_76_falsifier_operator_mesh.v1.json` | 48685 | `.json` | `data_or_result` | 1060 | `24fd9dec9e33c627bf792351e2f1354f85c7dd2777f69deba6ad40ab0dc216db` | `mentions_mock_or_placeholder,token_vazio_declared` |
 | `data/contracts/rll_climate_engine_bridge.v1.json` | 2123 | `.json` | `data_or_result` | 52 | `245ba98224aec3c78311b7acbb11116ba610178f3b9d18a1dba55cf7c71b91cd` | `token_vazio_declared` |
 | `data/contracts/rll_climate_juno_shadow.v1.json` | 2532 | `.json` | `data_or_result` | 64 | `61d361737a85959faa2111a8d6236a647a10d6ffcb1d5e37c8a3859f7230769b` | `token_vazio_declared` |
+| `data/contracts/rll_crossmodal_hypothesis_intake.v1.json` | 25320 | `.json` | `data_or_result` | 606 | `2c53258d61bc17d53a8bc7a8a4eebd313cbead7330943cfe0705e79e2e932c28` | `token_vazio_declared` |
 | `data/contracts/rll_deltaobs_residual.v1.json` | 1869 | `.json` | `data_or_result` | 46 | `a7d71b5525039e3aa4c61410440850428a04994f516a05688dd9c27b9a9c770b` | `mentions_synthetic,token_vazio_declared` |
 | `data/contracts/rll_dual_api_real_climate_calibration.v1.json` | 2376 | `.json` | `data_or_result` | 77 | `0bc5caf1336fc76d2fb82ae9193fbe112e4c7a754506499a399a75d379427f67` | `` |
 | `data/contracts/rll_dual_observation_window.v1.json` | 1388 | `.json` | `data_or_result` | 47 | `096ca09b1ee0b9f89cc7f108d639ed5b1b4eb7eccc7497426d416094665b29a5` | `token_vazio_declared` |
@@ -762,6 +769,8 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `data/contracts/rll_g6_canonical_inference.v1.json` | 3539 | `.json` | `data_or_result` | 72 | `e64823b9fbe42c11e66fd169709adb455234f6922e97d557330a817dd8af3f6f` | `` |
 | `data/contracts/rll_geometric_operator_omega_g.v1.yaml` | 3380 | `.yaml` | `config_yml` | 110 | `eb5bb223f3e088be40965d26c87874ab1d89321db8535d1fbdd36a9f27d094c1` | `token_vazio_declared` |
 | `data/contracts/rll_geometry_orbit_fields.v1.json` | 1850 | `.json` | `data_or_result` | 64 | `bc97d50a3b68b88a4001f5296aa3dba385f44e49bc46d141a6ae829864e68bb9` | `token_vazio_declared` |
+| `data/contracts/rll_literature_cc_loubser.v1.json` | 2714 | `.json` | `data_or_result` | 99 | `d9d2eb88dc4a062540aaede7c9e7ef82331de81178d89b4959f89fcbb7b8ded9` | `` |
+| `data/contracts/rll_literature_lab_forward_port.v1.json` | 1353 | `.json` | `data_or_result` | 30 | `d45bc094cef8cdc4c408cf29ec6dfccfdfed2866e51edd0c1e5e4acae09562b0` | `` |
 | `data/contracts/rll_metar_earth_field.v1.json` | 1975 | `.json` | `data_or_result` | 50 | `7266a8f7148d68a2bc7a28fc0fd985bcc556fe0b7adbf45dd66f089462647114` | `` |
 | `data/contracts/rll_minimal_one_parameter_benchmark.v1.json` | 1697 | `.json` | `data_or_result` | 57 | `a0765c751da10965679b4a2e4320d53ea7b2b3b083e3baa60050704894b45445` | `token_vazio_declared` |
 | `data/contracts/rll_multilayer_circle_polygon_geometry_v1.yml` | 5682 | `.yml` | `config_yml` | 159 | `dba53a04ecbef1bf7721fff9c770959d644ecef27b01ed16a3fdc2545e8a163a` | `token_vazio_declared` |
@@ -775,6 +784,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `data/contracts/rll_scientific_validation_orchestrator.v1.json` | 10410 | `.json` | `data_or_result` | 192 | `9b622ad35c10488bea57e2e5bcdd4d276adc7910b4657c7b4f22403c030473cf` | `mentions_synthetic,token_vazio_declared` |
 | `data/contracts/rll_seven_guards_observer_three_window.v1.json` | 5532 | `.json` | `data_or_result` | 167 | `ceae8ff8def53ef2da25600b7bc7f3d18e10079e19fc5c8cc4ae28be432aace4` | `token_vazio_declared` |
 | `data/contracts/rll_stratified_reservoir_aurora_bridge.v1.json` | 4406 | `.json` | `data_or_result` | 60 | `74cb861794316f5a67838efb5b3a0628fd6225560946ec1f27e706a6b760105f` | `token_vazio_declared` |
+| `data/contracts/rll_ws01_distance_integration_tolerance.v2.json` | 2128 | `.json` | `data_or_result` | 89 | `70b924245368057951139380c0d290252720f32da5b22832939aa8dec20a1dd0` | `` |
 | `data/contracts/rll_ws02_canonical_background_surface.v1.json` | 3116 | `.json` | `data_or_result` | 65 | `7a61fbdac257b906b93298a3f49fbf7446d3ae69d3a6b3e83238af25afd40c20` | `token_vazio_declared` |
 | `data/contracts/session_multiscale_avalanche.v1.json` | 1422 | `.json` | `data_or_result` | 30 | `9b53a4947abc5c35cfa59e98d6208ea6848f89eb115126037c79538a680cbdb8` | `` |
 | `data/contracts/sgpt_m87_firetest.v1.json` | 9327 | `.json` | `data_or_result` | 217 | `2a3363e36405af9b6b6aaf7efc6331d6655d0de31cc8fea6b2b04c123ee6b36f` | `token_vazio_declared` |
@@ -840,6 +850,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `data/governance/RLL_B0_B1_SUCCESSOR_ACCEPTANCE_POLICY_20260904_V1.json` | 3673 | `.json` | `data_or_result` | 71 | `74bc69beeec66e23c1d5b2585d77c57e96fe87b9a570affd3b65042dc41db278` | `token_vazio_declared` |
 | `data/governance/RLL_B0_B1_SUCCESSOR_GRAPH_ARTIFACT_FLOW_20260904_V1.json` | 5125 | `.json` | `data_or_result` | 115 | `797880d1c46a4b5e53c4b14177ddf9aafe6bd9a01f09ff7ab182e8ea4ee4aeb3` | `token_vazio_declared` |
 | `data/governance/RLL_B0_B1_SUCCESSOR_MANIFEST_20260903_V1.json` | 3877 | `.json` | `data_or_result` | 76 | `29c0bdfe0515a3cb2ed8018331602aa5590ed0b751ebb54bf073c0f80373658d` | `token_vazio_declared` |
+| `data/governance/RLL_BRANCH_CONTRACT_V1.json` | 6521 | `.json` | `data_or_result` | 113 | `86aebd55522220ead25f3b05828a8436c6d4f7386818f0d1a3ea4c03e7e458a6` | `token_vazio_declared` |
 | `data/governance/RLL_BRANCH_GENEALOGY_RECONCILIATION_20260930_V2.json` | 4317 | `.json` | `data_or_result` | 113 | `17ebaede97640e7e747308d7217b5559d39351b1b9d97eba3c6c3a8706e7ed33` | `token_vazio_declared` |
 | `data/governance/RLL_BRANCH_MATURITY_RECONCILIATION_DECISION_V1.json` | 3072 | `.json` | `data_or_result` | 84 | `5eedc2568cdbc9b89e2f9b97b32fd042b8d6669b86c6dae4410da98cdc77289f` | `token_vazio_declared` |
 | `data/governance/RLL_CANONICAL_BACKGROUND_SOURCE_FREEZE_SPEC_V1.json` | 3307 | `.json` | `data_or_result` | 75 | `def1fb8607b47137dde8e1e2551ea570b5493a6ad044ec890906612d8ddc8add` | `token_vazio_declared` |
@@ -879,6 +890,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `data/governance/RLL_MAIN_DEPLOYMENT_PATH_20260925_V1.json` | 18513 | `.json` | `data_or_result` | 413 | `26aac7458f28e7305da1c08aea2423ca1a2bd40e27efe6ca34922acc0ce00d6e` | `mentions_mock_or_placeholder,token_vazio_declared` |
 | `data/governance/RLL_MAIN_LAB_DIVERGENCE_SNAPSHOT_20260816_V1.json` | 2019 | `.json` | `data_or_result` | 51 | `b2805d5e0f4904f233d85e50da345ac77d697ecb4232102ccd25e83fc65248a6` | `token_vazio_declared` |
 | `data/governance/RLL_MAIN_LAB_PATH_OVERLAP_20260816_V1.json` | 1661 | `.json` | `data_or_result` | 42 | `0f1d66fe16dc610b8fc57cd2640488b876c86311ab8896817a8df7c4418a7b74` | `token_vazio_declared` |
+| `data/governance/RLL_MODEL_BIFURCATION_FCISUG_V1.json` | 5672 | `.json` | `data_or_result` | 108 | `c04cd93a707ab7c848b413cbf6ab2aafb385e524b84cc9007a4d85f0e0832a2f` | `token_vazio_declared` |
 | `data/governance/RLL_MODERN_BAYES_PRIORS_DOVEKIE_20260807_V1.json` | 1944 | `.json` | `data_or_result` | 45 | `d1edf91e74651aa403086e2947e07f4ab3afa34295640060c9641696defc7065` | `` |
 | `data/governance/RLL_MODERN_VALIDATION_GAPS_20260807_V1.json` | 14551 | `.json` | `data_or_result` | 273 | `6493424a4ba55fe6f14e3a66cb28d955683dad81533d0b24032880cff1cc4aca` | `token_vazio_declared` |
 | `data/governance/RLL_MODERN_VALIDATION_RECONCILIATION_20260808_V2.json` | 9721 | `.json` | `data_or_result` | 180 | `6a7dbff79400acf711cb6658caa341fbfd1a6f6a68f5c14ee85c04d02042ac27` | `token_vazio_declared` |
@@ -933,6 +945,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `data/governance/rll_noaa_trinity633_data_governance.v1.json` | 4721 | `.json` | `data_or_result` | 147 | `e4575cfb590bc21fa65158e073c5c2cafabe0e68610af48b2e86c57342d15832` | `token_vazio_declared` |
 | `data/governance/rll_pr_merge_readiness_20261115.v1.json` | 10642 | `.json` | `data_or_result` | 289 | `667b30e6aaab814865a0489b59cdfd69423c81aa4298b8c3c03e4da283196f53` | `` |
 | `data/governance/rll_publication_boundary_v1.json` | 1083 | `.json` | `data_or_result` | 40 | `06dbc8e9935104e735e684211cba228d846182b9e0055eb2ba59f0130b8587d2` | `mentions_synthetic,mentions_mock_or_placeholder` |
+| `data/governance/rll_science_source_lineage_20261129_s15.json` | 5035 | `.json` | `data_or_result` | 130 | `59251be8d91977f0b4e9b871d0e80effa6e172838834242cd3675c8e157ae015` | `token_vazio_declared` |
 | `data/governance/rll_state_reconciliation_20261115.v1.json` | 1355 | `.json` | `data_or_result` | 34 | `f81e8280c2a82e0c6181815e92e511b1f9704c95210695df02d8be97c7d20bdc` | `token_vazio_declared` |
 | `data/iml/daise_input.example.json` | 149 | `.json` | `data_or_result` | 7 | `4399cd4c9a96acc33569919bd8b8f0e419254846cd2656963d9433cdcd7c962b` | `` |
 | `data/iml/daise_input.json` | 404 | `.json` | `data_or_result` | 17 | `562ffea1cc9cee22db227da7c2275b552a5bec75e71a14e3641837231bc0d533` | `` |
@@ -1015,7 +1028,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `data/pipelines/structure_d/feedback_agn.py` | 916 | `.py` | `source_code` | 26 | `feee58af0e29ab4bd3b4ca741c45250130e95c54e0dfa9f8fcdb2ef4507219f2` | `` |
 | `data/pipelines/structure_d/growth.py` | 650 | `.py` | `source_code` | 17 | `51ce065c45a140378f1c64f07cf29bcf14071e89c83961b55bd86d00f9f84aa6` | `` |
 | `data/pipelines/structure_d/inference.py` | 13272 | `.py` | `source_code` | 429 | `de5c93c931580d5f942bdf725a76e052fc411215b75d0282759d7ae6087981cb` | `` |
-| `data/pipelines/structure_d/joint_real_likelihood.py` | 31808 | `.py` | `source_code` | 725 | `d3ac28a14469734f01753a6457db474df6efa9c5c10dd7ad6d4511826aefcd4f` | `mentions_synthetic` |
+| `data/pipelines/structure_d/joint_real_likelihood.py` | 33161 | `.py` | `source_code` | 743 | `e4e03458e7299c9b04729d6b22e9b95c02561d59f822f61905eafae35c6b5fee` | `mentions_synthetic` |
 | `data/pipelines/structure_d/joint_real_likelihood_flat.py` | 10167 | `.py` | `source_code` | 269 | `f0c5bd7f03eb76a4ad94d128f6c910878473ef573a2b451ae4db1d40adb5cf47` | `token_vazio_declared` |
 | `data/pipelines/structure_d/joint_real_likelihood_rx.py` | 3457 | `.py` | `source_code` | 94 | `da37d42f19dcc92abe704509788d973d286af2ec42a9eb01761622f8f1faedd5` | `` |
 | `data/pipelines/structure_d/likelihood.py` | 15486 | `.py` | `source_code` | 448 | `a5eb2a2587a2b3a7baf0fe8415cb61924546e2dcd1abd90d9ec5fb40983fe9b0` | `` |
@@ -1505,6 +1518,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `docs/audits/RLL_CLEAR_STATE_OVERLOOKED_OBVIOUS_2026-07-02.md` | 10742 | `.md` | `documentation_md` | 359 | `9627950e2b76b82d651004b65b8f783ed52639d3c38fb5d8aee2aba9aff277d7` | `cosmology_validation_marker` |
 | `docs/audits/RLL_COHERENT_UPDATE_2026-07-02.md` | 2877 | `.md` | `documentation_md` | 103 | `20c4b2050fe4e28d8a05b9a12ca1fa38cfa53fc184ebcb38e7ccfc129d317801` | `mentions_synthetic,mentions_mock_or_placeholder,cosmology_validation_marker` |
 | `docs/audits/RLL_CROSS_REPO_ENTRELACE_SURGERY_20260716.md` | 5631 | `.md` | `documentation_md` | 149 | `190c78778ac54a8fcbe8d30259c04550e09875b6fafbeaab14ac141f71bf17df` | `token_vazio_declared,cosmology_validation_marker` |
+| `docs/audits/RLL_PIPELINE_TOPOLOGY_RECONCILIATION_20261129.md` | 22937 | `.md` | `documentation_md` | 148 | `0df297059239878099678ac7ccdbfcdf500e848e520b94ecb556a3a441de539f` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
 | `docs/audits/RLL_VALUE_GAP_CLOSURE_20260906.md` | 13998 | `.md` | `documentation_md` | 513 | `b1063433fb3b2bc753cb6d28ec0c3b57baca42537746ffa718d4277380a4fc06` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/audits/SESSION_REALITY_SCIENCE_AUDIT_20260716.md` | 9179 | `.md` | `documentation_md` | 146 | `970a7e9f37b6275a69b026d260bdec11538df62181770b3b25d5829ad9a78a53` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
 | `docs/audits/SESSION_REALITY_SCIENCE_FINAL_TRACEABILITY_20260716.md` | 9206 | `.md` | `documentation_md` | 224 | `5f8bcf7c6333e3632e8c32f3d626d15c4a47cc52ef939ea266e3e614a5dde40b` | `token_vazio_declared,cosmology_validation_marker` |
@@ -1789,18 +1803,23 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `docs/research/ANCIENT_WORLDS_COSMOCHRONOLOGY_SESSION_20260816.md` | 4440 | `.md` | `documentation_md` | 146 | `fecc8c2b58f0880c68e9d8d63b295815cf097283c7b1106df93dc8e27a68df80` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/GIZA_CONTINUOUS_ACADEMIC_INTAKE_20260906.md` | 11123 | `.md` | `documentation_md` | 216 | `51e1d5a900159a5d25801f637921a23e74ddd91ad97e31fca4573f5c1e60a85e` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/OMEGA7_MODULAR_GEODESIC_TOROIDAL_FOCUS_20260818.md` | 3476 | `.md` | `documentation_md` | 137 | `2f03dbc484cee9febf299ed7bb6eb983c1767536aad3250136690e24975909da` | `token_vazio_declared,cosmology_validation_marker` |
+| `docs/research/RLL_BAO_ONLY_G4_3MODEL_20261118.md` | 4301 | `.md` | `documentation_md` | 56 | `efa2ebb14515dc68ea3c691648015698ff8d011dbab25dce7952e1f08a11e472` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/RLL_BIOPHOTON_METABOLIC_TRANSDUCTION_GATE_20260815.md` | 4312 | `.md` | `documentation_md` | 127 | `394d1a1635637689f3c666529a00d6c985d545eec014f3721bbc8d7dca7b99d8` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/RLL_CANONICAL_FAMILY_PIPELINE_V1.md` | 4959 | `.md` | `documentation_md` | 149 | `2a115434ba1e856e06b55093c93950ebe66334abd8849e20816adc5f834a2cd6` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/RLL_CONSUMER_PORTFOLIO300_20261015.md` | 8295 | `.md` | `documentation_md` | 31 | `e259282e2ac6b682add577b0f5826e61080764c76ef0d1b8d36ece22579e5acb` | `token_vazio_declared,cosmology_validation_marker` |
+| `docs/research/RLL_CROSSMODAL_SEVEN_LANES_20261129.md` | 4173 | `.md` | `documentation_md` | 49 | `973ba545c08954f4357546f680fa0bac213e0b6146395ceb29f62b31bf1df1f7` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/RLL_EXACT_QUANTIZATION_TOPOLOGY_GATE_20261024.md` | 5373 | `.md` | `documentation_md` | 74 | `f7db7ed15f103eddad692c7e03a1b5ab83f4d6c5a7ef2464a681c9d81a77f92d` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/RLL_FIXED_WIDTH_EXACT_ORBIT_FREESTANDING_GATE_20261024_S2.md` | 4831 | `.md` | `documentation_md` | 37 | `871f68a6dd69f4a048a246de38ff25b1516fa95cf9c24c89ac5c1bb4bcb9a96c` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/RLL_FULL_PERMUTATION_VOID_CENSUS_V1.md` | 10721 | `.md` | `documentation_md` | 565 | `591bca26c75f10c8f193d8aef5ece74feb397e2835e6b33423b67f26c97f33bb` | `token_vazio_declared,cosmology_validation_marker` |
+| `docs/research/RLL_G4_NESTED_NULL_OPTIMIZER_GUARD_20261118.md` | 3839 | `.md` | `documentation_md` | 46 | `78aa00847c999eb6367deb2fbd391a375992c36c5f8650d43228b653aa3b46b9` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/RLL_GEOMETRIC_DISPERSION_FALSE_POSITIVE_GATE_V1.md` | 10515 | `.md` | `documentation_md` | 383 | `31c905d4656acdf2c3745d038edd3c6587a6b31df285731591248b8b158a5512` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/RLL_GEOMETRY_PRIOR_ART_CROSSWALK_20261008.md` | 4547 | `.md` | `documentation_md` | 50 | `0ec80707a2ad32c3f364a4fabe9e9b70b3df6a7a78d8031ff2ac5823b4a8812e` | `cosmology_validation_marker` |
 | `docs/research/RLL_HOMEOSTATIC_FIELD_GATE_20260815.md` | 5778 | `.md` | `documentation_md` | 206 | `7051ebe1f00a54bfa23931b7763613b478821d3365b9b35951ad157d131b75ab` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/RLL_MEDIAN_MULTICARRIER_THEOREM_CANDIDATES_V1.md` | 7733 | `.md` | `documentation_md` | 258 | `85600fc6ff0ccf6e281b1c0f5d3498b73de44941d1e1044b40f211450f25bf08` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/RLL_OBSERVER_MIRROR_PHOTON_GATE_20260815.md` | 4322 | `.md` | `documentation_md` | 156 | `3d0a172b2686c7111eca9aca24a0e739b10f5e170529275c8459ef88db20ca29` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
+| `docs/research/RLL_OPEN_MATH_SPECTRAL_TOPOLOGY_V1.md` | 4015 | `.md` | `documentation_md` | 34 | `76012afc1bed298fd295e1f2bfe268b938cab4d09604aed644b18665761c5c59` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/RLL_PRIME_BASE_ABSCISSA_CURVE_V1.md` | 5109 | `.md` | `documentation_md` | 245 | `aec79f41d012dd69df42e0b9c51c68842c7ae8eabf6a33cdc102d9b50a48669d` | `token_vazio_declared,cosmology_validation_marker` |
+| `docs/research/RLL_RADIX_GENERATING_TRAJECTORY_V1.md` | 5344 | `.md` | `documentation_md` | 44 | `77dfb4eaa9641163b3b783163bdf66b95cb6e67ac1cbddd08ca4953d80d4de4c` | `mentions_synthetic,cosmology_validation_marker` |
 | `docs/research/RLL_REPDIGIT_3_7_GEOMETRY_MOLDS_V1.md` | 7537 | `.md` | `documentation_md` | 359 | `41b7f6c9ad74ff26653dab88a6de01ebdc85033b07259ee17ddf8eadf996089b` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/RLL_SESSION_10x7_INTERFACE_PHOTONICS_REDOX_20261015.md` | 14573 | `.md` | `documentation_md` | 149 | `55388ae441321f5d291798fb0258a0c822b4a0f6630afed01bb9660ba7fd4ded` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/research/RLL_SESSION_AUDIT_PROVENANCE_NOTE_V1.md` | 305 | `.md` | `documentation_md` | 3 | `85bb936ae66a08353c93837e33ac80d2152db00ab1317e681f06e89ff64e8866` | `cosmology_validation_marker` |
@@ -1889,6 +1908,8 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `docs/science/RLL_ALPHAxiv_NOVOEXPORT_SOURCE_FIRST_PREFLIGHT_20261009.md` | 5332 | `.md` | `documentation_md` | 49 | `af3f3006d68a877bcc216b7b58af105189cf9b5002985d4d1e97dba1346a4167` | `cosmology_validation_marker` |
 | `docs/science/RLL_B10_ENVIRONMENTAL_PLANETARY_INVARIANT_20260719.md` | 8764 | `.md` | `documentation_md` | 344 | `7f83f44ffb31d6a6b2c6b9b4858ea7662d632135a30e27123436da7175ac039f` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_B10_GEOPHYSICAL_TRANSDUCTION_OBSERVER_PATHWAYS_20260719.md` | 8455 | `.md` | `documentation_md` | 299 | `1a8b36b455894b1504a2121fbf57242cd97471609dfb03d79c8107f559d1b8fb` | `token_vazio_declared,cosmology_validation_marker` |
+| `docs/science/RLL_BAO_BOUNDARY_GATE_V1_20261118.md` | 3051 | `.md` | `documentation_md` | 44 | `7a525ee293e7721c0146c7e48d4ca5830e71f4c0f6c18ae4850f13f0150cdc06` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
+| `docs/science/RLL_BAO_BOUNDARY_WIRING_INTEGRATION_20261118.md` | 4500 | `.md` | `documentation_md` | 39 | `ec265aa9bc671a78ee5dde6e5f0a8e6d49b0a75cc21f57df8cd302861749dfbb` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_CANONICAL_ENVIRONMENTAL_SIGNAL_ORCHESTRATOR.md` | 9643 | `.md` | `documentation_md` | 312 | `99f2be95120a646dab32cff7b9579c29fce3fa65551eef7bcb4d2f5833b11337` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_CANONICAL_FREESTANDING_COUPLING.md` | 3093 | `.md` | `documentation_md` | 89 | `e7cf8a91cfea892ad42e1baf9c6c87d6a1c116e40f9448d7f3132480f320ea7f` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_CELLULAR_METABOLIC_MANIFOLD_BRIDGE_20260918.md` | 9282 | `.md` | `documentation_md` | 314 | `959dcc1f728c657dbfc31bbbcdd4db216e8a838237692e257a6c34ab4b61e744` | `mentions_synthetic,cosmology_validation_marker` |
@@ -1919,6 +1940,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `docs/science/RLL_GEOMETRY_ORBIT_FIELDS_DIAGNOSTIC_V1.md` | 6480 | `.md` | `documentation_md` | 56 | `1f9c03c3bc4f3d27a0c399a39867b9e1ca87da0b55f3221a764452a699c144e3` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_GRADED_POSSIBILITY_LADDER_20260729.md` | 4116 | `.md` | `documentation_md` | 96 | `3c0355065a1bd7e45aae5eb01588b1ba0940e60e1e4a3c068c5a6f4bef53b00a` | `mentions_mock_or_placeholder,token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_GROWTH_CONTINUITY_SEMANTICS_GATE_V1.md` | 2741 | `.md` | `documentation_md` | 106 | `6e4ae6a9f1602940f8d737de01edf3fb54fdec94d311e1fb9f66cdade1408991` | `token_vazio_declared,cosmology_validation_marker` |
+| `docs/science/RLL_GROWTH_INPUT_FAIL_CLOSED_V1_20261118.md` | 2368 | `.md` | `documentation_md` | 23 | `2b7301f281109020601707ca3abd150d87ad907064a927989e89b580d58db8d1` | `cosmology_validation_marker` |
 | `docs/science/RLL_GROWTH_SEMANTICS_ABC_V1.md` | 2471 | `.md` | `documentation_md` | 82 | `cd5998f8a52b905a5c799b630b8698d1362372f97f8cfabc6f24faa1e3c58063` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_GROWTH_SEMANTICS_FINAL_CONSOLIDATION_V1.md` | 3639 | `.md` | `documentation_md` | 119 | `b9590500f815556ac6a0457fbddf480915370ebd1b1dad3b5081308953906959` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_HETE_STABILITY_BOUNDARY_GEOMETRY_V1.md` | 3380 | `.md` | `documentation_md` | 86 | `866a86ff4355833899b77c08e638e80f42154b1562c5f135d70b6e689825536a` | `cosmology_validation_marker` |
@@ -1959,15 +1981,18 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `docs/science/RLL_RMRCTI_PHYSICAL_COMPARISON_V1.md` | 3737 | `.md` | `documentation_md` | 140 | `c046ed1a5e974dd9db8892f219fb69d2a4d06cfe39302ad952d11d7d441c159a` | `mentions_synthetic,cosmology_validation_marker` |
 | `docs/science/RLL_ROTATIONAL_GEOMETRY_ELECTRON_SHELL_BRIDGE_20260921.md` | 3770 | `.md` | `documentation_md` | 124 | `5c9201f20399f9d42d9a09890689e515f899a411007da7510d9d761866a88ec4` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_ROTATION_ARC_ELLIPSE_RADIAL_LAYER_BRIDGE_V1.md` | 6392 | `.md` | `documentation_md` | 355 | `0f803aa5febbd276af4452b8799afcc2ee7048b3aa1caac828061f77f5c795e9` | `token_vazio_declared,cosmology_validation_marker` |
+| `docs/science/RLL_S15_20261129_COVARIANCE_PROVENANCE_RECONCILIATION.md` | 5704 | `.md` | `documentation_md` | 102 | `d8fd404d89eaa59e0010246b1b13364883f850383ae994ac752f587f09ca1c6d` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_SCIENTIFIC_VALIDATION_ORCHESTRATOR_V1_20260819.md` | 12992 | `.md` | `documentation_md` | 486 | `5c4950a8148e72148c1824f245afa69234351eff74eafbe6f18411b2d0fb46d2` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_SESSION_GEOMETRY_ATLAS_BRIDGE_V1.md` | 4867 | `.md` | `documentation_md` | 221 | `fcd0af51c7adb982fc58e279559b4d01b592654b24968b7b3372f2542d610f45` | `cosmology_validation_marker` |
 | `docs/science/RLL_SESSION_RETROFEEDBACK_FULL_AUDIT_20260919.md` | 29462 | `.md` | `documentation_md` | 989 | `63dea12cd54c74fae3c72bde459c6416ee4675357d768cfa855f0612fcda1410` | `token_vazio_declared,cosmology_validation_marker` |
+| `docs/science/RLL_SPATIAL_DIAGONAL_PROJECTION_G0G1_V1.md` | 2722 | `.md` | `documentation_md` | 33 | `b483a401259cf37990151f24b4825d56b4954dce093bd086de948e913d5caef7` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_STRATIFIED_RESERVOIR_AURORA_BRIDGE_V1.md` | 5225 | `.md` | `documentation_md` | 91 | `3b9d7abdf255296bb2d28921b89f84fd7edd61c647c343100d5de373bc06f832` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_STRONG_GRAVITY_CALIBRATION_INDEX_20260717.md` | 4992 | `.md` | `documentation_md` | 115 | `f39eb01b69e7d6f229fe24d9ef1bab1c7060decd05718706e75652673252fa38` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_STRONG_GRAVITY_HEURISTIC_CALIBRATION_20260717.md` | 8670 | `.md` | `documentation_md` | 278 | `958f8ee4667ae481e6a97f6d79ba25d8541ce407a927342743ed21de693c8901` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_THEORY_PRACTICE_CALIBRATION_OMEGA_PI_INFINITY_20260729.md` | 7254 | `.md` | `documentation_md` | 303 | `e51f21651700a002c13d6d0417d5216955a6bd57b9752ee0625965d0c89c74cf` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_TOROIDAL_GEODESIC_SPATIAL_STABILITY_V1.md` | 7218 | `.md` | `documentation_md` | 333 | `cf8413e3c4c6b45b87690da9628679e857cea993a7e17ec9f5199a18c7e535b7` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/RLL_UNIFIED_SHAPE_TOROIDAL_TRANSPORT_V2.md` | 8105 | `.md` | `documentation_md` | 414 | `72f1ea35227158282cb7fd7c88e9cff3513e3d2efcdf29aceb77a4972fa5fcda` | `token_vazio_declared,cosmology_validation_marker` |
+| `docs/science/RLL_WA_EFFECTIVE_G4_SIGN_PREFLIGHT_20261118.md` | 3305 | `.md` | `documentation_md` | 42 | `9f2bd9f3174bf3c74b823d5894c3548c642b3d579361f210487e0b9544e5ca1b` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/ROADMAP_NEXT_ACTIONS.md` | 5995 | `.md` | `documentation_md` | 253 | `a686197e06f259254f5b0e470d6ca30564b96f31087e45a0523b2197e6d0a746` | `mentions_mock_or_placeholder,cosmology_validation_marker` |
 | `docs/science/ROUTE_DEFIBRILLATION_POLICY.md` | 2191 | `.md` | `documentation_md` | 83 | `b93c8b2e514c03bedc59f5944c32094e0d191111de042740886f6e713634a817` | `token_vazio_declared,cosmology_validation_marker` |
 | `docs/science/SEED_OMEGA_EVOLUTION_V1.md` | 5251 | `.md` | `documentation_md` | 205 | `fd865973043b90b4e4060c01f7076b16e14eeab09399f81f52d26e508b493a72` | `token_vazio_declared,cosmology_validation_marker` |
@@ -2328,7 +2353,10 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `receipts/2026-11-16_rll_pr1200_static_dependency_preflight_s4.md` | 1562 | `.md` | `documentation_md` | 17 | `225e33393878dfd64d0a3fbc62f6395c2f5e5dcd6bafec56dbd0467dbf5e1b3c` | `` |
 | `receipts/2026-11-16_rll_pr1216_exact_head_pytest_s8.md` | 1612 | `.md` | `documentation_md` | 15 | `c0043622148212083387176c06705209f39d9c10b444ba0b332a496738f18f94` | `` |
 | `receipts/2026-11-16_rll_pr1216_workflow_contract_s7.md` | 1155 | `.md` | `documentation_md` | 14 | `039dfd9e3a16d7765ca84783ce2effe8fe3beefc814381ea93994fdcabe41d35` | `` |
+| `receipts/2026-11-26_rll_lab_integration_ancestry_reconciliation_s1.md` | 1831 | `.md` | `documentation_md` | 12 | `76b9d08e1f38ff7e60ec46670db4d75f8a160a88dddde44b9ff2c57d44b2f593` | `` |
 | `receipts/MU-RLL-SCD1-BENCH-20260920.md` | 1724 | `.md` | `documentation_md` | 34 | `332e7fb32e0815daca66667a5bf6879c1abaad451f9b5394960de7ded175b163` | `` |
+| `receipts/MU_RLL_MODEL_BIFURCATION_FCISUG_V1_20261126.md` | 2127 | `.md` | `documentation_md` | 51 | `72f0bc70b5fc1cc8e9b48cd220cb94cea048ecbfefc4cdc332303f4eca55e5c1` | `token_vazio_declared` |
+| `receipts/MU_RLL_S15_SCIENCE_OVERLAP_20261129.md` | 2144 | `.md` | `documentation_md` | 21 | `50370e5bc93fa91c900ff12bb24d08b06074e965f9bda930ecc91bb7c516e4df` | `mentions_synthetic,token_vazio_declared` |
 | `receipts/RLL_RP_FORMAL_RECONCILIATION_20260914.json` | 2048 | `.json` | `data_or_result` | 50 | `3f18e0a869605d92440155fb35bd19ab7df770d870862f4a7f10e4bfaae5b2b0` | `token_vazio_declared` |
 | `receipts/RLL_STRATIFIED_RESERVOIR_AURORA_LOCAL_REFERENCE_V1.json` | 849 | `.json` | `data_or_result` | 26 | `87a60ae92be500eb405a340e92e817d9b5828b523e0301240650a111c5a35a77` | `mentions_synthetic,token_vazio_declared` |
 | `requirements.txt` | 154 | `.txt` | `other` | 12 | `1b8a6b07f41a9fc63dc945e26d091c714a1bd45b67c43ca4f1ce83bbc5168ad0` | `` |
@@ -2772,7 +2800,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `runtime-lock.json` | 1788 | `.json` | `data_or_result` | 66 | `d83af6947dcf0d676500cd464bea9c1707c74b0db0eae2b10af5d105a06ca100` | `token_vazio_declared` |
 | `rx/__init__.py` | 743 | `.py` | `source_code` | 34 | `9bbf633f6de103425b29d4be1534c7bd0b980b3df9ce1ad990c8daf651b505f3` | `` |
 | `rx/__main__.py` | 62 | `.py` | `source_code` | 5 | `997a51ef31567d54b8530e53d9141d4d7982766a5f9baf18c52641ba5ce47878` | `` |
-| `rx/adaptive_geometry.py` | 5754 | `.py` | `source_code` | 162 | `dc2f86247c2a329f21fe61f15ee61157f5d1dd20c6d74fbfa632c91516fdf1cc` | `token_vazio_declared` |
+| `rx/adaptive_geometry.py` | 9108 | `.py` | `source_code` | 223 | `55968959ed9ff1d37ada5291cbe473fd93d51c9d5e3699a18909d4c8a5eec0fa` | `token_vazio_declared` |
 | `rx/cli.py` | 9004 | `.py` | `source_code` | 252 | `882952d57152e8161ebd643e9d5b6b17448d1cf2a301258942c9cb1ef0bb6796` | `token_vazio_declared` |
 | `rx/contracts.py` | 643 | `.py` | `source_code` | 27 | `28df8445bdd4797ca9036b3ac5e9694b3a60a5486f9ed5a0ad9a8aaa4c30f438` | `` |
 | `rx/cosmology.py` | 6730 | `.py` | `source_code` | 215 | `c041ba4add425465464d72f3fa35d7f97c6b64fc40e7a206c218ffac5ad1d6b3` | `` |
@@ -2787,11 +2815,13 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `rx/kernel.py` | 9427 | `.py` | `source_code` | 272 | `ea850510f35dbe3ff4f8b92edf3a9b07a0a663b31665f930ea88d74544bc57f0` | `` |
 | `rx/operator_lab.py` | 11904 | `.py` | `source_code` | 241 | `f11e9e539e188d1ce55f1bb47ff49e16c27e611828f17cc9d06ffe3bbc8f3a18` | `` |
 | `rx/orchestrator.py` | 15612 | `.py` | `source_code` | 402 | `c726ec21e02b6388b2ad925bad0495be784d6aa87c2d2c7cc783a3a6ff9a23b2` | `token_vazio_declared` |
+| `rx/redshift_drift.py` | 2759 | `.py` | `source_code` | 77 | `9ec2faee86ae6a8d427d9ade71884c508c14cd26b113c41ec22d6c03f22e5f96` | `` |
 | `rx/region_router.py` | 5195 | `.py` | `source_code` | 150 | `3682a13f3ab8665c8ad747e58fb7f469695804b8953ebb32ad7fa4f1671f10c2` | `` |
 | `rx/rmrcti_hidden_truth_body_y.py` | 10448 | `.py` | `source_code` | 225 | `778f87e44dd3df49f3cb50c99cd8655b456a64ffe962f80164f09dddef8ccc91` | `mentions_synthetic` |
 | `rx/schema_subset.py` | 3919 | `.py` | `source_code` | 92 | `6b38c3fb0281b336f8648c8c7a1da088198b74bfb5ebb4f1341b5d1c2702b7bd` | `` |
 | `rx/scientific_gates.py` | 4710 | `.py` | `source_code` | 114 | `be7b3bfadc74c537e993e7b6952c6ade6d1017f289d0edd71a36ce6ed24e26dc` | `token_vazio_declared` |
 | `rx/sound_horizon.py` | 5309 | `.py` | `source_code` | 192 | `0c8d8cb0d6a68453012d66e574a1d149e517c8a40c42fd36233acdd2253a5c3a` | `` |
+| `rx/spatial_diagonal_geometry.py` | 6657 | `.py` | `source_code` | 152 | `75bab86501ee237ddffc494d39c321da0a7826d71883a6bd8145f2b5cf07a7c1` | `token_vazio_declared` |
 | `rx/toroidal_geodesic_stability.py` | 37280 | `.py` | `source_code` | 1061 | `97d36d415921931e0363088103ee3e418e87f22d000aa311eb18cd640b9468d5` | `token_vazio_declared` |
 | `rx/unified_shape_toroidal_transport.py` | 14851 | `.py` | `source_code` | 445 | `8d74b518d7e75abb2d942e6e690fea1decbf32a87d6732bace6183627d07083b` | `` |
 | `rx/yaml_subset.py` | 6721 | `.py` | `source_code` | 188 | `9c4a7e00849deee3c14f435dc744e3205c14ad51d6d850d45efaed87d15ff4fb` | `` |
@@ -2838,6 +2868,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `schemas/relational_validation_package.schema.json` | 2454 | `.json` | `data_or_result` | 64 | `ef9cacd10559f31a2f52c182c2d4e0593377d05babdc569596914f0b1f34321e` | `` |
 | `schemas/requirements.txt` | 2179 | `.txt` | `other` | 40 | `d2f20fc3ae0fdf3f2d275b41dd49e252c6e3e1df93f9c00758188ea2fa9220a6` | `` |
 | `schemas/rll-experiment-manifest.v1.schema.json` | 3777 | `.json` | `data_or_result` | 102 | `f76c343e98d8c64ef107e39992eba8bb3bfcdbef80fbbe69ec6a96dab4441494` | `token_vazio_declared` |
+| `schemas/rll_bao_boundary_diagnostics_v1.schema.json` | 2295 | `.json` | `data_or_result` | 101 | `2d6b08ca244b395c8e611323717f997d87e4bf9b021c69a8e7092c586fbcfea2` | `token_vazio_declared` |
 | `schemas/rll_canonical_family_pipeline_receipt_v1.schema.json` | 2598 | `.json` | `data_or_result` | 59 | `1b86cf0815060040bcd27ed8ccba70a1537e631a82e3b88f9a21018e0bd83e7e` | `token_vazio_declared` |
 | `schemas/rll_climate_multiphysics_registry.schema.json` | 5545 | `.json` | `data_or_result` | 222 | `4e148a7ef5d7a7dc8de2281552bd8a8e91bb7d6dd30d2308b872c29775f9e91e` | `token_vazio_declared` |
 | `schemas/rll_cross_domain_equation_intake.schema.json` | 6965 | `.json` | `data_or_result` | 206 | `99ffd8eb3daa9c8df4b01224ab59acfbdeea88c09d485cc38adf3a94bbb21d25` | `token_vazio_declared` |
@@ -2885,9 +2916,10 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `scripts/check_convention_conflicts.sh` | 1523 | `.sh` | `source_code` | 47 | `ea5f6c1e04d29db39afefd37f461203aa3868f2d28f97265d8658b8c54f266d3` | `cosmology_validation_marker` |
 | `scripts/check_desi_dr2_bao_covariance.py` | 4767 | `.py` | `source_code` | 133 | `25337be7feb5fc620bc607eb65b508ea76812112e9a86139d61851c8673d2774` | `cosmology_validation_marker` |
 | `scripts/check_rll_background.py` | 9486 | `.py` | `source_code` | 251 | `bc891305ee9bbf8cebb735f0d76fb8e993c9bd1b61b664b97922d2e3786d9c4a` | `token_vazio_declared,cosmology_validation_marker` |
-| `scripts/check_rll_growth.py` | 10745 | `.py` | `source_code` | 292 | `cdef9b356a75e2421f4c62a424adb8d9f5322b4541ea24ca58f0bf23cf35cffb` | `token_vazio_declared,cosmology_validation_marker` |
+| `scripts/check_rll_growth.py` | 12502 | `.py` | `source_code` | 321 | `cac88de824e903473bb6fee79f816a5ac536ff8cc8b15e9da5bdfa26b3877fbe` | `token_vazio_declared,cosmology_validation_marker` |
 | `scripts/check_structure_d_model_dataset_coverage.sh` | 3840 | `.sh` | `source_code` | 111 | `cf811a86d58944a06a899a8423fcf501092e9190a0501f3659eaabc358b93775` | `cosmology_validation_marker` |
 | `scripts/check_structure_d_required_outputs.sh` | 1790 | `.sh` | `source_code` | 72 | `ad980b2c79fba82b949f18b3bb0337ee34d0b40abcf1106e7d3d40efcec55684` | `cosmology_validation_marker` |
+| `scripts/ci/rafaelia_provider_ruleset_v1.py` | 21193 | `.py` | `source_code` | 421 | `0d642819fe75ade55f9efe96228414014921715385c75a934c79357360633580` | `token_vazio_declared,cosmology_validation_marker` |
 | `scripts/close_scientific_cycle.py` | 3499 | `.py` | `source_code` | 99 | `3d064cedad86b6586a2507fb3151b7cbbbb397ad35b144b65750ad987f65a115` | `token_vazio_declared,cosmology_validation_marker` |
 | `scripts/compute_bayes_factor_bic_proxy.py` | 5468 | `.py` | `source_code` | 142 | `c7bc6c0c82397679f464cddff4b314947aec3c1fb2ed9478cb26b80b8411764d` | `token_vazio_declared,cosmology_validation_marker` |
 | `scripts/compute_desi_dr2_bao_zml.py` | 10946 | `.py` | `source_code` | 301 | `ca92cbe58092ccfcd5804edfc01fa077fc55e59af3ea7ba0bc6207d3737ff372` | `mentions_synthetic,cosmology_validation_marker` |
@@ -2968,6 +3000,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `scripts/rll_stratified_reservoir_aurora_bridge.py` | 2878 | `.py` | `source_code` | 88 | `5d7014d4897f42233e52d93357598834a6ac0ac5226840bf29067ea0cdcbefbe` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
 | `scripts/rll_structural_invariants.py` | 15613 | `.py` | `source_code` | 411 | `5f63d6edfd8b970825e7dfa5a54d4bc9bacd440ef459252ffb73a2bb5805f961` | `token_vazio_declared,cosmology_validation_marker` |
 | `scripts/rll_uncertainty_variance_gate.py` | 11850 | `.py` | `source_code` | 260 | `d0aaa192e43de68a9597d5c4b60dac09518c4a9caa7569799a961c893b4e39f2` | `token_vazio_declared,cosmology_validation_marker` |
+| `scripts/run_bao_only_from_g4_v1.py` | 8046 | `.py` | `source_code` | 172 | `1ff2c73703b7cf5480ef47451a94269ff4806fcf66837cbc1a51ab53f5e4388c` | `token_vazio_declared,cosmology_validation_marker` |
 | `scripts/run_cmb_power_backend.py` | 6554 | `.py` | `source_code` | 130 | `97af0684ffd41a2369c4c2061022f62e9c08252464c4dc29aab11c6c0ee56e5d` | `token_vazio_declared,cosmology_validation_marker` |
 | `scripts/run_desi_dha_pipeline.py` | 789 | `.py` | `source_code` | 29 | `807d6d435278ab80841acfef34bba13a5a9a40380bfef0b921384430ef487dfc` | `cosmology_validation_marker` |
 | `scripts/run_frontier_research_orchestrator.py` | 6193 | `.py` | `source_code` | 170 | `cbd20d4dd9ee14b52be76bb6d7c99c46f610120f54f0bd104da42133ed82c0ec` | `token_vazio_declared,cosmology_validation_marker` |
@@ -3108,11 +3141,14 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/strong_gravity/test_toroidal_sine_reference.py` | 5618 | `.py` | `source_code` | 140 | `14c63d2b55e9f97a89e753d6d5791079bac6bd9240c4b546cabf91c195600c55` | `cosmology_validation_marker` |
 | `tests/test_academic_correlation_package_validator.py` | 545 | `.py` | `source_code` | 22 | `9900756d2ff4395f0044b21ee9ab0ccf043d6bfb21f2a33f867e02675e743e84` | `cosmology_validation_marker` |
 | `tests/test_academic_false_positive_gate.py` | 9602 | `.py` | `source_code` | 207 | `1dfabbf7df290ae61c59f72e70c330a3ac2baf6e0c782961daf82d17a7506695` | `cosmology_validation_marker` |
-| `tests/test_adaptive_geometry.py` | 1472 | `.py` | `source_code` | 35 | `bac17651aaf2e32c77f19b17553cf853a7e57cfbb04618d39789512956460027` | `cosmology_validation_marker` |
+| `tests/test_adaptive_geometry.py` | 4877 | `.py` | `source_code` | 130 | `a72e61c474bc286c2143a5fc62e9b98e415e12e70fe5266b5df9d84f1a142a6d` | `cosmology_validation_marker` |
 | `tests/test_all_git_refs_topology_census_v1.py` | 1384 | `.py` | `source_code` | 37 | `e00e3964447e1556938566a4ea0da07b727af2fe2f2bd18325db2ff1b9822036` | `cosmology_validation_marker` |
 | `tests/test_audit_rll_json_dedup.py` | 5593 | `.py` | `source_code` | 124 | `e3be681e4d3dfc96ee4152fdb90cdd894a32a991c5e316ac9993bb3672643fd0` | `cosmology_validation_marker` |
 | `tests/test_b0_b1_artifact_flow_graph.py` | 2540 | `.py` | `source_code` | 72 | `00f4a478c3527ba7243ae5dedfeabff6bcbe1577858baa0e8d0f3ea4e3c546c1` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_b0_b1_compatibility_manifest.py` | 3450 | `.py` | `source_code` | 70 | `bc5fb62e7f2f85bce8bcafae6e40d6b0529640c3bd8546622a0c3204a834f0d3` | `token_vazio_declared,cosmology_validation_marker` |
+| `tests/test_bao_boundary_gate_v1.py` | 2779 | `.py` | `source_code` | 66 | `28a86a032beee97ab946f5818fd5cb390f404f9a065f106a37871d045b471226` | `cosmology_validation_marker` |
+| `tests/test_bao_boundary_receipt_contract_v1.py` | 3390 | `.py` | `source_code` | 75 | `bd13c8c4481fab6fe5e837697f66ac4ded5d2e2aba93a703729700d9e1e1d5e5` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
+| `tests/test_bao_only_g4_v1.py` | 3719 | `.py` | `source_code` | 78 | `920fd4f0749a5b41aee8a4cd6e091040e2e7227b3b105ad73ad96d57af1b5292` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_bh_flux_calc.py` | 2379 | `.py` | `source_code` | 85 | `9e77703a8d63b99edb10c32c1050753324b8403fd02c04a433ad2d534cdcb04b` | `cosmology_validation_marker` |
 | `tests/test_bootstrap_failsafe.py` | 5150 | `.py` | `source_code` | 139 | `bab77ca9d6e0d51f452660dd79dc47db3daff2e920ac2fd62c78ce135dc10c2a` | `cosmology_validation_marker` |
 | `tests/test_borsanyi_full_sm_gstar.py` | 3093 | `.py` | `source_code` | 84 | `6e9f174109ab50b21e5d6752a989b6edfb2463e2973a94f79dc591cce2551a34` | `cosmology_validation_marker` |
@@ -3141,7 +3177,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_deep_yaml_audit.py` | 8506 | `.py` | `source_code` | 226 | `2015f45057ea283c5d9fe4fb096683c1bee4ed5e85c57e866a4bb9ed04b6c8f5` | `cosmology_validation_marker` |
 | `tests/test_dependabot_yaml_contract.py` | 2422 | `.py` | `source_code` | 69 | `2cd4038876306ac7c372870bd0a3febed9069037999e64e12724e96cfe49dcb4` | `cosmology_validation_marker` |
 | `tests/test_desi_50_hypothesis_intake.py` | 2577 | `.py` | `source_code` | 68 | `11e1b85844b7254101bfa95c5eeb2e0e66dadc87c8633b31f162c9a9d0d49c90` | `token_vazio_declared,cosmology_validation_marker` |
-| `tests/test_desi_covariance_order_receipt.py` | 1815 | `.py` | `source_code` | 44 | `6022eae2045f6c084a1a4ebd931811e1f69efc6a969f3eb7ece3c87b98b188d1` | `cosmology_validation_marker` |
+| `tests/test_desi_covariance_order_receipt.py` | 5862 | `.py` | `source_code` | 134 | `40bbec0cf0b47636491bd667130ac50c0b909efec893e16624ad098ca99430c8` | `cosmology_validation_marker` |
 | `tests/test_desi_dha_extractor.py` | 361 | `.py` | `source_code` | 11 | `056cef79bc6e86084747710dfd49da08e2296bc5bf29ce4c805841ea093bc009` | `cosmology_validation_marker` |
 | `tests/test_desi_dr2_bao_covariance_loader.py` | 1264 | `.py` | `source_code` | 38 | `bf166aa39a7ae145a74b0cc5b82af9281575d157fae8c92acf818e1a0ba7194f` | `cosmology_validation_marker` |
 | `tests/test_desi_dr2_bao_materialized.py` | 1366 | `.py` | `source_code` | 37 | `4cc0249fe150adb866989be7bcb3cb9d615ed998418bf7a55c3a0ae9792696c4` | `cosmology_validation_marker` |
@@ -3172,8 +3208,10 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_frontier_registry_receipt.py` | 1307 | `.py` | `source_code` | 35 | `556258d11a0b66ef8bd449fdbc90f08a7b4113c6f58918636e75be1136b5b39b` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_frontier_research_composition.py` | 5510 | `.py` | `source_code` | 148 | `3f7f9184be6975524a8e708d468c5ea19a610499a58dc91e66bed1099e4d7a67` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_g3_dataset_compatibility.py` | 2691 | `.py` | `source_code` | 66 | `3de27e9a3a8641f526bb8dfdd6e942d890bc0736cfdcd74f84fe5e5236115438` | `token_vazio_declared,cosmology_validation_marker` |
-| `tests/test_g4_background_tournament.py` | 3386 | `.py` | `source_code` | 92 | `0d6938a8b9041ad0cd8f538f5ce8147c9e5e3497d7f5d0abad79ae2556febe75` | `cosmology_validation_marker` |
+| `tests/test_g4_background_tournament.py` | 5061 | `.py` | `source_code` | 129 | `22d0b456b95b2f48343c7b62caccc41087826c79796be582ab79336e36842f80` | `cosmology_validation_marker` |
 | `tests/test_g4_background_tournament_integration.py` | 8870 | `.py` | `source_code` | 216 | `abe74026e0e294b2b74ecae06e94a6b496bc29e1413dd9573605b14b33269b21` | `cosmology_validation_marker` |
+| `tests/test_g4_nested_null_optimization_v1.py` | 5192 | `.py` | `source_code` | 119 | `bd7b549082c9ca38be691cb9b8a782fb9138b377034f56af343570e98ca3cf12` | `mentions_synthetic,cosmology_validation_marker` |
+| `tests/test_g4_rll_effective_wa_v1.py` | 2485 | `.py` | `source_code` | 71 | `579b72033bb33883008ebdd3fd46bcc528283e5c034457ef9f2ce3fed5008038` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_g5_canonical_background_manifest.py` | 2561 | `.py` | `source_code` | 70 | `8e4c7020e86988851e7c7102675535eab55aa9bfc30262352857fe7f4aa63148` | `cosmology_validation_marker` |
 | `tests/test_geomagnetic_pole_dynamics_gate.py` | 2637 | `.py` | `source_code` | 78 | `a702cae611f04d7f93c192f33edfef3374d166a0f2b69166ac19fd741832d68f` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_geomagnetic_trajectory_geometry.py` | 2298 | `.py` | `source_code` | 65 | `32b1abdad8bfe9bc53d6b3a1f5f4645a27b23d629579140d38183981bf96b704` | `cosmology_validation_marker` |
@@ -3209,6 +3247,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_model_comparison_artifact.py` | 1362 | `.py` | `source_code` | 25 | `29fbad3f571118a48bb17419feed1ae0b0f0f951792cb7f4e52b6eb893759180` | `mentions_synthetic,cosmology_validation_marker` |
 | `tests/test_model_family_multiseed_receipt.py` | 3851 | `.py` | `source_code` | 115 | `ee8afbfba31d29d189213ef106b33cdbdf71d694613e35205c009f9326b35ee5` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_model_family_shadow.py` | 6936 | `.py` | `source_code` | 185 | `c58237ee9468bc99ecf823b0f800f8667221997a9774918e85f62fff667c3fbf` | `token_vazio_declared,cosmology_validation_marker` |
+| `tests/test_multibase_octice_roots_v2.py` | 5161 | `.py` | `source_code` | 117 | `54f749aafef89a1f2649a107c465581e185c0f9ec9e92bd57720221f519003cf` | `cosmology_validation_marker` |
 | `tests/test_multilayer_circle_polygon_geometry_v1.py` | 1878 | `.py` | `source_code` | 49 | `fec32ec2e8aada189353aa8af9e984b24896b273bc0d8441f71b29418a0b1084` | `cosmology_validation_marker` |
 | `tests/test_normalize_model_comparison_csv.py` | 2116 | `.py` | `source_code` | 51 | `ea151941b4a8fb2fde693d5c9ad87035730dc4905eb391f98258a4a1e9505bfa` | `mentions_synthetic,cosmology_validation_marker` |
 | `tests/test_novoexport_formula_crosswalk.py` | 930 | `.py` | `source_code` | 18 | `f2bf5ceb6695eb0ccf7d8c118d1a8a29db9eeb01eb93af33640eec2b6df70333` | `token_vazio_declared,cosmology_validation_marker` |
@@ -3217,6 +3256,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_omega_adapter.py` | 3164 | `.py` | `source_code` | 106 | `ee20c145e496b41ff67dfe82084a84be376e9078d1019af11d8647599b2ae1e2` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_omega_g_cosmology_tournament.py` | 2205 | `.py` | `source_code` | 64 | `6ecd4ae600e2d80a042016f5502bbfc88d9fb3809f5556c37384d671b713f2e4` | `cosmology_validation_marker` |
 | `tests/test_omega_math_explorer.py` | 4174 | `.py` | `source_code` | 104 | `690fe69f7e76e9ac46e94f15b90613122bd531c1d31eea07648be9b3d2052a50` | `token_vazio_declared,cosmology_validation_marker` |
+| `tests/test_open_math_spectral_topology_v1.py` | 3952 | `.py` | `source_code` | 95 | `1e641bfb66237cd94e932a7037a683931812d1edddac1b2fb48274925d919ddb` | `cosmology_validation_marker` |
 | `tests/test_orbital_outputs.py` | 856 | `.py` | `source_code` | 19 | `48b9ffd2a8c4589bb104f6a1e92fb941f0cc156f0e532d1dc36b89c7934dc76e` | `cosmology_validation_marker` |
 | `tests/test_orcid_vector.py` | 7525 | `.py` | `source_code` | 200 | `903fa88c1bb4a4830cb92369dbda452ec242255c4114fe1921a58be84da78a83` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_panteon_likelihood_covariance.py` | 2323 | `.py` | `source_code` | 73 | `3012e2bf1e992c360d4c4ba3aa7bcf2489e6fae2bdba36a6df904a9a6e0bdcaf` | `cosmology_validation_marker` |
@@ -3226,13 +3266,16 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_pantheon_optimizer_guard.py` | 2098 | `.py` | `source_code` | 63 | `fb3a4cf0901eb8fc67819785c9d691831999d5b085202777d886dba795ac73c9` | `cosmology_validation_marker` |
 | `tests/test_papers_rll_convergence_v1.py` | 2403 | `.py` | `source_code` | 65 | `592adf9c970967435fc5c5f6770d652bd7190f7ec29a8289041fe6c83333b248` | `cosmology_validation_marker` |
 | `tests/test_preflight_real_json.py` | 1121 | `.py` | `source_code` | 39 | `3ee099424b9b18b41f9fef4f35af816610167fbb57dcb3a6538512916bd25b56` | `cosmology_validation_marker` |
+| `tests/test_prime_geometry_v1.py` | 1980 | `.py` | `source_code` | 46 | `2caadc3c7f3ac81b036a5a1d2bd7b91da37c180ca3c71663289245205a79d98c` | `mentions_synthetic,cosmology_validation_marker` |
 | `tests/test_project_source_seed.py` | 3043 | `.py` | `source_code` | 76 | `a81f4f7d0722d355959a6a6daebde659c4cd2f9ba0d44e1ded5c771369f53263` | `cosmology_validation_marker` |
 | `tests/test_project_sources.py` | 4052 | `.py` | `source_code` | 108 | `df94e47d53a0c94be3ed3537185622fda952e66cd3b5cd7943df93c8cbb2eae2` | `cosmology_validation_marker` |
 | `tests/test_propose_operational_hotfix_pr.py` | 1822 | `.py` | `source_code` | 59 | `f780f26acffa3f8873f88520f4e22a65b72a8a0b079d7a71461167a2e9506f29` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_public_custody_chain_gate.py` | 11417 | `.py` | `source_code` | 365 | `7d7709a15ebe0f3d746f05ae8f7971b08c6e3c9e6d6ae2c12aadb10781af677a` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_qrel_horizon_gate.py` | 3815 | `.py` | `source_code` | 86 | `d26bc21274dc94e8d9319d969fc5ad8f5e19f2a3fb711620aaf44885538f32b6` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_quality_execution_monitor.py` | 2149 | `.py` | `source_code` | 70 | `a5e7af5715fe1f0d8fca086cd9b843bf8214a2f34e81f449a6df6bf379ad100f` | `token_vazio_declared,cosmology_validation_marker` |
+| `tests/test_radix_trajectory_v1.py` | 3701 | `.py` | `source_code` | 86 | `32dde61418b91c78053192f55c810d197a3b3ec31305ee128a366ad5558d292c` | `cosmology_validation_marker` |
 | `tests/test_rafaelia_authorial_formula_registry.py` | 994 | `.py` | `source_code` | 29 | `37888e78bab50800fe11dc5eeeb537822aea619c634b5c8b83f9724279ec3acd` | `cosmology_validation_marker` |
+| `tests/test_rafaelia_provider_ruleset_v1.py` | 26645 | `.py` | `source_code` | 475 | `4ef05ca5030f990b2a79c40f53865e7bd911c564468621a06513e11d6e32020e` | `mentions_mock_or_placeholder,token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rare_events_registry.py` | 2060 | `.py` | `source_code` | 72 | `58c84c0533877e7ed786c45b34e671d16ef96ecc564fb91bd543b4088c0378bb` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_real_curated_imports.py` | 673 | `.py` | `source_code` | 19 | `97a1d9b9357c9f3da2ddfa6d502337c5b34e1356931a6d350f3f52921784e19b` | `cosmology_validation_marker` |
 | `tests/test_real_data_materialization_audit.py` | 1896 | `.py` | `source_code` | 46 | `0a35f6b2b1d993217c2de4f7b562fa414d6aa27cd3ece36f166d0f9e37a76a8a` | `mentions_synthetic,cosmology_validation_marker` |
@@ -3248,11 +3291,12 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_rll_act_dr6_posterior_contract_v2.py` | 6616 | `.py` | `source_code` | 126 | `3de6adde234040426781f494666585701a066ac18d977d65fbb8279e2968a193` | `cosmology_validation_marker` |
 | `tests/test_rll_act_dr6_reference_chain_custody_v1.py` | 2554 | `.py` | `source_code` | 53 | `e8ce83f7edf82a732f6e03e1fe9a2bf3e66ce8acc3ce9cbf8ab41782bb6fb2ed` | `mentions_mock_or_placeholder,token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_adaptive_permutation_ruler_v1.py` | 3125 | `.py` | `source_code` | 62 | `e08817a2160e7e4343878b9708fe970ce250230c04f912ea548d9dd76dafcf4e` | `token_vazio_declared,cosmology_validation_marker` |
+| `tests/test_rll_age_gate.py` | 2600 | `.py` | `source_code` | 59 | `959badc6b8c87ba9e598673f70ef7e401d822226ec861d57caaff348e0af7bef` | `cosmology_validation_marker` |
 | `tests/test_rll_agent_authority.py` | 11665 | `.py` | `source_code` | 292 | `8093e272940aa69818346a3d4760fbb31bf2c08d5615a1047904e1d7e8f764c5` | `mentions_mock_or_placeholder,token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_agent_seven_guards.py` | 7086 | `.py` | `source_code` | 131 | `e36ae345a232e5f071b5c21c4de7ac600cbc90fb73e1e458774694ec29150291` | `mentions_mock_or_placeholder,cosmology_validation_marker` |
 | `tests/test_rll_alphaxiv_literature_action_matrix.py` | 1679 | `.py` | `source_code` | 36 | `86953d200f973644edf92bf55bd786d9e0819b1752203866878f1e28c148c9cc` | `cosmology_validation_marker` |
 | `tests/test_rll_android_adb_witness.py` | 5844 | `.py` | `source_code` | 147 | `4c739f26bbe0b2d3587659671feebca1368b2c589290b8f801e76bfe2375f30d` | `mentions_synthetic,mentions_mock_or_placeholder,token_vazio_declared,cosmology_validation_marker` |
-| `tests/test_rll_android_ci_merge_no_regression.py` | 3171 | `.py` | `source_code` | 75 | `8adbe8dc5549bad4b302f5540c60b3d3f1562199a82c16c34f0b2ee627e0b6cb` | `cosmology_validation_marker` |
+| `tests/test_rll_android_ci_merge_no_regression.py` | 3259 | `.py` | `source_code` | 76 | `05a7b0864f946187aa438c114a4b6eb13bf6f5c8a850df3be47b78b40e0aa699` | `cosmology_validation_marker` |
 | `tests/test_rll_android_diagnostic_ui.py` | 2308 | `.py` | `source_code` | 50 | `3a491b6b1fd3b46c163d2a0512c6753228d5c18145342d25c3ccb662c82432cc` | `mentions_mock_or_placeholder,token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_android_formula_lab.py` | 3540 | `.py` | `source_code` | 69 | `3cb941da10448c23e19e72f4698a702f770fcfa9ceeb28b84e2f2893ee051c09` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_android_formula_receipt_integrity.py` | 2624 | `.py` | `source_code` | 50 | `fcb33794d54c73cda791e15c49b7430f672d9eb274fb03ee073c783e45534aca` | `token_vazio_declared,cosmology_validation_marker` |
@@ -3290,8 +3334,9 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_rll_cosmology_flat_closure_successor.py` | 2505 | `.py` | `source_code` | 62 | `2d3eda2241138ec2c7d852d829cc2e6001668cbc4ab19ed922aef47b9a66c3ec` | `cosmology_validation_marker` |
 | `tests/test_rll_cosmology_radiation.py` | 1605 | `.py` | `source_code` | 57 | `e9e7214792eac0ecb5034a783b57c11a86080a83e13d6e72b305e093435c9893` | `cosmology_validation_marker` |
 | `tests/test_rll_cosmology_recombination.py` | 1770 | `.py` | `source_code` | 61 | `02ce52b867d3ffddd7f6bae5a325330d7f80a9194f46cf7e0bd556568ce48a77` | `cosmology_validation_marker` |
-| `tests/test_rll_credential_authority.py` | 10264 | `.py` | `source_code` | 324 | `fb1faa8b71257dd3b967c8980c637adc19698e4e552914e32e36964320b6c283` | `mentions_mock_or_placeholder,cosmology_validation_marker` |
+| `tests/test_rll_credential_authority.py` | 12788 | `.py` | `source_code` | 379 | `bdadd7104c21328a0d5a5e897feb441fd485efef304f4bc2ce16078e8648ca8a` | `mentions_mock_or_placeholder,cosmology_validation_marker` |
 | `tests/test_rll_cross_repo_entrelaces.py` | 2593 | `.py` | `source_code` | 78 | `d693596016c7c0e872bc59f12a9bc5ba20357db8319e990beebbfa01bbef1a28` | `token_vazio_declared,cosmology_validation_marker` |
+| `tests/test_rll_crossmodal_gate.py` | 4453 | `.py` | `source_code` | 129 | `a61650629401b595989625cf96718d95e2eb8b3b1b2d1c8538dbbcbe49e104f0` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_current_rx_source_freeze.py` | 1246 | `.py` | `source_code` | 32 | `7abd87584f95f5cf19ae6c428918b17e5802144cdd259b29ded48b833470a297` | `cosmology_validation_marker` |
 | `tests/test_rll_current_state_authority_graph_v2.py` | 4450 | `.py` | `source_code` | 116 | `aece2566f4320258784c2e3b693895e4c7f6da7145d23bb7583428074db967a0` | `mentions_synthetic,cosmology_validation_marker` |
 | `tests/test_rll_deltaobs_residual.py` | 4176 | `.py` | `source_code` | 106 | `7e466f3793c710fd63321ccd261d353d60e4c5c1f30e88dcb0b875309ad7f85f` | `token_vazio_declared,cosmology_validation_marker` |
@@ -3304,6 +3349,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_rll_dual_api_real_climate_calibration.py` | 5457 | `.py` | `source_code` | 141 | `2b06baf0301f6ca84a412ea3712e33df2d8f54caec0b02a72c574ffc20809665` | `mentions_mock_or_placeholder,cosmology_validation_marker` |
 | `tests/test_rll_dual_observation_window.py` | 2299 | `.py` | `source_code` | 61 | `c89635d5b5ec6883dc00fed152c6290dbb1648295bfe94ce4c9b60959b00b645` | `cosmology_validation_marker` |
 | `tests/test_rll_dual_validation_workflow_merge.py` | 4958 | `.py` | `source_code` | 108 | `e73984a91660674f966e6797b919b7372c846daec30efc17bce96e2baa218002` | `cosmology_validation_marker` |
+| `tests/test_rll_eboss_dr16_qso_custody_v1.py` | 2103 | `.py` | `source_code` | 52 | `78d7cc30bff4f24a47f3894bb1db8eaeb72166285184f4bdc3eb77da9438315b` | `mentions_synthetic,mentions_mock_or_placeholder,cosmology_validation_marker` |
 | `tests/test_rll_edge_science_water_matrix.py` | 5953 | `.py` | `source_code` | 128 | `d8e729cd8cc4e14bb5259110af8fb4c3e65fd8f0d087792a09ec33f49454933e` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_eight_connected_geometry_v1.py` | 2320 | `.py` | `source_code` | 88 | `45d29c2fe240db8be1b4370b36d5b7f042d34de4f24a4d004a0d913205bad4df` | `cosmology_validation_marker` |
 | `tests/test_rll_environmental_signal_manifest.py` | 2825 | `.py` | `source_code` | 69 | `1cc4e833a7fb6bb8053a8b03fe7b539f3e07f012ad3197fd887fc273b3746cbb` | `cosmology_validation_marker` |
@@ -3325,6 +3371,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_rll_governance_audit.py` | 2957 | `.py` | `source_code` | 64 | `9875b9d859253a980433bd353a1fb2504fa54f58c9e328df9d5c9914df28ef2f` | `cosmology_validation_marker` |
 | `tests/test_rll_growth.py` | 2032 | `.py` | `source_code` | 69 | `490e0bf0a7c3be3daec7176eac47fa1a2dfeeb6a6b2c2e7f46b12d25c81c1e60` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_growth_continuity_semantics_gate.py` | 1837 | `.py` | `source_code` | 49 | `32dfe175016f490a6d43e736136c745b0b050bb7e990eb1e4a8ff57a0fec1ad4` | `cosmology_validation_marker` |
+| `tests/test_rll_growth_input_fail_closed_v1.py` | 3006 | `.py` | `source_code` | 74 | `2ede4e720b2e75dea67cc56b853c8afe92c48ae4def280b1f5930c27806b2466` | `cosmology_validation_marker` |
 | `tests/test_rll_growth_semantics_abc.py` | 1814 | `.py` | `source_code` | 40 | `395251bb4b876bd49fc361efac9738561305db6c98792e8f144b82b872deeec7` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_growth_semantics_final_consolidation.py` | 1969 | `.py` | `source_code` | 44 | `bc399743451da7ad9a806bcb67680511686d7a896b4eca8834cc2413db7c6d64` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_h0_rd_direct_boltzmann_probe_v1.py` | 2737 | `.py` | `source_code` | 59 | `5354d21885adf153f235e6f6cee197b8c04c7688d7c4eb2346afeb9dedbcfa75` | `token_vazio_declared,cosmology_validation_marker` |
@@ -3337,12 +3384,17 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_rll_latentes.py` | 6794 | `.py` | `source_code` | 177 | `74ea26ff21af1fc8f658ff4e4e8b1377bc8ba0559568aecdab6b63d12f1d346f` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_lcm_graph_benchmark_v1.py` | 3107 | `.py` | `source_code` | 65 | `11863ca8fac94085e29d53dbaea556ac85e32dd4217de8a6756bc8513888cfbd` | `cosmology_validation_marker` |
 | `tests/test_rll_legacy_real_data_direct_import.py` | 1397 | `.py` | `source_code` | 40 | `b776dedcc23a60e7968b89bdf033c920efd043f68f9d188be234d47acd6bfb0c` | `cosmology_validation_marker` |
+| `tests/test_rll_literature_append_plan.py` | 4294 | `.py` | `source_code` | 83 | `34b0918ec4931f47f63212722afaa2caf52818718e15452700f5ab28651b7705` | `cosmology_validation_marker` |
+| `tests/test_rll_literature_cc_loubser.py` | 3816 | `.py` | `source_code` | 69 | `75f7adef8719cfcaa86348e39728ab7c87c0703266760a05620721e69b739f57` | `cosmology_validation_marker` |
+| `tests/test_rll_literature_offline.py` | 8955 | `.py` | `source_code` | 155 | `8e0dfb797cd106231d3475dca62920cc9784fdc703c2c98868ed51cfa84c5664` | `mentions_synthetic,mentions_mock_or_placeholder,cosmology_validation_marker` |
+| `tests/test_rll_literature_writer_preflight.py` | 6332 | `.py` | `source_code` | 124 | `e495e5044921b1b51a8f6feca686876a2e1e5a8433eb6d6449c4f04b81bc2c22` | `cosmology_validation_marker` |
 | `tests/test_rll_main_deployment_path.py` | 3762 | `.py` | `source_code` | 86 | `7a049fd51f0472a3f4fa037e9d858a0aaa6b7cac23bcbfd5c9f27a71ac56fef3` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_manifold_index_scaffolding.py` | 1822 | `.py` | `source_code` | 58 | `f04c7b5ad237a2ce28ec3fc83aa3b88049d94cebaaf4b81c9cbeb86e4e6184d2` | `cosmology_validation_marker` |
 | `tests/test_rll_median_multicarrier_theorem_lab_v1.py` | 3828 | `.py` | `source_code` | 101 | `f38937ee62fa1ccf92915b0456b9d30709427e1dd8c7d7c834b91fdb008ecfb0` | `cosmology_validation_marker` |
 | `tests/test_rll_merge_readiness_guard_v1.py` | 3516 | `.py` | `source_code` | 82 | `4693fb36cbc59ffef8203df34c7b6988bf219f91155e9a180554cfa1e6369a6a` | `cosmology_validation_marker` |
 | `tests/test_rll_metar_earth_field.py` | 3598 | `.py` | `source_code` | 88 | `61cbc9ad1c1bebfc90c6921fc95d1132425bff6b7fe48cd2413c88e546c9d241` | `mentions_synthetic,cosmology_validation_marker` |
 | `tests/test_rll_minimal_model_benchmark.py` | 3759 | `.py` | `source_code` | 107 | `84de1bd5c07caa19cc23951d213d11bff4322c9fc2ce5994e4ffa5abe07a784e` | `token_vazio_declared,cosmology_validation_marker` |
+| `tests/test_rll_model_bifurcation_gate_v1.py` | 4875 | `.py` | `source_code` | 111 | `36d6529d484ca9c8e532e979990d2215a55ff39ab666180e3b5fdaea5e281651` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_model_selection.py` | 1314 | `.py` | `source_code` | 39 | `b6445c9bef1b591232adb7f8b541bb514455ea9ab8ac27dd24210a0df40466cf` | `cosmology_validation_marker` |
 | `tests/test_rll_modern_validation_gate.py` | 5147 | `.py` | `source_code` | 139 | `1cb81a9ddb34f093b0dc242e92a8a9292b8cdeaa571f2cce0f88209747a9665c` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_modern_validation_reconcile_v2.py` | 4367 | `.py` | `source_code` | 90 | `2c7ee3e3bca27ca39450ea92bdb1475ce8dfb78e006681875d0233768f792173` | `token_vazio_declared,cosmology_validation_marker` |
@@ -3367,6 +3419,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_rll_perturbation_solver_readiness.py` | 1555 | `.py` | `source_code` | 42 | `77eac4f24bc5ecb706ecc1336a6ab9f0b639ae6f23bf202125a1d3286ac60e0c` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_pipeline_deterministic.py` | 1988 | `.py` | `source_code` | 68 | `f98689fa134fb570e3f76f9caae3c1d8bf401dc636c1a0e0c399d105a057e791` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_pipeline_fase24_1_runtime.py` | 8786 | `.py` | `source_code` | 172 | `7e1d39c91c9426ae241ea7e24b658216795ca83c82a0806a859fa454da265eb3` | `token_vazio_declared,cosmology_validation_marker` |
+| `tests/test_rll_pipeline_reconciliation_gate.py` | 6609 | `.py` | `source_code` | 135 | `c98e93787e4649dc7f77d99295dd5eca3ed9167000b6d6b5251603273c132cf4` | `mentions_mock_or_placeholder,token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_prime_base_abscissa_curve_v1.py` | 3113 | `.py` | `source_code` | 64 | `ef67ef00eaebe178d166cca2627dfcc62ba4fc0b5b6797c682594c666f35aa10` | `cosmology_validation_marker` |
 | `tests/test_rll_primordial_assurance_v2.py` | 7239 | `.py` | `source_code` | 176 | `f2bfb054312d5f0ac2fb03381d2764ba4837c36bbfe959e3ba98ddbb85591951` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_publication_boundary.py` | 1050 | `.py` | `source_code` | 34 | `f2f39ab440a1a1f446fff89059f8de66b90491b93e93e6c9cdf2a6eb1d3a9567` | `cosmology_validation_marker` |
@@ -3376,6 +3429,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_rll_quantum_vacuum_birefringence_crosswalk.py` | 1865 | `.py` | `source_code` | 41 | `e3c79902ac09fad700ab6b22dedba518c3d976ca3c19ff760120489f218b289b` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_real_data_evidence_bridge.py` | 2837 | `.py` | `source_code` | 65 | `ea596fdd8791483fae9ba1708dcb054a982f90fbf36ae1d68bc3901ba4dcdbe8` | `cosmology_validation_marker` |
 | `tests/test_rll_real_data_receipt_graph.py` | 1276 | `.py` | `source_code` | 36 | `79466f565a3d460ab2187ca32e8e5e0a8e6e8843c353c41bfe8aedbf5ecc6dc5` | `cosmology_validation_marker` |
+| `tests/test_rll_receipt_cli.py` | 2287 | `.py` | `source_code` | 52 | `2891eb3881ffa98ad5a60b38cd67e8c5d0fd06e387791961c11c2bed34bf7820` | `cosmology_validation_marker` |
 | `tests/test_rll_recent_data_crosswalk_20260828.py` | 4475 | `.py` | `source_code` | 118 | `d312c374775db79c7b727696df65157064465450042cbfd39dae3a07b6e9b93c` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_recent_literature_controls_20260828.py` | 1481 | `.py` | `source_code` | 42 | `ef55e36b75f687d9d425cc229a5beca443c9b3ee429d29f5519d9225e30bb807` | `cosmology_validation_marker` |
 | `tests/test_rll_recent_observations_crosswalk.py` | 1148 | `.py` | `source_code` | 29 | `53c6715cea57286f49fa2540646a3afe00da65ae3e4d1a58d309261ca1c64a48` | `cosmology_validation_marker` |
@@ -3395,6 +3449,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_rll_sevenfold_independent_peer_audit_v1.py` | 3576 | `.py` | `source_code` | 96 | `90745877c90362a55421965c662c181caf4ba87be051a6cf8e33162274b4a160` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_sn_gap_closure_v1.py` | 5502 | `.py` | `source_code` | 153 | `436c436fe4905f4dc00c3a7625f411641a54dd919315e43974b79f3df4e829f7` | `mentions_synthetic,cosmology_validation_marker` |
 | `tests/test_rll_sn_identifiability_diagnostics.py` | 3302 | `.py` | `source_code` | 96 | `9d8f3bc8d4c343093145b66160188e681ef7bc9f2dce4effc0930b289804647a` | `token_vazio_declared,cosmology_validation_marker` |
+| `tests/test_rll_source_overlap_gate_s15.py` | 3665 | `.py` | `source_code` | 67 | `d0ebf2e291d394f435ac02db1f1d13a93558a9062d5a22085f6dc7e15b64272d` | `cosmology_validation_marker` |
 | `tests/test_rll_state_reconciliation_gate_v1.py` | 2350 | `.py` | `source_code` | 55 | `eb706a5024f5aa46323dbf545bc3093e42e91d0f360c1c65d200a43a69f05ec1` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_stratified_reservoir_aurora_bridge.py` | 1542 | `.py` | `source_code` | 40 | `7ba6e1b28b45ab2670e5a541d5e0f877ffb7b9b595bea3b9b417060888c76c64` | `mentions_synthetic,cosmology_validation_marker` |
 | `tests/test_rll_structural_invariants.py` | 2420 | `.py` | `source_code` | 75 | `3aca7c2c6c5abd966271f1fa8f54053507db3d180b3de66cc6e55dfbb8139552` | `cosmology_validation_marker` |
@@ -3412,6 +3467,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_rll_transfer_contract.py` | 554 | `.py` | `source_code` | 14 | `dd50291f2392aec4c625c619dcdb2b6b3fa357eeae2d303308488f86151b9a24` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_uncertainty_variance_gate.py` | 3554 | `.py` | `source_code` | 101 | `1ad601f1cf4561cc3d99d6b14bd5793dd4e93c2f7afc63c7bc54c440f94f970b` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_universal_taxonomy_416.py` | 4619 | `.py` | `source_code` | 146 | `94e6dd110b7dcfa1b314dde06bfa25710ddaf06f45c772a1793db78f4cdef901` | `token_vazio_declared,cosmology_validation_marker` |
+| `tests/test_rll_vector_likelihood_regression_s15.py` | 3158 | `.py` | `source_code` | 72 | `4548ce62768da8d8cfa2ad8ee1693446719c160a48abe43c43c447bd8d26cfcf` | `cosmology_validation_marker` |
 | `tests/test_rll_vectras_sqrt3_2_governance.py` | 2415 | `.py` | `source_code` | 75 | `08445d7b48cf46942813161bfed689678739d57da60c0b13f6e2ad5fd458505b` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_vs_lcdm_bao.py` | 1702 | `.py` | `source_code` | 43 | `05ede53d82c13e75cc8522c64eacef322d38aee2ec6b418d3454f2cd6b716695` | `cosmology_validation_marker` |
 | `tests/test_rll_w0wa_sign_gate.py` | 5497 | `.py` | `source_code` | 119 | `d9413f95e395459365a131bd6cc773989fb3967c3bc388571af9458fd7c7a9a2` | `token_vazio_declared,cosmology_validation_marker` |
@@ -3419,11 +3475,13 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_rll_wg250_geometry_intake.py` | 1697 | `.py` | `source_code` | 55 | `89ce7f811d4dbdaebba98c25dd4ddeac2c8a88a67f50329c1dd5fa96df1bcdde` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rll_workflow_dependency_preflight.py` | 2325 | `.py` | `source_code` | 46 | `730b20eb4f8c3835ab786b0983775aac3e8bd67f5453bb900d3a41e1a29ced06` | `cosmology_validation_marker` |
 | `tests/test_rll_worldline_cascade_router.py` | 1803 | `.py` | `source_code` | 53 | `24452fa9c526dbb0ea35b9b081631844949df3b29e6438cf186b82373e796429` | `token_vazio_declared,cosmology_validation_marker` |
+| `tests/test_rll_ws01_distance_v2.py` | 1248 | `.py` | `source_code` | 30 | `7bdc1237e43ca8cf7a1a93b830acaa9a4ed960c3ebd7ecead5b42661cebde119` | `cosmology_validation_marker` |
 | `tests/test_rll_zero_job_workflow_preflight_v1.py` | 973 | `.py` | `source_code` | 24 | `761911afd8a2203159dbd9cb726e20c0d52a9811a16cbb381ce26c96fc059c4c` | `cosmology_validation_marker` |
 | `tests/test_rmrcti_hidden_truth_body_y.py` | 1724 | `.py` | `source_code` | 36 | `010b379ed92c5e1c23350b4d019f7a28783d0c35f159f0c906b4b01145067e47` | `mentions_synthetic,cosmology_validation_marker` |
 | `tests/test_run_real_pantheon_validation.py` | 6289 | `.py` | `source_code` | 141 | `6c66dfa461ae20dc61f29b9b1f04edfdfc51b3f2854f8cf48be3879b8318e2e2` | `cosmology_validation_marker` |
 | `tests/test_rx_execution_fabric_stdlib.py` | 5711 | `.py` | `source_code` | 137 | `dc3066efc2020b75467ff6c91538e5bee8b2de0e7daa763f93bd2deb54161bfa` | `mentions_mock_or_placeholder,token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_rx_physics_v2_decision_packet.py` | 1465 | `.py` | `source_code` | 36 | `7fc36ae222baea41f366c74ad8e06b85316d0d5b9ce2548186e6736f32f31fd4` | `token_vazio_declared,cosmology_validation_marker` |
+| `tests/test_rx_redshift_drift.py` | 3627 | `.py` | `source_code` | 75 | `fa3944e1a7752b01cdd8c526743ce8602114d171d9a5619c0d4df4d4b339b30c` | `mentions_synthetic,mentions_mock_or_placeholder,cosmology_validation_marker` |
 | `tests/test_rx_scientific_gate_graph.py` | 1689 | `.py` | `source_code` | 40 | `efc81614460e2201646f79e3f08b1dc148f3e7020a99b6d31b532d42bd98d71e` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_scan_rll_model_evidence.py` | 11347 | `.py` | `source_code` | 330 | `c880fa782df9ff926aca4f355377e6359987c7c92c04d0cbbe3a37784c92fb64` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_scan_rll_model_evidence_restored_v1.py` | 4283 | `.py` | `source_code` | 92 | `dbc0ec74e2c3c3c7e2d702bde9dfe006fc27a4b775bc9c30227a64de0881d98f` | `cosmology_validation_marker` |
@@ -3441,6 +3499,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tests/test_session_unified_interaction.py` | 2195 | `.py` | `source_code` | 61 | `98730efb12d0cc193fd5cff480cb32e1f0aade887e8c260939d7b9af9e412af5` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_signed_geometry_positional_ledger.py` | 418 | `.py` | `source_code` | 11 | `34ad2af73a045cd2a6224fb1223c716c80de4c204d98846021feca83639efb0d` | `cosmology_validation_marker` |
 | `tests/test_slingshot_zt_falsification.py` | 1457 | `.py` | `source_code` | 32 | `936e5c91aa2c2dea2bfa8c20e895cec2963271708bdbe97b5956a2713a6f585a` | `cosmology_validation_marker` |
+| `tests/test_spatial_diagonal_geometry.py` | 3731 | `.py` | `source_code` | 77 | `5af90b10f868966f3612924daa16a5d692e84ffddf241e49ba796d4664d9a6e0` | `token_vazio_declared,cosmology_validation_marker` |
 | `tests/test_sqrt3_2_freestanding_kernel.py` | 3826 | `.py` | `source_code` | 119 | `e2ff800e282f371615d18d9e68958395bdfd9e70b58b249b1cc1bc7d77c3a6b2` | `cosmology_validation_marker` |
 | `tests/test_sqrt3_2_kernel_contract.py` | 1422 | `.py` | `source_code` | 40 | `ab10b101571d41861c2ee77b6c31ee68dc98454078f353f3cdb888f8f09c8042` | `cosmology_validation_marker` |
 | `tests/test_strong_gravity_calibration.py` | 4089 | `.py` | `source_code` | 130 | `860a536911d26d98e94533016e012b7c4feea30462592a324ed662edac6c1b07` | `mentions_synthetic,token_vazio_declared,cosmology_validation_marker` |
@@ -3522,12 +3581,13 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tools/audit_github_workflows.py` | 8440 | `.py` | `source_code` | 197 | `33decf1b13b934bf4584182cd9afdb955580516c2cc2ce975366c00c1e9df099` | `mentions_synthetic,mentions_mock_or_placeholder` |
 | `tools/audit_rll_quantum_vacuum_birefringence_crosswalk.py` | 8748 | `.py` | `source_code` | 190 | `9ac5b21c87879aeaad9715d9fe6783609a3aa3b05f9716b427ed6ac1c88b2849` | `mentions_synthetic,token_vazio_declared` |
 | `tools/audit_v1_tag_media_provenance.py` | 8605 | `.py` | `source_code` | 266 | `95611fbbc1eb2d672b0e3c747fa15808516fd51b99db8d53d294ab7ba7c37b3d` | `token_vazio_declared` |
+| `tools/bao_boundary_gate_v1.py` | 4246 | `.py` | `source_code` | 83 | `d5fda9fa4c257d706d5e9d3b276cd44346680181a9f4b44979e0a7d3cd18a24b` | `token_vazio_declared` |
 | `tools/bootstrap_failsafe.py` | 7283 | `.py` | `source_code` | 186 | `301c4fa90b75618023c5db48295c88931083143476387d5b16f5ca0f578a13f8` | `token_vazio_declared` |
 | `tools/borsanyi_full_sm_gstar.py` | 6005 | `.py` | `source_code` | 165 | `bd4b666b17e0f34a66731a1ff883ea846974700a01aac522d6a516299eef6f3f` | `` |
 | `tools/branch_divergence_inventory.py` | 9091 | `.py` | `source_code` | 224 | `c05d7a8479511e5a52085c7473bd6f885d6411cb3c73c9ec23bdbaab2720a8f2` | `token_vazio_declared` |
 | `tools/branch_maturity_gate.py` | 14657 | `.py` | `source_code` | 430 | `cfb5d00be5330097f38ea7a83c61c4d5836f611ef244745812cc5968ee0f24f8` | `token_vazio_declared` |
 | `tools/branch_maturity_gate_v2.py` | 6552 | `.py` | `source_code` | 138 | `44f3683deb6549a39726e41ea4d4953ba1b65043d51687e370a2114fc4c9cb7c` | `token_vazio_declared` |
-| `tools/build_desi_covariance_order_receipt.py` | 8796 | `.py` | `source_code` | 199 | `f735b692e89e97598a2fd8c9527040f7eb04480ae5e7178c907b47a836f466f1` | `` |
+| `tools/build_desi_covariance_order_receipt.py` | 19615 | `.py` | `source_code` | 385 | `b8ba007d1255bcfa23cdcb841437667e9949cdeedfd89da2177f636035314f0d` | `token_vazio_declared` |
 | `tools/build_g5_canonical_background_manifest.py` | 8954 | `.py` | `source_code` | 206 | `1b60be3e083aa445fddc982e366ab274765b2279a156ea4835d629e5c3916e5f` | `` |
 | `tools/build_knowledge_matrix.py` | 22611 | `.py` | `source_code` | 600 | `53abe126c2f1bd1ce066ae40ca064486ddf807cb5d0efe6ac82d84f8b862e2df` | `token_vazio_declared` |
 | `tools/build_research_fragment_site_data.py` | 7124 | `.py` | `source_code` | 178 | `acd8476707c80bfe2bc722b40c43c2ea352302c89551fe2649b8051abe72b4ae` | `token_vazio_declared` |
@@ -3540,14 +3600,17 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tools/ci/quality_execution_monitor.py` | 7211 | `.py` | `source_code` | 233 | `5c7265533699da4313570cbcf53dda514f3aa292d30b0dae9f4805af0bb4b977` | `token_vazio_declared` |
 | `tools/ci/real_data_workflow_policy.sh` | 1378 | `.sh` | `source_code` | 32 | `51dee127ade0a3d2590ca70e66f0d8ac7fee09109e4e49ec099bde14bc979945` | `mentions_synthetic,mentions_mock_or_placeholder` |
 | `tools/ci/rll_freestanding_cost_kernel.c` | 1800 | `.c` | `source_code` | 60 | `77f47ac1a073f0666c6e5c18c7211bd53596bb37adc8caa55e3eb19e47475804` | `` |
+| `tools/ci/rll_model_bifurcation_gate_v1.py` | 7978 | `.py` | `source_code` | 187 | `39aed82990f2d5530ba46deab9d3077284c0acb3359ea10345bbdf9aee6512eb` | `token_vazio_declared` |
 | `tools/ci/rll_pr_merge_guard_offline_v1.py` | 4411 | `.py` | `source_code` | 109 | `36f655f95791a67f83e27e38d052fca003ef38598a37dc7ab793ea25ecdd6843` | `` |
+| `tools/ci/rll_source_overlap_gate_s15.py` | 4898 | `.py` | `source_code` | 101 | `c08deb325b8ed4d321b2f072af2ca6859f759d6def8ff0f384708257eb304c57` | `token_vazio_declared` |
 | `tools/ci/rll_state_reconciliation_gate_v1.py` | 2751 | `.py` | `source_code` | 68 | `a4d3516b58aea72d190d0cc3ec7a5e68ba0b8bfe28433a58d548fb21c5d47811` | `token_vazio_declared` |
 | `tools/ci/rll_workflow_dependency_preflight.py` | 5262 | `.py` | `source_code` | 133 | `defbf9ce128a27bd10527727ac9f0e73c7728fe50ea872837a6435220c648166` | `` |
+| `tools/ci/validate_bao_boundary_receipt_v1.py` | 9629 | `.py` | `source_code` | 190 | `65113da625eb830e7d62b8977c35d04f37c260d6302641a75a7eb0d13f4196ce` | `token_vazio_declared` |
 | `tools/ci_scientific_skills.py` | 11117 | `.py` | `source_code` | 310 | `329e50d43af394b0c125981a7e897c77cf02460762f581b3a5430c165f1a83e1` | `token_vazio_declared` |
 | `tools/compare_rll_execution_fabric_actions_termux.py` | 5833 | `.py` | `source_code` | 169 | `af68bbe14198486c0c393a4cb492c2442c98f6a29caa7cbed75f9ec6d753c707` | `` |
 | `tools/compare_rll_execution_fabric_receipts.py` | 4642 | `.py` | `source_code` | 102 | `0b5db6cfbac07b4dc4c98992dd3a9a9d19000ef714fb5f87266babd5dbea0d1b` | `` |
 | `tools/deep_yaml_audit.py` | 28392 | `.py` | `source_code` | 595 | `c1663238776af4776a0ab60b8fe5acb2615ca8e2c223ef47044cba533de0eaeb` | `mentions_synthetic,mentions_mock_or_placeholder,token_vazio_declared` |
-| `tools/desi_dr2_vector_likelihood_adapter.py` | 3311 | `.py` | `source_code` | 69 | `c791536ad938bbdf39d8d387e1e08fb997903c16c818d7093c490889b1479e74` | `` |
+| `tools/desi_dr2_vector_likelihood_adapter.py` | 5866 | `.py` | `source_code` | 119 | `fe474fef02de7126546160162fcce4fb953d3d240d2f2330708113a1a1f8061c` | `` |
 | `tools/docs_inventory.py` | 16800 | `.py` | `source_code` | 465 | `dc0b0e3058a940ba9be9924dc1852d05b11cabfb1274a5b5cfa4a5c0954e0dd6` | `mentions_synthetic,mentions_mock_or_placeholder,token_vazio_declared` |
 | `tools/emulate_mathematics_registry_adapter.py` | 2517 | `.py` | `source_code` | 71 | `0e10d135d2407014510af8a5b0c190568033dbe3b411e5fee530936808d8481e` | `mentions_synthetic,token_vazio_declared` |
 | `tools/evaluate_sgpt_m87_source_regimes.py` | 7603 | `.py` | `source_code` | 183 | `99d33c73d5807a308b973f8378226abd5654fceeac6fbb4eb5472d4ad2671f26` | `token_vazio_declared` |
@@ -3566,6 +3629,10 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tools/inventory_config.json` | 1286 | `.json` | `data_or_result` | 61 | `e13411cfacd5029c6116ef0fd58c96becb3a3bca678be9482791d038cf6b009d` | `mentions_synthetic,token_vazio_declared` |
 | `tools/inventory_config.yml` | 1240 | `.yml` | `config_yml` | 62 | `d443542fdbe259cd9acaf91d032b4c7f4c5c487b826ca2e741542dfdfe0de979` | `mentions_synthetic,token_vazio_declared` |
 | `tools/make_h0_rd_ablation_matrix.py` | 6032 | `.py` | `source_code` | 148 | `e3cfd4b334184335ec8c3136e39f7fcda22573bf5758214e9d6b998fa52259f4` | `token_vazio_declared` |
+| `tools/math/multibase_octice_roots_v2.py` | 10307 | `.py` | `source_code` | 261 | `d272397428e44f92240ba67acc71e25989f9ff8269b789095f850ac25f624872` | `mentions_synthetic,token_vazio_declared` |
+| `tools/math/open_math_spectral_topology_v1.py` | 13696 | `.py` | `source_code` | 289 | `43f4a399af9cfc603215358fcbad032a7252613368f7f5e0ff9c9c7198086220` | `mentions_synthetic,token_vazio_declared` |
+| `tools/math/prime_geometry_v1.py` | 8438 | `.py` | `source_code` | 216 | `78a9ac2b05c216b46f6b7b47810134bd363ef7795138ef85dd12b8c2794d1e3d` | `token_vazio_declared` |
+| `tools/math/radix_trajectory_v1.py` | 4595 | `.py` | `source_code` | 121 | `de710a70fec6b8a0103259471df68e7cba7c4c7da7fc4f1f62c45808709f0418` | `mentions_synthetic` |
 | `tools/normalize_model_comparison_csv.py` | 3219 | `.py` | `source_code` | 104 | `19ff02b4fbae3186db0a8ee94fe1b2e3cb6dcb496f8f78b379e4dbaad7ae84ea` | `` |
 | `tools/propose_operational_hotfix_pr.py` | 7715 | `.py` | `source_code` | 192 | `6226a562dcad930e414f7c0a315659c8c73b4597a1bbb9007d450f430e963ae4` | `token_vazio_declared` |
 | `tools/propose_workflow_contract_pr.py` | 4235 | `.py` | `source_code` | 136 | `4606ab26f595b1a3c8cb1c449034cc4b2024eedfc159b4952ab4d6437bcbfa94` | `token_vazio_declared` |
@@ -3577,6 +3644,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tools/rll_act_dr6_posterior_contract_v2.py` | 13874 | `.py` | `source_code` | 330 | `3998160013441192937036ade23e27f4fc5f07fdef28b8aa33b95b0bf0776532` | `token_vazio_declared` |
 | `tools/rll_act_dr6_reference_chain_custody_v1.py` | 6898 | `.py` | `source_code` | 183 | `4d201bd99d66d49469d2d001d3077a8eda6d7a32f322aa295eee3d70ab8023f3` | `token_vazio_declared` |
 | `tools/rll_adaptive_permutation_ruler_v1.py` | 7931 | `.py` | `source_code` | 263 | `0bfdccf2735ffe7e91467b864d1efdd22accd3f8cc7db46cf6e4044a70c70bc5` | `` |
+| `tools/rll_age_gate.py` | 2344 | `.py` | `source_code` | 57 | `a0fb60b61764e06901f4d369b6872a077be2629d72043488fc3c2b2f11d8ce95` | `` |
 | `tools/rll_atlas_continuous_evolution_gate_v2.py` | 13865 | `.py` | `source_code` | 216 | `6cd4bce7379c78b491ab10188084174e2dcfcb17fb40643789068b489b33a503` | `token_vazio_declared` |
 | `tools/rll_atlas_evolution_gate.py` | 12881 | `.py` | `source_code` | 281 | `6f8d533d58aa6dab768b1e6cd4169fe849838eb7a795b53b2b9d513023f40641` | `token_vazio_declared` |
 | `tools/rll_atlas_g234_evidence_reconciliation.py` | 8209 | `.py` | `source_code` | 178 | `3e936f187517ec51395943ed74a46278ca7e0d13eafe78f472c9c5d623f94e3c` | `token_vazio_declared` |
@@ -3592,9 +3660,12 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tools/rll_cmb_rs_camb_benchmark.py` | 9523 | `.py` | `source_code` | 304 | `8c1485f00c2e59740c2736cbf01c6cd0d1fcd296c2417fda5a7583e0fe736273` | `token_vazio_declared` |
 | `tools/rll_cosmology_e0_preflight.py` | 7902 | `.py` | `source_code` | 210 | `3190af91c550542b3cea68c41fc98b584d7fdb1f9e11dde15b672eaa340757a4` | `token_vazio_declared` |
 | `tools/rll_cosmology_flat_closure_preflight.py` | 3546 | `.py` | `source_code` | 103 | `b373e33b06639429ed4d18d71acbd2494cc2be1198558df27a26d6c888f3b392` | `token_vazio_declared` |
+| `tools/rll_crossmodal_gate.py` | 7789 | `.py` | `source_code` | 164 | `34d2d342ac8e5d479e62ed4d10d93fff9b9cfb4f391b58ccda0292bdf5a91883` | `token_vazio_declared` |
 | `tools/rll_current_rx_source_freeze.py` | 9200 | `.py` | `source_code` | 250 | `8c1a19e2d8b06c0bcd63ad21ced4b1f9c961cc77930a6110d4212c91e6b6b09b` | `token_vazio_declared` |
 | `tools/rll_desi_dr2_cobaya_custody_v1.py` | 4099 | `.py` | `source_code` | 109 | `17ae34925b888066fb08d5413ace5dfca2095b2c71fb63fd1b4c58e439eeb6f3` | `token_vazio_declared` |
 | `tools/rll_desi_dr2_reference_loglike_probe_v1.py` | 5059 | `.py` | `source_code` | 114 | `d7d4a7298d6781770cfb27c85de758c23645299c66c1bd3de6508d8ace1651e6` | `token_vazio_declared` |
+| `tools/rll_eboss_dr16_qso_custody_v1.py` | 4789 | `.py` | `source_code` | 115 | `654483eaa19b84c50a7daf299b2d3dd12512f16f7b37ae33afd93fd40e151bb0` | `token_vazio_declared` |
+| `tools/rll_effective_wa_preflight_v1.py` | 2675 | `.py` | `source_code` | 72 | `f79df092d2ab8a42d4c1f2fc99508bef4d739432fa4adda523fe8a6b02db97ed` | `token_vazio_declared` |
 | `tools/rll_eight_connected_geometry_v1.py` | 5176 | `.py` | `source_code` | 190 | `a4a9a082a5ef2d7fc19b85df323a527b0b64124b7b39c97ff28280d461465c37` | `token_vazio_declared` |
 | `tools/rll_evidence_reconcile.py` | 10386 | `.py` | `source_code` | 180 | `8e7750277ada4606d57f1e31de5b33a5f87d73d2d029757b242300ac31fd2547` | `token_vazio_declared` |
 | `tools/rll_exact_quantized_orbit.py` | 3121 | `.py` | `source_code` | 83 | `98c609c8530b700722cf88973a18e7115eb9fe2e91b251530798bba0f8288ee1` | `` |
@@ -3611,6 +3682,10 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tools/rll_json_watcher.py` | 9717 | `.py` | `source_code` | 235 | `f4ddf70891d71766f5cdf86c51f092c29647b66ea003cc302c96f390145862ed` | `token_vazio_declared` |
 | `tools/rll_lcm_graph_benchmark_v1.py` | 7776 | `.py` | `source_code` | 205 | `c6257d970f4db7fbc08694d004e6952d44f7faa04a7548f4f5791b595b853bef` | `` |
 | `tools/rll_legacy_consumption_truth.py` | 6615 | `.py` | `source_code` | 181 | `54dd83fc3643477a73870fe61a4e8f49e46dbe5c43e5a7f40f1539f1d1443bc1` | `` |
+| `tools/rll_literature.py` | 5635 | `.py` | `source_code` | 116 | `223d22eee9511df3a24c4ce4d0a0ecfd74054e36c16c625a9f3a6af0ab3843ec` | `` |
+| `tools/rll_literature_append_plan.py` | 2615 | `.py` | `source_code` | 60 | `298d1ce444ee74aaf3fecefd3da0212c594c0a576c4435ff4476ce6d8322b04e` | `` |
+| `tools/rll_literature_cc_loubser.py` | 6282 | `.py` | `source_code` | 126 | `22571317038f9247c631d278af27988f786bdf37471ff5481a94452aeb7233bc` | `` |
+| `tools/rll_literature_writer_preflight.py` | 4235 | `.py` | `source_code` | 106 | `16173a47f6172edb0689dd8f56207426c1cb3f0a047396f3f2e7f854c04750c5` | `` |
 | `tools/rll_main_deployment_path.py` | 5152 | `.py` | `source_code` | 119 | `a7a457e867962164bc8b8eff0c932ad6700d09f1e709f373987118ae71cb0989` | `token_vazio_declared` |
 | `tools/rll_median_multicarrier_theorem_lab_v1.py` | 5456 | `.py` | `source_code` | 195 | `62d0a680f9b05171792c6550531b3e2c4a539fce2b25a03c000c7fd5a9b4e933` | `token_vazio_declared` |
 | `tools/rll_modern_validation_reconcile_v2.py` | 14479 | `.py` | `source_code` | 327 | `db2fc968a34b05adae23d6002a1a83d5083d74d999ee6bfc5e489986127d954a` | `token_vazio_declared` |
@@ -3626,8 +3701,10 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tools/rll_perturbation_solver_readiness.py` | 7803 | `.py` | `source_code` | 170 | `29dac5b7ac91bca02096aa514c0587c6bce72411c7cc244ab313f99c03461bd6` | `token_vazio_declared` |
 | `tools/rll_pipeline_deterministic.py` | 33609 | `.py` | `source_code` | 788 | `4509895895ca68ecd87e91aeb4e18e29e3ca35a11f371f230c0d7de43d0559ab` | `token_vazio_declared` |
 | `tools/rll_pipeline_fase24_1_runtime.py` | 32978 | `.py` | `source_code` | 678 | `71dba2580675a2bbf054db38830c966d0f93849abf0baafae8a71daf6356c3e3` | `mentions_synthetic,token_vazio_declared` |
+| `tools/rll_pipeline_reconciliation_gate.py` | 17071 | `.py` | `source_code` | 357 | `5c96209ba54514769ddd70033b56a81efc04cf937d911552bf7cb9310daee0a8` | `token_vazio_declared` |
 | `tools/rll_prime_base_abscissa_curve_v1.py` | 3632 | `.py` | `source_code` | 96 | `2db7b3401bdd85ebde9bf24e9a4b96331e20386a003fa44b7875df61746ef1aa` | `token_vazio_declared` |
 | `tools/rll_primordial_assurance_v2.py` | 12380 | `.py` | `source_code` | 226 | `fbbd0eb3697f6db2279ec07882f1e0efca7c49a0d474e3e47ae613f33c9efeaa` | `token_vazio_declared` |
+| `tools/rll_publication_cross.py` | 7517 | `.py` | `source_code` | 161 | `476d93395ef1c16f9d5942f2bf3f7555902998e4804059111ab2ff320d7e7800` | `` |
 | `tools/rll_qcd_s_sector_bound.py` | 8429 | `.py` | `source_code` | 225 | `a0add75a36e86c409eacd510cb5098813c55e6fa7c584061ba8f5cd3a17ce0d0` | `token_vazio_declared` |
 | `tools/rll_real_data_evidence_bridge.py` | 9173 | `.py` | `source_code` | 224 | `c5eb3dde6bfb54ee4b08fe97af910c988e35876ad6f2d9ee822388b13c8ab93c` | `token_vazio_declared` |
 | `tools/rll_repdigit_geometry_molds_v1.py` | 6303 | `.py` | `source_code` | 200 | `24a67ab209be3cba4e9daa03d9f86b64355b3eb2934ab77500c146c3d971b8b5` | `token_vazio_declared` |
@@ -3645,9 +3722,10 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tools/rll_token_vazio_reconcile_v3.py` | 3404 | `.py` | `source_code` | 98 | `081ac56f8589b1cd93c214cefc0b7bf96d3e96d9ee88f60527a5d6bd20779e2f` | `token_vazio_declared` |
 | `tools/rll_token_vazio_reconcile_v4.py` | 2960 | `.py` | `source_code` | 82 | `1fa6e9c3497d6092e5232666b168e92979638fa146f766cb06bf4d8433e77bc3` | `token_vazio_declared` |
 | `tools/rll_w0wa_sign_gate.py` | 9196 | `.py` | `source_code` | 239 | `e937e83f04b2bc1c0c2ae21f1a262718f0cfcea95f4b808b08f4ce8a055fdb02` | `token_vazio_declared` |
+| `tools/rll_ws01_distance_v2.py` | 4823 | `.py` | `source_code` | 104 | `693f607181a1c0c5e28b9e2e5f98836bc903bd0f4a94ae8d951d112ec09d126c` | `` |
 | `tools/rll_ws01_ws02_ws21_ws23_bridge.py` | 9965 | `.py` | `source_code` | 255 | `b9b3b194e089794c8bdbff74c087ecbdb1ef635dd033a8724d4eb1115e33afc2` | `` |
 | `tools/run_g3_dataset_compatibility.py` | 11238 | `.py` | `source_code` | 251 | `f017a201fa152e75b3c3b7b2f2dccd570491fc838be314a0811865d0db3a09e6` | `token_vazio_declared` |
-| `tools/run_g4_background_tournament.py` | 32370 | `.py` | `source_code` | 732 | `60eba84072dc79d663813a375c51d83000c5c7894eb21c864f5a6efa8cbc2362` | `token_vazio_declared` |
+| `tools/run_g4_background_tournament.py` | 36472 | `.py` | `source_code` | 812 | `30c0c731fa1f3366cd7ac1c2d9caee209330552996f9cb0902f3861bca015abc` | `token_vazio_declared` |
 | `tools/run_g6_canonical_inference.py` | 19894 | `.py` | `source_code` | 475 | `0455519a6eb5410c087af94c7d088542421fea6d77514f0f9f2de256450565a6` | `mentions_synthetic` |
 | `tools/run_h0_rd_ablation_v1.py` | 20322 | `.py` | `source_code` | 488 | `50ad462a6e851e9d8ba523e53dd6a00fc4d0bdf0be369ccd8e0c7973b6d1223b` | `token_vazio_declared` |
 | `tools/run_mathematics_registry_emulation.sh` | 255 | `.sh` | `source_code` | 6 | `4c99ced1c94c32be1f4a2e88b8491420c63a1408d2fba4734282c7c78606df96` | `` |
@@ -3663,7 +3741,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tools/rx_no_ai_gate.py` | 4259 | `.py` | `source_code` | 117 | `d99c97ac5064923da53e1b97c5031cb7add496049a56f9fd3de23033524ec822` | `` |
 | `tools/rx_physics_v2_decision_packet.py` | 3545 | `.py` | `source_code` | 89 | `296297a29a745dd60a24724dda5ae24cbaa72e75bfd5950974296db8a1f3819f` | `token_vazio_declared` |
 | `tools/rx_selftest.py` | 4261 | `.py` | `source_code` | 110 | `22b17d40d0a04752e49d59f3238b84b526491553db12cb03c09926f52abf746c` | `` |
-| `tools/rx_semantic_parity.py` | 8301 | `.py` | `source_code` | 244 | `610470930205617b72bf4c94b25302c97501b02c81ce5a83fdcbad589d645bbc` | `` |
+| `tools/rx_semantic_parity.py` | 8862 | `.py` | `source_code` | 251 | `93a489af3f3fb7aa2f2dab71d8d76f4a68f61069f917e30885828d4eb3568b8a` | `` |
 | `tools/rx_sound_horizon_selftest.py` | 2562 | `.py` | `source_code` | 92 | `76594d15c28d39427d41023493177cae214a3d40cbeefd685b51715ab21d15ab` | `` |
 | `tools/rx_zero_dependency_gate.py` | 3444 | `.py` | `source_code` | 99 | `912d793f674dfee7065b9e30e49428fab3266336967b91ace44f817db673d3fd` | `` |
 | `tools/scan_missing_placeholders.py` | 7969 | `.py` | `source_code` | 204 | `96a6baa33e1d57c4e908b672319a4fa584b42a7dc4121ff985d9501f810968a6` | `mentions_mock_or_placeholder,token_vazio_declared` |
@@ -3712,7 +3790,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `tools/validate_rll_alphaxiv_literature_action_matrix.py` | 6605 | `.py` | `source_code` | 140 | `3eac5f8d20fbed3abbfbad15da3d3c9a270cf26259c5eca42288a4faae5c1042` | `token_vazio_declared` |
 | `tools/validate_rll_canonical_freestanding.py` | 4003 | `.py` | `source_code` | 109 | `587496146e669b06c26a1bc18ea1b29497d1ab08e43880862b8d8963f609781b` | `mentions_synthetic,token_vazio_declared` |
 | `tools/validate_rll_chatgpt_76_falsifier_operator_mesh.py` | 1891 | `.py` | `source_code` | 34 | `2e31a0f8342b2050070292e607216ba83ef27393200109f73d425c870b6d8de0` | `token_vazio_declared` |
-| `tools/validate_rll_credential_authority.py` | 21133 | `.py` | `source_code` | 496 | `cef8077577f07373cfb79e99a88daff4b3c974688bf8806e1306cd4735fbf041` | `token_vazio_declared` |
+| `tools/validate_rll_credential_authority.py` | 21587 | `.py` | `source_code` | 507 | `2e3a43964cf8f385fd90431871c9163f8ac88d6e5cbb209558e63291799ddcf1` | `token_vazio_declared` |
 | `tools/validate_rll_cross_repo_entrelaces.py` | 9824 | `.py` | `source_code` | 240 | `ad8c0a8312a3b5d568c3fc1ddb07160746d68be90dab6db2b4036b2a6be41630` | `token_vazio_declared` |
 | `tools/validate_rll_current_state_authority_graph_v2.py` | 6565 | `.py` | `source_code` | 153 | `d7f8ef1f44d97a3e8643cdb68eff46daa3b5458333d3983350f45f251eebe361` | `` |
 | `tools/validate_rll_development_governance.py` | 10503 | `.py` | `source_code` | 255 | `ebec18e9602d164d0ca074c6bc781bb57e4162b35138a0196b0b042e35408e2d` | `` |
@@ -3809,8 +3887,8 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `validacao_real/results/model_comparison.csv` | 226 | `.csv` | `data_or_result` | 3 | `bfb33632c266653249dd2fb31836b9e70328bcdc0de3ab3e33a9b161ebf8ca0b` | `` |
 | `validacao_real/results/per_point_predictions.csv` | 3026 | `.csv` | `data_or_result` | 46 | `c2554d238fe72e3bfa513e4bc44e0dcce7f9a438c77691fad207d9afb2e25dc6` | `` |
 | `validacao_real/results/validation_summary.json` | 1500 | `.json` | `data_or_result` | 70 | `fedf390e4a5ee8e75fc21be700333b3e22488fe8c298f959fd139794549147cb` | `` |
-| `validacao_real/run_rx_multiprobe.py` | 12640 | `.py` | `source_code` | 394 | `931bc5e4586f638dd35d456be7c7e8df98289bffa1d8a7ead7430e4b6cc82e29` | `token_vazio_declared` |
-| `validacao_real/run_rx_pipeline.py` | 13912 | `.py` | `source_code` | 452 | `afc561f5a27e4baab5b6c59361adaaa9f74ad0fbafb68c0759966390e1ee1a93` | `token_vazio_declared` |
+| `validacao_real/run_rx_multiprobe.py` | 13568 | `.py` | `source_code` | 411 | `2151c44eef5f28dd3a651f252d94840fcdf43f1dfbb7405c84d738c24794641d` | `token_vazio_declared` |
+| `validacao_real/run_rx_pipeline.py` | 15061 | `.py` | `source_code` | 473 | `5a6c14a4ef46571f7981002fe0b7fd6d80b9902590bb902c61de2aa206fae644` | `token_vazio_declared` |
 | `validacao_real/rx_multiprobe_operation.json` | 1433 | `.json` | `data_or_result` | 52 | `70fd00b4e81641529b4466329070a808f575dc0107942f4cc22130efce2e46d9` | `` |
 | `validacao_real/rx_operation.json` | 1717 | `.json` | `data_or_result` | 61 | `c5c2f49b8f28d1a7ad851eb645c09e4e58e98c92f38452326daa7fa3c8d58403` | `` |
 | `validacao_real/sources.yml` | 2195 | `.yml` | `config_yml` | 45 | `fadc9d47fdd5a30e20cc9778b3a3feefc035e74e99822aa93d44dc5ab063f6fc` | `` |
