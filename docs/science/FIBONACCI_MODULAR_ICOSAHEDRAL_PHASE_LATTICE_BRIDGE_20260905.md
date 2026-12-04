@@ -237,3 +237,50 @@ for d in (3,4,5,6,8,10,42,64):
 [C] Referências de método: testes p-series e geometria de revolução (cálculo clássico); K. Falconer, *Fractal Geometry: Mathematical Foundations and Applications*; C. E. Shannon, *A Mathematical Theory of Communication* (1948). Revisão bibliográfica primária de novidade = TOKEN_VAZIO. Rotas produtoras: [MVICS](../canonicos/21_MODELO_VETORIAL_INFORMACIONAL.md), [modelo cosmológico](../canonicos/14_MODELO_COSMOLOGICO_RLL.md), [rastreabilidade](../RLL_TRACEABILITY_MAP.md), [índice mestre, seção 1.2](../INDICE_MESTRE.md). Fonte imediata: investigação matemática solicitada pelo titular em 2026-12-04, fixtures transcritos; originais privados não incluídos.
 
 **R3:** F_ok=derivação e aritmética local scoped; F_gap=CI, especificação de algoritmos, revisão bibliográfica, mapa físico, likelihood e dados reais; F_next=pré-registro de um teste de resíduos com baseline e controles, sem promoção de claim. Rollback=sucessor corretivo ou não integrar branch; preservar histórico.
+
+
+---
+
+## Sucessor S2 — adaptação autorrelacional com controle de risco
+
+**μID:** MU-RLL-HYBRID-MATH-20261204-S2 | predecessor: MU-RLL-HYBRID-MATH-20261204-S1 (2edeac197a825f6ca3eedcd26ba0c1d3a45057b1).
+**Status:** SHADOW_DIAGNOSTIC / TESTED_LOCAL_SCOPED; claim_allowed=false.
+
+[C] Reutilizar, não substituir, os produtores existentes:
+- [RLL-LATENTES](../rll_latentes/README.md): triagem ordinal S_L e controles negativos; score não é probabilidade.
+- [MVICS](../canonicos/21_MODELO_VETORIAL_INFORMACIONAL.md): estado de fonte, instrumento, covariância e contexto.
+- [Espaço-tempo retardado](RLL_RETARDED_SPACETIME_STATE_V1.md): separar emissão, percurso nulo, trajetória de matéria e recepção.
+- [Ledger de incerteza](../../data/governance/RLL_UNCERTAINTY_VARIANCE_LEDGER_20260807_V1.json) e [gate](../../scripts/rll_uncertainty_variance_gate.py): nove eixos e estados históricos; não criar ledger concorrente.
+- [Identificabilidade SN](../../scripts/rll_sn_identifiability_diagnostics.py): limites e degenerescência.
+- [Revisão crítica DESI/Dovekie](../research/RLL_DESI_DOVEKIE_CRITICAL_REVIEW_20261114.md): continuidade e sinal CPL. [Modelo canônico](../canonicos/14_MODELO_COSMOLOGICO_RLL.md) permanece intacto.
+
+### 1. Prioridade física e prova independente
+
+[E] No domínio 0<a<=1, wt>0, 0<=Omega_s<=1, em unidades de densidade crítica atual (pressão em unidades de densidade de energia correspondente, c=1):
+f=1/(1+exp((1/a-1-zt)/wt)); df/dln(a)=f(1-f)/(a wt).
+rho_s=Omega_s*(f+(1-f)*a^(-3)); p_doc=-Omega_s*f.
+R=d rho_s/dln(a)+3(rho_s+p_doc)=Omega_s*f(1-f)*(1-a^(-3))/(a wt).
+Se R != 0, o par documentado não é separadamente conservado. Alternativa algébrica p_cons=p_doc-R/3 satisfaz a continuidade; isto não prova estabilidade, causalidade, perturbações ou melhor ajuste. A opção de interação exigiria Q_s=H R (nas mesmas unidades por tempo), com compensação explícita e dinâmica covariante. Não escolher retrospectivamente pela preferência estatística.
+
+[E] Fixture ilustrativo, não dado real: a=0.5, Omega_s=0.02, zt=1, wt=0.3: rho_s=0.09, p_doc=-0.01, R=-0.23333333333333334, p_cons=0.06777777777777778. O resíduo corrigido é zero dentro da tolerância do teste. Em Omega_s=0 o termo desaparece, e zt/wt deixam de ser identificáveis pelo setor; em a=1 R=0 não implica fechamento em outras épocas.
+
+[E] O ledger de 2026-08-07 registra Pantheon+ zt=9.337577769838262 versus z_max=2.26137; DES-Dovekie zt=4.295158749539411 versus z_max=1.14418. Estes são resultados históricos, não novos fits. Alerta de extrapolação não basta por si só para provar não-identificabilidade; exigir perfil de likelihood, nuisance equivalente, matriz de Fisher/Jacobiano e sensibilidade a priors. Não converter mínimo numérico em precisão física.
+
+### 2. Adaptação com grafo tipado e veto
+
+[C] Estado de análise S_k=(modelo/ref, dataset/ref, parâmetros, domínio, covariância/ref, evidência/ref, lacunas, versão). Arestas: depende_de, mede, transforma, contradiz, falsifica, confirma_no_escopo, supersede. Sem identidade de unidade, escala, época, seleção e proveniência, relação não promovida. Autorrelação = um resultado atualiza a prioridade de nova investigação do próprio estado; não significa causalidade circular nem aprendizagem autônoma.
+
+[C] Protocolo adaptativo: observar -> classificar eixo do ledger -> diagnosticar -> priorizar falsificador -> propor versão candidata isolada -> testar nulo e baseline -> testar fora da amostra -> registrar resultado (inclusive negativo) -> decisão humana; repetir somente sob novo dado ou lacuna material. O executável abaixo implementa apenas a etapa diagnóstica de fechamento/suporte, não a orquestração completa.
+
+[C] Para y=F(x), propagação local C_y=J C_x J^T com J=Jac(F); preservar cruzamentos, declarar linearização, unidades, domínio e condicionamento. Não somar variâncias correlacionadas como independentes. Se a não-linearidade for relevante, usar simulação com distribuição conjunta declarada. Para r=d-m(theta) e C positiva definida, resolver L e=L^-1 r via Cholesky C=LL^T (sem inversão explícita), chi2=e^T e. Covariância ausente ou incompatível implica TOKEN_VAZIO, nunca zero. Comparações múltiplas, seleção e sobreposição de surveys precisam de tratamento pré-definido; holdout deve ser independente ou ter dependência modelada.
+
+[C] Regra de aceitação de candidato: antes de ver holdout, congelar score preditivo, margem de não inferioridade, tolerâncias, modelo nulo, parâmetros, split e orçamento de busca. Bloquear por falha física, proveniência, vazamento, regressão do limite nulo ou erro de unidade. Comparar candidato/predecessor/ΛCDM/CPL com a mesma likelihood e dados. Relatar ganho e intervalo, custo, calibração, estabilidade, negativos e ablação. Se ganho não superar margem pré-registrada ou houver regressão em guardrail, manter predecessor; não ajustar limiar após o teste. Pareto entre precisão, calibração, custo e risco, sem agregação arbitrária. Reuso de holdout invalida caráter confirmatório sem nova avaliação independente.
+
+### 3. Receipt de execução restrita
+
+- Script: [rll_adaptive_shadow.py](../../scripts/rll_adaptive_shadow.py), commit ea4dc9764390149ae3abc0b32e630d930689a162; blob 19e46f989cf65d4b80e2d6e6e7763b9e8ebf798f; SHA-256 local 5a55433f931a7158c47b35d3131ea7c842ab5bc630ed4c9ad1a0f7eb21f70079.
+- Execução local Python: 8/8 testes unittest passaram (limite nulo, a=1, falha de continuidade, alternativa conservada, derivada por diferenças finitas, suporte/claim, logística extrema, entradas inválidas). Identidade Git blob local e readback remoto confirmada. Reexecução: python3 scripts/rll_adaptive_shadow.py.
+- Verificação independente adicional neste ciclo: determinantes/postos/resíduos A e P do S1, 16 vetores GF(2), combinações e oito intervalos dimensionais confirmados. Isto é teste aritmético, não benchmark cosmológico.
+- [VAZIO] CI exact head, integração automática com ledger/runner, validação de covariância real, stress test amplo, comparação observacional fora de amostra, fechamento físico completo e decisão A/B. Nenhuma mudança em H(z), parâmetros, priors, outputs reais ou claims.
+
+**R3:** F_ok=diagnóstico executável isolado e receipt local; F_gap=integração e prova empírica; F_next=perfilar fechamento A/B e nulo com domínio pré-registrado, antes de integrar novos graus físicos. Rollback=manter branch isolada ou adicionar sucessor corretivo, sem alterar main ou apagar resultados.
