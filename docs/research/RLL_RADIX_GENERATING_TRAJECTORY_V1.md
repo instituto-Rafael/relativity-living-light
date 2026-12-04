@@ -33,3 +33,12 @@ Escolha experimental (não inerente à fração): cada dígito d corresponde a d
     python tools/math/radix_trajectory_v1.py --out-dir artifacts/omega-math-explorer/radix_trajectory_v1
 
 O workflow Omega já existente executa e sela report.json/receipt.json por SHA-256. Validação local de sete métodos unittest concluída; CI do HEAD e revisão independentes permanecem pendentes até consulta do provedor. Rollback: manter PR não mesclada ou sucessor revisado, sem apagar predecessores. Não altera parâmetros cosmológicos, dados, permissões ou secrets.
+
+
+## Sucessor de controle adversarial — 2026-12-04
+
+MU-RLL-RADIX-FAILCLOSED-20261204-S2; predecessor PR #1268 HEAD 28060c8531b512aac92879d4f2348437c0031972 (13 workflows success observados no HEAD predecessor, não transferíveis ao sucessor).
+Defeito: verify indexava chaves sem testar estrutura; JSON null, registros sem campos ou estados não-lista causavam exceções em vez de False. Correção mínima: validação de tipo/estrutura antes da aritmética, sem modificar identidades, geração, métrica, workflows, limites ou cosmologia. Código b3b655c2440149d7455f5383730c963f9a03b748, blob aecb727ef084ee9bec072fc6cf176a9545ff212a; testes d0847304f07bd541e9cc252e1270f4be725417ed, blob 71a286eec5478862093ad72f12899832b5da0357; readback exato.
+Execução Python local de generate/verify transcritas do patch: 14 entradas malformadas rejeitadas, 10200 trajetórias assinadas com checagem Fraction independente preservadas, radix vazio válido. Não executado localmente o arquivo integral/CI; novo HEAD requer seus próprios receipts.
+Limite: prefixo matematicamente válido não prova completude de uma trajetória originalmente planejada. Para custódia integral, vincular externamente a sequência de radices esperada e digest do artefato; não confundir verify com prova de autenticidade.
+F_gap=CI novo HEAD, revisão independente, completude externa; F_next=gate existente Omega e maturidade work→lab. Rollback=sucessor revisado mantendo predecessor; claim_allowed=false.
