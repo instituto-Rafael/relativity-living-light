@@ -41,6 +41,20 @@ class RadixTrajectory(unittest.TestCase):
         m['states'][0]['A'] = False
         self.assertFalse(verify(m))
 
+    def test_malformed_records_fail_closed(self):
+        t = generate(1, 3, [10, 10])
+        for bad in (None, [], {}, 1, {'p': 1, 'q': 3, 'states': 1},
+                    {'p': 1, 'q': 3, 'states': [None]},
+                    {'p': 1, 'q': 3, 'states': [{}]},
+                    {'p': 1, 'q': 3, 'states': tuple(t['states'])}):
+            self.assertFalse(verify(bad))
+        for key in ('i', 'B', 'A', 'r', 'b', 'd'):
+            bad = copy.deepcopy(t)
+            del bad['states'][1][key]
+            self.assertFalse(verify(bad), key)
+        self.assertTrue(verify(t))
+        self.assertTrue(verify(generate(-1, 3, [])))
+
     def test_graph_same_sum_different_path(self):
         a = scale_graph([(1, 3)]*10)
         b = scale_graph([(10, 3)])
