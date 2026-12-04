@@ -142,3 +142,98 @@ cosmológicos.
 
 **F_next:** só um experimento pré-registrado, com baseline e artifacts,
 pode decidir se existe valor além da geometria.
+
+
+---
+
+## Adendo independente — RLL Ω: campos matemáticos híbridos, Gabriel e invariantes (2026-12-04)
+
+**μID:** MU-RLL-HYBRID-MATH-20261204-S1  
+**Estado:** METHOD_DEFINED / TESTED_LOCAL_SCOPED (somente aritmética dos fixtures)  
+**claim_allowed=false.** [C] Adendo de investigação; não substitui as seções anteriores nem é extensão da equação cosmológica. Não implica novidade acadêmica, dimensão física extra, compressão ilimitada ou preferência observacional.
+
+### A. Inventário e operadores
+
+[C] Famílias de análise, não uma classificação universal ou mutuamente exclusiva: álgebra linear, álgebra abstrata, cálculo diferencial, cálculo integral, análise real, análise complexa, geometria euclidiana, geometria diferencial, geometria fractal, topologia, topologia algébrica, teoria dos números, combinatória, teoria dos grafos, hipergrafos, teoria da informação, codificação, probabilidade, estatística, análise harmônica, sistemas dinâmicos, teoria ergódica, teoria das categorias, otimização, análise numérica, complexidade computacional, lógica matemática e matemática discreta.
+
+[E] Para 28 rótulos distintos, C(28,k)=28!/(k!(28-k)!). Para k=1,2,3,4: 28,378,3276,20475; subconjuntos não vazios=268435455. Contagem não implica compatibilidade, independência, utilidade ou cobertura.
+
+[C] Ω7: operador direto T; inverso T^-1 somente quando existente; derivada D; primitiva com condição de integração; recursão x_(n+1)=F(x_n); projeção ortogonal em produto interno definido; composição/integração de operadores compatíveis. Para operadores lineares com domínio comum, [A,B]=AB-BA; comutação não demonstra invertibilidade. Uma propriedade I é invariante de T quando I(Tx)=I(x) no domínio declarado. Invariantes compartilhadas requerem mesmo domínio e identidade da propriedade: interseção de Inv(T_i). Não confundir covariância com invariância.
+
+### B. Gabriel generalizado e fractais
+
+[E] Seja x>=1, alpha>0 e d inteiro >=3, raio r=x^(-alpha) em unidades normalizadas. O sólido de revolução generalizado tem seções de dimensão d-1, volume V_d=k_(d-1) integral de 1 a infinito de x^(-alpha(d-1)) dx, com k_m=pi^(m/2)/Gamma(1+m/2). Área lateral S_d=(d-1)k_(d-1) integral de x^(-alpha(d-2))*sqrt(1+alpha^2*x^(-2alpha-2)) dx. Como o fator da raiz tende a 1 e é limitado, V_d finito e S_d divergente exatamente quando 1/(d-1)<alpha<=1/(d-2). A largura do intervalo é 1/((d-1)(d-2)); o limite inferior é excluído. Para d=3, alpha=1, V=pi e S diverge. Não há inferência sobre dimensão cosmológica.
+
+[E] Sierpinski: N_n=3^n, A_n=A_0*(3/4)^n, P_n=P_0*(3/2)^n (perímetro somado dos triângulos das aproximações finitas), dimensão de Hausdorff log(3)/log(2). A_n tende a zero, P_n diverge. Não identificar P_n com medida de volume. Para somatórios discretos, soma 1/n^2 converge a pi^2/6 e soma 1/n diverge.
+
+[H] Ponte computacional: gerar relações mediante regras e materializar sob demanda pode reduzir custo total, mas não produz informação arbitrária ilimitada. Medir bytes de índices + regras + dados + cache, latência, taxa de reconstrução exata e custo de consulta, frente a baseline explícito. Shannon H=-sum p_i log2(p_i) limita comprimento médio no modelo de fonte; ausência de entropia estimada não prova compressibilidade. Não há benchmark de corpus nesta nota.
+
+### C. Fixtures aritméticos e falsificadores
+
+[C] Matrizes de exemplo transcritas para verificação matemática; não são dado cosmológico, algoritmo Vonict especificado nem tensor integral observado.
+
+A = [[8,13,21,34,34],[55,89,144,233,223],[553,89,197,303,323],[377,610,987,1697,1597]].
+
+[E] Resíduo por linha a_(j+2)-a_(j+1)-a_j: [[0,0,-21],[0,0,-154],[-445,17,-177],[0,100,-1087]]. Cinco zeros em 12 resíduos; sete não nulos. Menor das primeiras quatro colunas=133500; posto real=4; nulidade=1. Desvios não demonstram mensagem oculta.
+
+P = [[0,1,1,0],[0,1,0,1],[1,0,1,1],[0,0,1,1]].
+
+[E] det(P)=-2, posto real=4; em GF(2), posto=3 e núcleo={(0,0,0,0),(0,1,1,1)} por enumeração das 16 entradas. XOR global=1. Se P for usado como verificador linear binário, o vetor não nulo do núcleo é falsificador da detecção universal. Não atribuir este defeito ao algoritmo Vonict sem especificação. [VAZIO] Significado de PAR 640+2, domínios e semântica das camadas 4+2, tensor interno e regras Bitraf/ZRF.
+
+### D. Rotas compostas para o RLL
+
+[C] Métodos candidatos, com falsificadores pré-definidos:
+
+| Composição | Aplicação experimental | Falsificador/controle |
+|---|---|---|
+| Fibonacci + álgebra + estatística | resíduos de recorrência | sequências perturbadas/aleatórias e permutações |
+| FFT + fractais + probabilidade | espectro de resíduos | ruído colorido, janela, amostragem irregular, múltiplas comparações |
+| Topologia + grafos + tensores | conectividade persistente | surrogate com seleção e ruído equivalentes |
+| Entropia + compressão + recorrência | representação reversível | bytes e reconstrução integral contra baseline |
+| Paridade + corpos finitos + hashes | integridade de fixtures | perturbação no núcleo, corrupção deliberada |
+| Cálculo + geometria + otimização | limites de integração | quadratura de referência e convergência |
+| Derivadas + integrais + memória | reconstrução de estados | condição de contorno ausente, erro acumulado |
+| Autovalores + grafos + dinâmica | estabilidade | perturbações, espectro e norma do propagador |
+| Combinatória + lógica + complexidade | busca de candidatos | explosão de custo e casos adversariais |
+| Fractais + topologia + espectros | consistência multiescala | controles sem fractal e erro de escala finita |
+| Congruências + teoria dos números + codificação | invariantes discretas | colisão e dependência de módulo |
+| Categorias + álgebra + proveniência | composição tipada | incompatibilidade de domínio, identidade e associatividade |
+
+[H] Pontes observacionais, ainda não executadas: RLL-BG: estudar resíduos de H(z), BAO e SN usando covariância e escala de amostragem explícitas; RLL-GR: crescimento fσ8 e lenteamento apenas com modelo de perturbações e unidades; RLL-CMB: espectros C_l somente com predição física e likelihood adequadas. Comparar ΛCDM e CPL, preservar dados reais e resultados negativos, sem reusar controles sintéticos como observação. FFT em amostragem irregular exige tratamento da janela ou método apropriado; não confundir coordenada, tempo e frequência física. Aplicar métodos ao vetor informacional MVICS sem misturar unidades ou promover metáfora.
+
+[C] Antes de ajuste: fixar dataset/split, seleção, transformações, covariância, baseline, número de parâmetros, multiplicidade e limiar de rejeição; usar ablação, controle negativo e teste fora de amostra. Qualquer feature física exige mapa dimensional, dinâmica, observável novo e falsificador específico conforme §5. Métrica exploratória J=sum w_i q_i somente para métricas normalizadas com pesos pré-definidos; não substituir likelihood nem inferência. Nenhuma alteração em H(z), Ω_i, priors, likelihood, resultados, registry de fórmulas ou workflow real.
+
+### E. Reprodução mínima e registro
+
+[E] Cálculos locais deste ciclo: SymPy (posto, determinantes e resíduos); Python stdlib (enumeração GF(2), combinações e oito verificações racionais de fronteira/ponto médio para d=3,4,5,6,8,10,42,64). Escopo matemático somente; sem CI, dados reais ou validação física.
+
+Reprodução independente (Python 3 + SymPy):
+
+```python
+from itertools import product
+from math import comb
+from fractions import Fraction as F
+from sympy import Matrix
+A = Matrix([[8,13,21,34,34],[55,89,144,233,223],
+            [553,89,197,303,323],[377,610,987,1697,1597]])
+P = Matrix([[0,1,1,0],[0,1,0,1],[1,0,1,1],[0,0,1,1]])
+assert A[:,:4].det() == 133500 and A.rank() == 4
+assert [[r[j+2]-r[j+1]-r[j] for j in range(3)] for r in A.tolist()] == [
+    [0,0,-21],[0,0,-154],[-445,17,-177],[0,100,-1087]]
+assert P.det() == -2 and P.rank() == 4
+kernel = [v for v in product(range(2), repeat=4)
+          if all(sum(x*y for x,y in zip(r,v))%2 == 0 for r in P.tolist())]
+assert kernel == [(0,0,0,0),(0,1,1,1)]
+assert sum(P)%2 == 1
+assert [comb(28,k) for k in range(1,5)] == [28,378,3276,20475]
+assert sum(comb(28,k) for k in range(1,29)) == 268435455
+for d in (3,4,5,6,8,10,42,64):
+    l,u = F(1,d-1),F(1,d-2)
+    a=(l+u)/2
+    assert a*(d-1)>1 and a*(d-2)<=1
+    assert l*(d-1)==1 and u*(d-2)==1
+```
+
+[C] Referências de método: testes p-series e geometria de revolução (cálculo clássico); K. Falconer, *Fractal Geometry: Mathematical Foundations and Applications*; C. E. Shannon, *A Mathematical Theory of Communication* (1948). Revisão bibliográfica primária de novidade = TOKEN_VAZIO. Rotas produtoras: [MVICS](../canonicos/21_MODELO_VETORIAL_INFORMACIONAL.md), [modelo cosmológico](../canonicos/14_MODELO_COSMOLOGICO_RLL.md), [rastreabilidade](../RLL_TRACEABILITY_MAP.md), [índice mestre, seção 1.2](../INDICE_MESTRE.md). Fonte imediata: investigação matemática solicitada pelo titular em 2026-12-04, fixtures transcritos; originais privados não incluídos.
+
+**R3:** F_ok=derivação e aritmética local scoped; F_gap=CI, especificação de algoritmos, revisão bibliográfica, mapa físico, likelihood e dados reais; F_next=pré-registro de um teste de resíduos com baseline e controles, sem promoção de claim. Rollback=sucessor corretivo ou não integrar branch; preservar histórico.
