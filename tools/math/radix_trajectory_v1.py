@@ -27,11 +27,16 @@ def generate(p, q, bases):
 
 def verify(trace):
     """Independent prefix formula plus inverse-edge checks; fail closed."""
+    if not isinstance(trace, dict) or not {'p', 'q', 'states'} <= trace.keys():
+        return False
     p, q, states = trace['p'], trace['q'], trace['states']
-    if type(p) is not int or type(q) is not int or q <= 0 or not states or len(states) > 129:
+    if (type(p) is not int or type(q) is not int or q <= 0
+            or not isinstance(states, list) or not 1 <= len(states) <= 129):
         return False
     B = 1
     for i, s in enumerate(states):
+        if not isinstance(s, dict) or not {'i', 'B', 'A', 'r', 'b', 'd'} <= s.keys():
+            return False
         if any(type(s[k]) is not int for k in ('i', 'B', 'A', 'r')):
             return False
         if i == 0:
