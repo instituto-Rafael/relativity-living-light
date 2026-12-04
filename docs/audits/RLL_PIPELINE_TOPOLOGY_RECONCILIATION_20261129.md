@@ -50,3 +50,38 @@ Conecta-se ao **workflow já existente**, tanto em `transit-preflight` para PR q
 O pipeline reconciliado só governa rotas, fontes, inferências e evidências. Biomarcadores, fonemas, Libras, musicoterapia e hipóteses cosmológicas conservam contratos, datasets e testes distintos. O registro desta operação não substitui a replicação das 28 hipóteses da PR #1262, não cria likelihood de RLL-BG/GR/CMB, não executa dispositivo físico e não promove `claim_allowed`.
 
 **F_ok** = estruturas lidas e delta cirúrgico em PR; **F_gap** = conflitos semânticos entre branches, cobertura do CI no HEAD, exceções de ancestralidade e evidência física; **F_next** = rodar CI do patch, analisar receipts, fechar somente os gates verificáveis e decidir promoções por etapa com autoria e revisão.
+
+
+## Sucessor — auditoria das branches principais 2026-12-04
+
+MU-RLL-BRANCH-AUDIT-20261204-S1; predecessor=auditoria 2026-11-29 acima. Status=SOURCE_REVIEW_SCOPED + TWO_HOTFIXES_WRITTEN_READBACK; claim_allowed=false; merge_allowed=false.
+
+### Snapshot GitHub (orientação explícita)
+| Comparação base → head | Exclusivos do head | Exclusivos da base | Estado |
+|---|---:|---:|---|
+| main → lab | 1027 | 1401 | DIVERGED |
+| main → integration | 965 | 1401 | DIVERGED |
+| main → release | 0 | 2722 | BEHIND |
+| integration → lab | 63 | 1 | DIVERGED |
+| release → integration | 2286 | 0 | AHEAD |
+| main → research/rll-hybrid-mathematics-20261204 | 3 | 0 | AHEAD |
+
+Refs observadas: main 99ecccfe2e10c12e4caab635fddbe0df1639ae35; lab 87b2f9da72ce2f500ebbb4c1e2ae9c9ccea59df4 (base PR1268); integration 9d6f7d74db4d66323420eb6947c9bff3f7d8658e; release 2cb3e3e88677ea9ac1f263377114b539db7bc47f. Contagens são de ancestrais, não quantidade de alterações semânticas. API retornou 300 caminhos nas grandes comparações; cobertura de diff integral não estabelecida. Lab/integration: 35 caminhos na comparação observada, incluindo seis workflows, gate de bifurcação, overlap S15, literatura e redshift drift; sem equivalência global. O lado integration→lab não justifica sobrescrever o commit exclusivo de integration.
+
+Contratos declarados (não recontagem de árvore neste ciclo): 135/124/124/69. A evidência histórica 136/124/124/69 permanece datada. Main executa auto=transit_refactor para release/main, sua tabela ainda diz full_session; correção documental já existe em lab; forward-port pela topologia, sem duplicar. Lab já contém o produtor tools/rll_pipeline_reconciliation_gate.py; não importar cegamente auditor concorrente de #1265. Comparações, inventário, DAG e gates por branch devem manter refs imutáveis e distinguir drift de execução.
+
+### PRs e risco
+- [#1268](https://github.com/instituto-Rafael/relativity-living-light/pull/1268): work→lab correto, draft/HOLD. 13 workflows success no predecessor 28060c8531b512aac92879d4f2348437c0031972. Hotfix no sucessor 0078034371d8d95812463cfaa4d145b3ea7a592e (ver receipt em docs/research/RLL_RADIX_GENERATING_TRAJECTORY_V1.md na branch produtora); não transferir CI. 14 malformações rejeitadas e 10200 trajetórias assinadas verificadas por execução local das funções transcritas; completude da trajetória requer vínculo externo. Não publicar/mesclar automaticamente.
+- [#1265](https://github.com/instituto-Rafael/relativity-living-light/pull/1265): HEAD a2651dfa51750bbbf129e1dde1bdaa2107ae9cbc, 19/22 success, 3 failures. Transit Tower job 143838705465 e Maturity V2 job 143838703673 falharam nas decisões de promoção; quality gate job 143838705709 falhou no WS01. Não resolver transição proibida relaxando o gate. Não confundir mergeable com autorizado.
+- [#1247](https://github.com/instituto-Rafael/relativity-living-light/pull/1247): HEAD f3d0801f191c8a80acb4f98999946e917e3b2236, nenhuma execução pull_request encontrada; push=2 success/2 failure (dashboard UX e Android, jobs vazios na consulta, causa TOKEN_VAZIO). 16 arquivos, 11 commits; separar coorte etária, literatura e WS01; rotas work→lab, não main. O receipt MU_RLL_WS01_DYADIC_V2_INDEPENDENT_CHECK_20261130.json registra 33 linhas, 4096 painéis, max erro relativo uniforme 1.530850273969348e-5 e diádico 3.0556989606869015e-12 em reimplementação JS, sem execução Python produtor. Preservar tolerância rtol=1e-6/atol=0.001 Mpc e negativos v1; executar produtor v2 e CI em rota permitida antes de promoção.
+
+### Hotfix S15 de linhagem (work→lab)
+Defeito: fonte marcada STRUCTURAL_LIKELIHOOD_ONLY com lineage_groups=[] podia passar, e referências de risco malformadas provocavam exceções não tipadas. Grupos com whitespace podiam mascarar igualdade. Correção: bloquear grupos ausentes para ajuste estrutural, rejeitar espaços marginais, exigir referências de risco tipadas não vazias e distintas, rejeitar seleções inválidas. Manter empty lineage permitido para índice não observacional; preservar respostas válidas, estados e regras de covariância.
+- Código 040654c735b5117afdf1c4769a1a618c118a599e; blob 92dc3216014fb409331f8ec7b78163cd3de1c34e.
+- Testes 3c6594b079c3b1c89bcd4ee6bc865ab8d8316a4b; blob 9e43fe21515d937d87b5561fd64455c7e4e28cd5.
+- Readback exato. Execução local do arquivo produtor reconstituído com Git blob idêntico ao remoto: 14 casos negativos e 5 decisões baseline em manifesto sintético (sem dados reais); todos passaram. Novos quatro métodos unittest adicionados, suíte integral/CI ainda não executados neste ciclo.
+- Falsificador seguinte: alias semântico de nomes de linhagem ainda pode ocultar sobreposição; requer catálogo canônico de identidades/release, não inferência por nome. Covariância conjunta ainda ausente.
+
+### Bifurcação física e próximos controles
+Reusar data/governance/RLL_BRANCH_CONTRACT_V1.json: F=background fenomenológico, C=fluido efetivo conservado, I=interação, S=escalar/EFT, U=fluido unificado, G=gravidade modificada. F/C/I parciais; S/U/G sem fechamento. Não duplicar modelo adaptativo do branch de pesquisa: conciliar o diagnóstico de continuidade com C/I e o gate existente, mantendo F e null ΛCDM como controles. Antes de alteração física: receptor e Q_mu, estabilidade/perturbações, identifiabilidade, datasets congelados e teste independente; sem promoção de hipótese.
+P0: maturidade e divergência de branches; execução WS01 produtor; covariância e proveniência; P1: reuso dos gates S15/FCISUG, redshift drift e diagnóstico adaptativo; P2: matemática formal como método, sem termo físico automático. Critério: cada delta deve possuir fonte/ref, versão, falsificador, teste negativo, evidência e readback; não reclassificar ausência como PASS. F_ok=topologia e PRs observadas, dois hotfixes e testes focados; F_gap=CI dos sucessores, diffs integrais, execução física, proteção do provedor e reconciliação semântica de commits; F_next=review work→lab e resolver WS01/rotas isoladamente. Rollback=deixar branches sem integração ou sucessor revisado. Zero merge, exclusão, alteração de permissões ou relaxamento de tolerância neste ciclo.
