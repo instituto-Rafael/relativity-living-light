@@ -45,3 +45,23 @@ class SourceLineageGate(unittest.TestCase):
     def test_broken_risk_ref_fails(self):
         self.m['risk_evidence'][0]['sources'].append('GHOST')
         with self.assertRaises(SourceOverlapError): validate_manifest(self.m)
+
+
+    def test_structural_data_without_lineage_fails(self):
+        self.m['datasets'][0]['lineage_groups']=[]
+        with self.assertRaises(SourceOverlapError): validate_manifest(self.m)
+
+    def test_ambiguous_lineage_labels_fail(self):
+        for label in (' ', ' DESI_DR2_LYA_FOREST', 'DESI_DR2_LYA_FOREST '):
+            self.m['datasets'][0]['lineage_groups']=[label]
+            with self.assertRaises(SourceOverlapError): validate_manifest(self.m)
+
+    def test_malformed_risk_sources_fail_closed(self):
+        for refs in (None, [], {}, 'DESI_DR2_BAO_2025_13OBS',
+                     [[]], ['DESI_DR2_BAO_2025_13OBS']*2):
+            self.m['risk_evidence'][0]['sources']=refs
+            with self.assertRaises(SourceOverlapError): validate_manifest(self.m)
+
+    def test_malformed_selection_fails_closed(self):
+        for ids in (None, 3, [None], [[]]):
+            with self.assertRaises(SourceOverlapError): inspect(self.m,ids)

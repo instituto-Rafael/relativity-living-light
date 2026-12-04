@@ -33,16 +33,23 @@ def validate_manifest(data):
             if not isinstance(entry.get(key),str) or not entry[key].strip():
                 raise SourceOverlapError('missing or untyped '+key)
         groups=entry.get('lineage_groups')
-        if not isinstance(groups,list) or any(not isinstance(v,str) or not v for v in groups) or len(groups)!=len(set(groups)):
+        if not isinstance(groups,list) or any(not isinstance(v,str) or not v.strip() or v != v.strip() for v in groups) or len(groups)!=len(set(groups)):
             raise SourceOverlapError('invalid lineage group list')
+        if entry['source_readiness']=='STRUCTURAL_LIKELIHOOD_ONLY' and not groups:
+            raise SourceOverlapError('structural fit requires explicit lineage groups')
         if entry.get('claim_allowed') is not False or entry.get('full_joint_covariance_proven') is not False:
             raise SourceOverlapError('unverified scientific promotion')
     risks=data.get('risk_evidence')
     if not isinstance(risks,list):
         raise SourceOverlapError('risk_evidence must be a list')
     for risk in risks:
-        if not isinstance(risk,dict) or any(x not in seen for x in risk.get('sources',[])):
-            raise SourceOverlapError('unresolved risk reference')
+        if not isinstance(risk,dict):
+            raise SourceOverlapError('invalid risk record')
+        refs=risk.get('sources')
+        if (not isinstance(refs,list) or not refs
+                or any(not isinstance(x,str) or x not in seen for x in refs)
+                or len(refs)!=len(set(refs))):
+            raise SourceOverlapError('unresolved or invalid risk reference')
         if not isinstance(risk.get('state'),str) or not risk['state']:
             raise SourceOverlapError('risk without typed state')
     return {d['id']:d for d in datasets}
@@ -52,7 +59,12 @@ def inspect(data,selected_ids=()):
     entries=validate_manifest(data)
     if isinstance(selected_ids,str):
         raise SourceOverlapError('selection must be a sequence, not a string')
-    ids=list(selected_ids)
+    try:
+        ids=list(selected_ids)
+    except TypeError as exc:
+        raise SourceOverlapError('selection must be iterable') from exc
+    if any(not isinstance(i,str) for i in ids):
+        raise SourceOverlapError('selection must contain dataset IDs')
     if len(ids)!=len(set(ids)):
         raise SourceOverlapError('duplicate selected dataset')
     if any(i not in entries for i in ids):
