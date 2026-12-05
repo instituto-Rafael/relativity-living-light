@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, rll/lab]
   workflow_dispatch:
 
 permissions:
@@ -21,12 +21,50 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+
+      - name: Build and execute freestanding cost kernel
+        run: |
+          set -euo pipefail
+          OUT="artifacts/python-tests/freestanding"
+          OBJ="$OUT/rll_freestanding_cost_kernel.o"
+          BIN="$OUT/rll_freestanding_cost_kernel_verify"
+          mkdir -p "$OUT"
+
+          cc -std=c11 -O2 -Wall -Wextra -Werror \
+            -ffreestanding -fno-builtin -fno-stack-protector \
+            -fno-unwind-tables -fno-asynchronous-unwind-tables \
+            -nostdinc \
+            -c tools/ci/rll_freestanding_cost_kernel.c \
+            -o "$OBJ"
+
+          if nm -u "$OBJ" | grep -q .; then
+            echo "FAIL: freestanding kernel has unresolved external symbols" >&2
+            nm -u "$OBJ" >&2
+            exit 2
+          fi
+
+          cc -std=c11 -O2 -Wall -Wextra -Werror \
+            tests/rll_freestanding_cost_kernel_host.c \
+            "$OBJ" \
+            -o "$BIN"
+          "$BIN"
+
+          {
+            echo "kernel_compile=PASS"
+            echo "kernel_external_symbols=0"
+            echo "hosted_verifier=PASS"
+            echo "kernel_sha256=$(sha256sum "$OBJ" | awk '{print $1}')"
+            echo "kernel_bytes=$(wc -c < "$OBJ")"
+            echo "energy_measurement=TOKEN_VAZIO_MEASUREMENT"
+            echo "claim_allowed=false"
+          } | tee "$OUT/receipt.txt"
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # pinned
         with:
           python-version: "3.11"
           cache: pip
@@ -36,6 +74,74 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt pytest pyyaml jsonschema
 
+      - name: Validate formula-literature append-only history
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          current="data/science/rll_formula_literature_edges.v1.json"
+          previous="artifacts/python-tests/previous_formula_literature_edges.json"
+          mkdir -p artifacts/python-tests
+
+          source_sha=""
+          source_kind=""
+          if [[ "$EVENT_NAME" == "pull_request" ]] \
+             && [[ -n "${PR_BASE_SHA:-}" ]] \
+             && git cat-file -e "${PR_BASE_SHA}:${current}" 2>/dev/null; then
+            source_sha="$PR_BASE_SHA"
+            source_kind="pull_request_base"
+          elif [[ "$EVENT_NAME" == "push" ]] \
+             && [[ -n "${PUSH_BEFORE:-}" ]] \
+             && [[ ! "$PUSH_BEFORE" =~ ^0+$ ]] \
+             && git cat-file -e "${PUSH_BEFORE}:${current}" 2>/dev/null; then
+            source_sha="$PUSH_BEFORE"
+            source_kind="push_before"
+          else
+            history_tip="${PR_HEAD_SHA:-HEAD}"
+            source_sha="$(git log "$history_tip" --diff-filter=A --format=%H -- "$current" | tail -n 1)"
+            source_kind="introduction_commit_bootstrap"
+          fi
+
+          if [[ -z "$source_sha" ]] || ! git cat-file -e "${source_sha}:${current}" 2>/dev/null; then
+            echo "FAIL: no real predecessor/bootstrap snapshot found for ${current}" >&2
+            exit 2
+          fi
+
+          git show "${source_sha}:${current}" > "$previous"
+          {
+            echo "source_kind=${source_kind}"
+            echo "source_sha=${source_sha}"
+            echo "source_blob=$(git rev-parse "${source_sha}:${current}")"
+            echo "source_sha256=$(sha256sum "$previous" | awk '{print $1}')"
+          } | tee artifacts/python-tests/formula_literature_previous_snapshot.receipt
+
+          python tools/validate_formula_literature_edges.py \
+            "$current" \
+            --previous "$previous" \
+            | tee artifacts/python-tests/formula_literature_non_regression.log
+
+      - name: Materialize deterministic audit prerequisites
+        run: |
+          set -euo pipefail
+          python tools/rll_real_data_evidence_bridge.py \
+            --output results/audit/rll_real_data_evidence_bridge.json \
+            --require-data-ready
+          python tools/rll_cosmology_e0_preflight.py \
+            --output results/audit/rll_cosmology_e0_preflight.json
+          test -s results/audit/rll_real_data_evidence_bridge.json
+          test -s results/audit/rll_cosmology_e0_preflight.json
+
+      - name: Scoped LCM modular graph versus Euclid (fail-closed; no gate bypass)
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_rll_lcm_graph_benchmark_v1.py' -v
+          python tools/rll_lcm_graph_benchmark_v1.py --no-timing \
+            --output results/audit/rll_lcm_graph_benchmark_v1_ci.json
+          echo "LCM source algorithms PASS_SCOPED, numerical evidence only; overall pytest and governance gates unchanged" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Run tests with auditable receipt
         run: |
           mkdir -p artifacts/python-tests
@@ -44,9 +150,38 @@ jobs:
             --junitxml=artifacts/python-tests/junit.xml \
             2>&1 | tee artifacts/python-tests/pytest.log
 
+      - name: Execute and audit independent BAO boundary JSON receipt (fail closed)
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          python scripts/run_bao_only_from_g4_v1.py \
+            --starts-extra 18 \
+            --output artifacts/python-tests/bao_source_order_boundary_v1.json
+          python tools/ci/validate_bao_boundary_receipt_v1.py \
+            --input artifacts/python-tests/bao_source_order_boundary_v1.json \
+            --schema schemas/rll_bao_boundary_diagnostics_v1.schema.json \
+            --head-sha "$PR_HEAD_SHA" \
+            --receipt artifacts/python-tests/bao_source_order_boundary_v1.receipt.json
+          echo "BAO receipt: source-ordered 13x13; boundary/grad/KKT schema-checked; scientific_claim=false" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Write quality execution monitor receipt
+        if: always()
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          python tools/ci/quality_execution_monitor.py \
+            --workflow python-tests \
+            --base-sha "${BASE_SHA:-}" \
+            --head-sha "${HEAD_SHA:-}" \
+            --junitxml artifacts/python-tests/junit.xml \
+            --output artifacts/python-tests/quality_execution_monitor.json
+
       - name: Upload test receipt
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: python-tests-${{ github.run_id }}
           path: artifacts/python-tests/

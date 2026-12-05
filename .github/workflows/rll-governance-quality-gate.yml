@@ -6,8 +6,44 @@ on:
   pull_request:
     paths:
       - "governance/**"
+      - "data/governance/**"
+      - "data/science/act/**"
+      - "data/science/h0/**"
+      - "data/science/perturbations/**"
+      - "artifacts/governance/**"
+      - "artifacts/science/act/RLL_ACT_DR6_MATERIALIZATION_RECONCILIATION_*.json"
+      - "artifacts/science/h0/RLL_H0_RD_BOLTZMANN_RECONCILIATION_*.json"
+      - "artifacts/science/h0/RLL_H0_PRIMARY_SOURCE_PROVENANCE_*.json"
+      - "artifacts/science/external/**"
+      - "artifacts/audit/RLL_ALL_REFS_TOPOLOGY_RECONCILIATION_*.json"
+      - "data/contracts/rll_ws01_distance_integration_tolerance.v1.json"
+      - "tools/rll_ws01_distance_integration_tolerance.py"
+      - "tests/test_rll_ws01_distance_integration_tolerance.py"
+      - "data/contracts/rll_ws01_distance_integration_tolerance.dyadic.v2.json"
+      - "tools/rll_ws01_distance_integration_tolerance_v2.py"
+      - "tests/test_rll_ws01_distance_integration_tolerance_v2.py"
+      - "receipts/MU_RLL_WS01_DYADIC_V2_INDEPENDENT_CHECK_20261130.json"
+      - "data/contracts/rll_ws01_distance_integration_tolerance.v2.json"
+      - "tools/rll_ws01_distance_v2.py"
+      - "tests/test_rll_ws01_distance_v2.py"
+      - "tools/rll_token_vazio_reconcile*.py"
+      - "tests/test_rll_token_vazio_reconcile*.py"
+      - "tools/rll_open_work_mechanism_gate*.py"
+      - "tests/test_rll_open_work_mechanism_gate*.py"
+      - "tools/rll_modern_validation_reconcile*.py"
+      - "tests/test_rll_modern_validation_reconcile*.py"
+      - "tools/rll_atlas_evolution_gate.py"
+      - "tests/test_rll_atlas_evolution_gate.py"
+      - "tools/rll_atlas_continuous_evolution_gate_v2.py"
+      - "tests/test_rll_atlas_continuous_evolution_gate_v2.py"
+      - "schemas/rll_observational_topology.v1.schema.json"
+      - "tools/validate_rll_observational_topology.py"
+      - "tests/test_rll_observational_topology.py"
       - "scripts/rll_governance_audit.py"
       - "tests/test_rll_governance_audit.py"
+      - "tools/validate_rll_credential_authority.py"
+      - "tests/test_rll_credential_authority.py"
+      - "receipts/2026-09-11_RLL_CREDENTIAL_AUTHORITY_V1_PREFLIGHT.md"
       - "docs/governance/**"
       - ".github/PULL_REQUEST_TEMPLATE.md"
       - ".github/workflows/rll-governance-quality-gate.yml"
@@ -26,7 +62,7 @@ env:
   PYTHONDONTWRITEBYTECODE: "1"
   PYTHONHASHSEED: "0"
   LC_ALL: "C.UTF-8"
-  LANG: "C.UTF-8"
+  LANG: C.UTF-8
 
 jobs:
   governance-quality-gate:
@@ -47,6 +83,129 @@ jobs:
       - name: "Run governance unit tests"
         run: python3 -m unittest -v tests/test_rll_governance_audit.py
 
+      - name: "Validate credential authority and no-delete boundary"
+        run: |
+          python3 tools/validate_rll_credential_authority.py --strict --write-report
+          python3 -m unittest -v tests.test_rll_credential_authority
+
+      - name: "Reproduce TOKEN_VAZIO V2 historical append-only view"
+        run: |
+          mkdir -p artifacts/governance
+          python3 -m tools.rll_token_vazio_reconcile_v2 \
+            --generated-at 2026-08-08T04:30:00Z \
+            --output artifacts/governance/RLL_TOKEN_VAZIO_RECONCILIATION_V2_CURRENT.json
+          python3 -m unittest -v tests.test_rll_token_vazio_reconcile_v2
+          sha256sum artifacts/governance/RLL_TOKEN_VAZIO_RECONCILIATION_V2_CURRENT.json \
+            > artifacts/governance/RLL_TOKEN_VAZIO_RECONCILIATION_V2_CURRENT.sha256
+
+      - name: "Reproduce TOKEN_VAZIO V3 historical append-only view"
+        run: |
+          python3 -m tools.rll_token_vazio_reconcile_v3 \
+            --generated-at 2026-08-08T05:44:00Z \
+            --output artifacts/governance/RLL_TOKEN_VAZIO_RECONCILIATION_V3_CURRENT.json
+          python3 -m unittest -v tests.test_rll_token_vazio_reconcile_v3
+          sha256sum artifacts/governance/RLL_TOKEN_VAZIO_RECONCILIATION_V3_CURRENT.json \
+            > artifacts/governance/RLL_TOKEN_VAZIO_RECONCILIATION_V3_CURRENT.sha256
+
+      - name: "Reconcile TOKEN_VAZIO V4 live-settings evidence view"
+        run: |
+          python3 -m tools.rll_token_vazio_reconcile_v4 \
+            --generated-at 2026-08-08T06:50:00Z \
+            --output artifacts/governance/RLL_TOKEN_VAZIO_RECONCILIATION_V4_CURRENT.json
+          python3 -m unittest -v tests.test_rll_token_vazio_reconcile_v4
+          sha256sum artifacts/governance/RLL_TOKEN_VAZIO_RECONCILIATION_V4_CURRENT.json \
+            > artifacts/governance/RLL_TOKEN_VAZIO_RECONCILIATION_V4_CURRENT.sha256
+
+      - name: "Reconcile Modern Validation V1 to current V4 successor state"
+        run: |
+          python3 -m tools.rll_modern_validation_reconcile_v2 \
+            --output artifacts/governance/RLL_MODERN_VALIDATION_RECONCILIATION_V2_CURRENT.json
+          python3 -m unittest -v tests.test_rll_modern_validation_reconcile_v2
+          sha256sum artifacts/governance/RLL_MODERN_VALIDATION_RECONCILIATION_V2_CURRENT.json \
+            > artifacts/governance/RLL_MODERN_VALIDATION_RECONCILIATION_V2_CURRENT.sha256
+
+      - name: "Gate historical and effective open-work mechanisms V1-V3"
+        run: |
+          python3 -m tools.rll_open_work_mechanism_gate_v1 \
+            --output artifacts/governance/RLL_OPEN_WORK_MECHANISM_GATE_V1.json
+          python3 -m unittest -v tests.test_rll_open_work_mechanism_gate_v1
+          python3 -m tools.rll_open_work_mechanism_gate_v2 \
+            --output artifacts/governance/RLL_OPEN_WORK_MECHANISM_GATE_V2.json
+          python3 -m unittest -v tests.test_rll_open_work_mechanism_gate_v2
+          python3 -m tools.rll_open_work_mechanism_gate_v3 \
+            --output artifacts/governance/RLL_OPEN_WORK_MECHANISM_GATE_V3.json
+          python3 -m unittest -v tests.test_rll_open_work_mechanism_gate_v3
+          sha256sum \
+            artifacts/governance/RLL_OPEN_WORK_MECHANISM_GATE_V1.json \
+            artifacts/governance/RLL_OPEN_WORK_MECHANISM_GATE_V2.json \
+            artifacts/governance/RLL_OPEN_WORK_MECHANISM_GATE_V3.json \
+            > artifacts/governance/RLL_OPEN_WORK_MECHANISM_GATES.sha256
+
+      - name: "Validate observational topology append-only contract"
+        run: |
+          mkdir -p artifacts/governance
+          python3 -m tools.validate_rll_observational_topology \
+            --output artifacts/governance/RLL_OBSERVATIONAL_TOPOLOGY_VALIDATION.json
+          python3 -m unittest -v tests.test_rll_observational_topology
+          sha256sum artifacts/governance/RLL_OBSERVATIONAL_TOPOLOGY_VALIDATION.json \
+            > artifacts/governance/RLL_OBSERVATIONAL_TOPOLOGY_VALIDATION.sha256
+
+      - name: "Validate ATLAS G0-G7 evolution and anti-regression contract"
+        run: |
+          mkdir -p artifacts/governance
+          python3 -m tools.rll_atlas_evolution_gate \
+            --candidate data/governance/RLL_ATLAS_EVOLUTION_GATE_20260827_V1.json \
+            --output artifacts/governance/RLL_ATLAS_EVOLUTION_GATE_RECEIPT.json
+          python3 -m unittest -v tests.test_rll_atlas_evolution_gate
+          sha256sum artifacts/governance/RLL_ATLAS_EVOLUTION_GATE_RECEIPT.json \
+            > artifacts/governance/RLL_ATLAS_EVOLUTION_GATE_RECEIPT.sha256
+
+      - name: "Validate ATLAS continuous evolution Ω6 complementary envelope"
+        run: |
+          mkdir -p artifacts/governance
+          python3 -m tools.rll_atlas_continuous_evolution_gate_v2 \
+            --envelope data/governance/RLL_ATLAS_CONTINUOUS_EVOLUTION_ENVELOPE_20260827_V2.json \
+            --trace data/governance/RLL_ATLAS_SESSION_INTERACTION_TRACE_20260827_V2.jsonl \
+            --predecessor data/governance/RLL_ATLAS_EVOLUTION_GATE_20260827_V1.json \
+            --output artifacts/governance/RLL_ATLAS_CONTINUOUS_EVOLUTION_OMEGA6_RECEIPT.json
+          python3 -m unittest -v tests.test_rll_atlas_continuous_evolution_gate_v2
+          sha256sum artifacts/governance/RLL_ATLAS_CONTINUOUS_EVOLUTION_OMEGA6_RECEIPT.json \
+            > artifacts/governance/RLL_ATLAS_CONTINUOUS_EVOLUTION_OMEGA6_RECEIPT.sha256
+
+      - name: "Reconcile frozen WS01 negative predecessor and both numerical successors"
+        run: |
+          set -eu
+          mkdir -p artifacts/governance/ws01
+          python3 -m unittest -v tests.test_rll_ws01_distance_integration_tolerance tests.test_rll_ws01_distance_integration_tolerance_v2 tests.test_rll_ws01_distance_v2
+          status=0
+          python3 tools/rll_ws01_distance_integration_tolerance.py --write || status=$?
+          test "$status" -eq 2
+          cp artifacts/science/background/RLL_WS01_DISTANCE_INTEGRATION_TOLERANCE_RECEIPT.json artifacts/governance/ws01/v1_negative.json
+          python3 tools/rll_ws01_distance_integration_tolerance_v2.py --write
+          cp artifacts/science/background/RLL_WS01_DISTANCE_INTEGRATION_TOLERANCE_V2_RECEIPT.json artifacts/governance/ws01/dyadic_v2.json
+          python3 tools/rll_ws01_distance_v2.py > artifacts/governance/ws01/uniform_v2.json
+
+      - name: "Verify WS01 receipt identities and negative fingerprint"
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("artifacts/governance/ws01")
+          v1, dyadic, uniform = [json.loads((root / name).read_text()) for name in ("v1_negative.json", "dyadic_v2.json", "uniform_v2.json")]
+          expected = [{"model": model, "z": 1100.0, "failed": ["fine_vs_direct_z_simpson"]} for model in ("LCDM", "RLL_NULL", "RLL_PROBE")]
+          if not (v1["state"] == "FAIL_PREREGISTERED_DISTANCE_TOLERANCE" and v1["row_count"] == 33 and v1["failures"] == expected and v1["tolerance"]["rtol"] == 1e-6 and v1["tolerance"]["atol_mpc"] == 0.001 and v1["promotion_scope"] == "NONE"):
+              raise SystemExit("WS01_V1_NEGATIVE_FINGERPRINT_DRIFT")
+          if not (dyadic["state"] == "PASS_SCOPED_V2" and dyadic["row_count"] == 33 and dyadic["failures"] == [] and dyadic["v1_state"] == v1["state"] and dyadic["v1_failures"] == expected and dyadic["dyadic_contract_blob"] == "c4bf14d51b37419fff88b707da22061be5e22193"):
+              raise SystemExit("WS01_DYADIC_SUCCESSOR_FAILURE")
+          if not (uniform["state"] == "PASS_V2_NUMERIC_SCOPED" and uniform["row_count"] == 51 and uniform["replay_rows"] == 33 and uniform["additional_rows"] == 18 and uniform["failures"] == [] and uniform["promotion_allowed"] is False and uniform["predecessor_state"] == v1["state"]):
+              raise SystemExit("WS01_UNIFORM_SUCCESSOR_FAILURE")
+          if any(x["claim_allowed"] is not False for x in (v1, dyadic, uniform)):
+              raise SystemExit("WS01_CLAIM_BOUNDARY_DRIFT")
+          print("WS01 historical negative reproduced; two numerical successors passed; claim_allowed=false")
+          PY
+          (cd artifacts/governance/ws01 && sha256sum v1_negative.json dyadic_v2.json uniform_v2.json > SHA256SUMS)
+
       - name: "Publish non-certification report to job summary"
         if: always()
         run: |
@@ -58,9 +217,39 @@ jobs:
 
       - name: "Upload governance receipt even after failure"
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: rll-governance-receipt-${{ github.run_id }}
           path: artifacts/governance/
           if-no-files-found: warn
           retention-days: 30
+
+  credential-binding-preflight:
+    name: "Credential binding preflight — manual only"
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: "Checkout immutable reviewed action"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: "Verify Climate Actions binding without disclosing secret"
+        env:
+          CLIMA: ${{ secrets.CLIMA }}
+        run: >-
+          python3 tools/validate_rll_credential_authority.py
+          --strict --write-report --runtime-binding-check
+
+      - name: "Upload credential binding receipt even after failure"
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rll-credential-binding-${{ github.run_id }}
+          path: artifacts/governance/RLL_CREDENTIAL_AUTHORITY_RECEIPT.json
+          if-no-files-found: warn
+          retention-days: 14
