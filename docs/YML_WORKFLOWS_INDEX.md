@@ -101,7 +101,7 @@ Base: arquivos rastreados por `git ls-files`; campos voláteis de data/hora e co
 | `.github/workflows/rll-dual-api-real-calibration.yml` | `github_workflow_yml` | 4855 | 141 | `11a61c45ec9757be511c2569eabe10a5ade19f36c149adce5ceb61d831765918` |
 | `.github/workflows/rll-formula-receipt-source-gate.yml` | `github_workflow_yml` | 1805 | 47 | `f07ec2598a8dd9d1c737a0982e53aaab5f89de9f863241f9fb7abd2972fda71d` |
 | `.github/workflows/rll-geometric-operator-omega-g.yml` | `github_workflow_yml` | 822 | 27 | `d4b91bc220b4f4a674c330c0ac0d4f2bb53bd3f356f59067e26ae27376a4fc4b` |
-| `.github/workflows/rll-governance-quality-gate.yml` | `github_workflow_yml` | 9940 | 211 | `ba380cfad7604c1b3a63dff7b0820863b1f4fc428e6f505e3980a845a9f5ce17` |
+| `.github/workflows/rll-governance-quality-gate.yml` | `github_workflow_yml` | 13402 | 255 | `e9a4e30f48d231817551317c1da93064e9c28326cef81e2384c24bd0b53c5267` |
 | `.github/workflows/rll-homeostatic-field-gate.yml` | `github_workflow_yml` | 1415 | 41 | `63301ab455e08558f9c8d021c9cf2dce1d3641ada0a13495fa7c8e8f1e34f7ab` |
 | `.github/workflows/rll-json-dedup-gate.yml` | `github_workflow_yml` | 4002 | 87 | `aafb9d916a5114c3f4216c898c7d8b0fa990f7aa5245bd20762cb7449ab5b9ad` |
 | `.github/workflows/rll-language-g123.yml` | `github_workflow_yml` | 2506 | 68 | `ed154dbb36087e05f8969846bd7efabf4ab56369e294982996a22411b93a0285` |

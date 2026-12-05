@@ -16,6 +16,16 @@ on:
       - "artifacts/science/h0/RLL_H0_PRIMARY_SOURCE_PROVENANCE_*.json"
       - "artifacts/science/external/**"
       - "artifacts/audit/RLL_ALL_REFS_TOPOLOGY_RECONCILIATION_*.json"
+      - "data/contracts/rll_ws01_distance_integration_tolerance.v1.json"
+      - "tools/rll_ws01_distance_integration_tolerance.py"
+      - "tests/test_rll_ws01_distance_integration_tolerance.py"
+      - "data/contracts/rll_ws01_distance_integration_tolerance.dyadic.v2.json"
+      - "tools/rll_ws01_distance_integration_tolerance_v2.py"
+      - "tests/test_rll_ws01_distance_integration_tolerance_v2.py"
+      - "receipts/MU_RLL_WS01_DYADIC_V2_INDEPENDENT_CHECK_20261130.json"
+      - "data/contracts/rll_ws01_distance_integration_tolerance.v2.json"
+      - "tools/rll_ws01_distance_v2.py"
+      - "tests/test_rll_ws01_distance_v2.py"
       - "tools/rll_token_vazio_reconcile*.py"
       - "tests/test_rll_token_vazio_reconcile*.py"
       - "tools/rll_open_work_mechanism_gate*.py"
@@ -161,6 +171,40 @@ jobs:
           python3 -m unittest -v tests.test_rll_atlas_continuous_evolution_gate_v2
           sha256sum artifacts/governance/RLL_ATLAS_CONTINUOUS_EVOLUTION_OMEGA6_RECEIPT.json \
             > artifacts/governance/RLL_ATLAS_CONTINUOUS_EVOLUTION_OMEGA6_RECEIPT.sha256
+
+      - name: "Reconcile frozen WS01 negative predecessor and both numerical successors"
+        run: |
+          set -eu
+          mkdir -p artifacts/governance/ws01
+          python3 -m unittest -v tests.test_rll_ws01_distance_integration_tolerance tests.test_rll_ws01_distance_integration_tolerance_v2 tests.test_rll_ws01_distance_v2
+          status=0
+          python3 tools/rll_ws01_distance_integration_tolerance.py --write || status=$?
+          test "$status" -eq 2
+          cp artifacts/science/background/RLL_WS01_DISTANCE_INTEGRATION_TOLERANCE_RECEIPT.json artifacts/governance/ws01/v1_negative.json
+          python3 tools/rll_ws01_distance_integration_tolerance_v2.py --write
+          cp artifacts/science/background/RLL_WS01_DISTANCE_INTEGRATION_TOLERANCE_V2_RECEIPT.json artifacts/governance/ws01/dyadic_v2.json
+          python3 tools/rll_ws01_distance_v2.py > artifacts/governance/ws01/uniform_v2.json
+
+      - name: "Verify WS01 receipt identities and negative fingerprint"
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("artifacts/governance/ws01")
+          v1, dyadic, uniform = [json.loads((root / name).read_text()) for name in ("v1_negative.json", "dyadic_v2.json", "uniform_v2.json")]
+          expected = [{"model": model, "z": 1100.0, "failed": ["fine_vs_direct_z_simpson"]} for model in ("LCDM", "RLL_NULL", "RLL_PROBE")]
+          if not (v1["state"] == "FAIL_PREREGISTERED_DISTANCE_TOLERANCE" and v1["row_count"] == 33 and v1["failures"] == expected and v1["tolerance"]["rtol"] == 1e-6 and v1["tolerance"]["atol_mpc"] == 0.001 and v1["promotion_scope"] == "NONE"):
+              raise SystemExit("WS01_V1_NEGATIVE_FINGERPRINT_DRIFT")
+          if not (dyadic["state"] == "PASS_SCOPED_V2" and dyadic["row_count"] == 33 and dyadic["failures"] == [] and dyadic["v1_state"] == v1["state"] and dyadic["v1_failures"] == expected and dyadic["dyadic_contract_blob"] == "c4bf14d51b37419fff88b707da22061be5e22193"):
+              raise SystemExit("WS01_DYADIC_SUCCESSOR_FAILURE")
+          if not (uniform["state"] == "PASS_V2_NUMERIC_SCOPED" and uniform["row_count"] == 51 and uniform["replay_rows"] == 33 and uniform["additional_rows"] == 18 and uniform["failures"] == [] and uniform["promotion_allowed"] is False and uniform["predecessor_state"] == v1["state"]):
+              raise SystemExit("WS01_UNIFORM_SUCCESSOR_FAILURE")
+          if any(x["claim_allowed"] is not False for x in (v1, dyadic, uniform)):
+              raise SystemExit("WS01_CLAIM_BOUNDARY_DRIFT")
+          print("WS01 historical negative reproduced; two numerical successors passed; claim_allowed=false")
+          PY
+          (cd artifacts/governance/ws01 && sha256sum v1_negative.json dyadic_v2.json uniform_v2.json > SHA256SUMS)
 
       - name: "Publish non-certification report to job summary"
         if: always()
