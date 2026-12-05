@@ -1063,11 +1063,11 @@
   },
   {
     "path": ".github/workflows/rll-governance-quality-gate.yml",
-    "bytes": 9940,
+    "bytes": 13402,
     "ext": ".yml",
     "tipo": "github_workflow_yml",
-    "linhas": 211,
-    "sha256": "ba380cfad7604c1b3a63dff7b0820863b1f4fc428e6f505e3980a845a9f5ce17",
+    "linhas": 255,
+    "sha256": "e9a4e30f48d231817551317c1da93064e9c28326cef81e2384c24bd0b53c5267",
     "flags": "token_vazio_declared"
   },
   {
@@ -6846,6 +6846,24 @@
     "tipo": "data_or_result",
     "linhas": 60,
     "sha256": "74cb861794316f5a67838efb5b3a0628fd6225560946ec1f27e706a6b760105f",
+    "flags": "token_vazio_declared"
+  },
+  {
+    "path": "data/contracts/rll_ws01_distance_integration_tolerance.dyadic.v2.json",
+    "bytes": 2016,
+    "ext": ".json",
+    "tipo": "data_or_result",
+    "linhas": 40,
+    "sha256": "9d2af3f40611b3d130b1cea488b7d91b9d097996d7b4185dee380b622b0df739",
+    "flags": ""
+  },
+  {
+    "path": "data/contracts/rll_ws01_distance_integration_tolerance.v1.json",
+    "bytes": 1512,
+    "ext": ".json",
+    "tipo": "data_or_result",
+    "linhas": 34,
+    "sha256": "4b4bdb66b485939b31f1cefd31362ed9ea27acd2d9bf19763f8d2c84731bed80",
     "flags": "token_vazio_declared"
   },
   {
@@ -14869,11 +14887,11 @@
   },
   {
     "path": "docs/governance/RAFAELIA_SESSION_MULTIDIMENSIONAL_FEEDBACK_WS01_20261008_V1.md",
-    "bytes": 10159,
+    "bytes": 11742,
     "ext": ".md",
     "tipo": "documentation_md",
-    "linhas": 118,
-    "sha256": "ff9fa57e4f1109e4389c17e19e4b5278e7f6ac0a93cc57a5ce28f6494f73030d",
+    "linhas": 126,
+    "sha256": "a10837659385693e8031dfa90f735d29237c70978c3c4b5f74aaafa1cedaaaa7",
     "flags": "token_vazio_declared,cosmology_validation_marker"
   },
   {
@@ -21006,6 +21024,15 @@
     "flags": "mentions_synthetic,token_vazio_declared"
   },
   {
+    "path": "receipts/MU_RLL_WS01_DYADIC_V2_INDEPENDENT_CHECK_20261130.json",
+    "bytes": 1430,
+    "ext": ".json",
+    "tipo": "data_or_result",
+    "linhas": 45,
+    "sha256": "80ebb62de175724d438728d449d06c945136aae3c991e5c4e3572b503a1692f8",
+    "flags": ""
+  },
+  {
     "path": "receipts/RLL_RP_FORMAL_RECONCILIATION_20260914.json",
     "bytes": 2048,
     "ext": ".json",
@@ -26398,11 +26425,11 @@
   },
   {
     "path": "scripts/materialize_real_data.py",
-    "bytes": 7848,
+    "bytes": 7922,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 239,
-    "sha256": "512384635a15d369e32a528f79e245cfdee1f39cdd61aec947b26cc1c041c680",
+    "linhas": 241,
+    "sha256": "3ca907fcc0d5c39103a0fac98f9c02a95723786301dcf2c2f5e81994bd2255a1",
     "flags": "cosmology_validation_marker"
   },
   {
@@ -28710,6 +28737,15 @@
     "flags": "cosmology_validation_marker"
   },
   {
+    "path": "tests/test_g6_split_rhat.py",
+    "bytes": 1625,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 43,
+    "sha256": "cac5d51044870fb4ddd132b24e76f049cd5b97e61ab6480bb68716cd2a9fe6f7",
+    "flags": "mentions_synthetic,cosmology_validation_marker"
+  },
+  {
     "path": "tests/test_geomagnetic_pole_dynamics_gate.py",
     "bytes": 2637,
     "ext": ".py",
@@ -30241,11 +30277,11 @@
   },
   {
     "path": "tests/test_rll_legacy_real_data_direct_import.py",
-    "bytes": 1397,
+    "bytes": 3351,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 40,
-    "sha256": "b776dedcc23a60e7968b89bdf033c920efd043f68f9d188be234d47acd6bfb0c",
+    "linhas": 78,
+    "sha256": "499eeb3c6cd4f4150d8cc7e6803ebe322b29a6e04554602c4da5bee59f10e1e6",
     "flags": "cosmology_validation_marker"
   },
   {
@@ -31066,6 +31102,24 @@
     "linhas": 53,
     "sha256": "24452fa9c526dbb0ea35b9b081631844949df3b29e6438cf186b82373e796429",
     "flags": "token_vazio_declared,cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_rll_ws01_distance_integration_tolerance.py",
+    "bytes": 877,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 24,
+    "sha256": "c374fc480ff41d1f81f41731d825169e7f3b5d4fbd50461b60c0a0a3cc28deca",
+    "flags": "cosmology_validation_marker"
+  },
+  {
+    "path": "tests/test_rll_ws01_distance_integration_tolerance_v2.py",
+    "bytes": 2702,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 58,
+    "sha256": "07be3e38569119a99c200a5736abb8c817225e4a60e763dfabc2af1d38472289",
+    "flags": "mentions_mock_or_placeholder,cosmology_validation_marker"
   },
   {
     "path": "tests/test_rll_ws01_distance_v2.py",
@@ -33291,6 +33345,24 @@
     "flags": "token_vazio_declared"
   },
   {
+    "path": "tools/rll_ws01_distance_integration_tolerance.py",
+    "bytes": 3691,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 81,
+    "sha256": "b35c6f918a5fe81e35aa04357565a54305cb1d39bb8315493c2a8a0fbaa88410",
+    "flags": ""
+  },
+  {
+    "path": "tools/rll_ws01_distance_integration_tolerance_v2.py",
+    "bytes": 5202,
+    "ext": ".py",
+    "tipo": "source_code",
+    "linhas": 120,
+    "sha256": "31b1c42ddb6739e56ef449707ad42eaedeb9f0502aa6175cdf0e174131bb1782",
+    "flags": ""
+  },
+  {
     "path": "tools/rll_ws01_distance_v2.py",
     "bytes": 4823,
     "ext": ".py",
@@ -33328,11 +33400,11 @@
   },
   {
     "path": "tools/run_g6_canonical_inference.py",
-    "bytes": 19894,
+    "bytes": 20878,
     "ext": ".py",
     "tipo": "source_code",
-    "linhas": 475,
-    "sha256": "0455519a6eb5410c087af94c7d088542421fea6d77514f0f9f2de256450565a6",
+    "linhas": 493,
+    "sha256": "1a3579d67f53d528cac11964fcb9e7cc0fea9224a878f0fdbe0d968fcdbd7f5e",
     "flags": "mentions_synthetic"
   },
   {

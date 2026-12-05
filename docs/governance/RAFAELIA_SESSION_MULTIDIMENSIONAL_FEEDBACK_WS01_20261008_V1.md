@@ -116,3 +116,11 @@ No mesmo commit, `Python tests` run `37845204668` foi `SUCCESS`. Um PASS em Pyth
 - `rollback`: fechar/reverter exclusivamente esta branch documental; não alterar snapshots do PR, arquivos originais, contratos ou limiares.
 
 **Publicação, certificação e promoção:** `claim_allowed=false`.
+
+---
+
+## Sucessor de reconciliação WS01 — 2026-12-04
+
+MU-RLL-WS01-RECONCILE-20261204-S3 | claim_allowed=false. Fonte: main 99ecccfe2e10c12e4caab635fddbe0df1639ae35; PR #1247 f3d0801f191c8a80acb4f98999946e917e3b2236; lab 352ba610535d1c1f6fa7503c973157a758d7b79d. V1 histórico recuperado do artifact 15017960350, run 45605612699, SHA-256 do receipt c14a112bf0690803d5125212f061ea1e6fe874bd65a37ad9f07c1de616c613c9. FAIL original: LCDM, RLL_NULL, RLL_PROBE em z=1100, exclusivamente fine_vs_direct_z_simpson; 33 linhas e tolerâncias originais rtol=1e-6, atol=0.001 Mpc.
+
+Integração do produtor V1 sem alteração de bytes; teste restaura ORAD. V2 uniforme existente permanece intocado, contrato af23437e6b70ad17822efe2ff203379e43385bcf. V2 diádico usa locator distinto data/contracts/rll_ws01_distance_integration_tolerance.dyadic.v2.json, preservando exatamente o blob c4bf14d51b37419fff88b707da22061be5e22193 e rejeitando substituição pelo uniforme. O gate existente exige o código de saída 2 do V1 com fingerprint negativo exato, ambos os sucessores sem falhas e claim_allowed=false. Não converte V1 em PASS, não altera limiar, não habilita promoção física, não acrescenta workflow nem credencial. O resultado do produtor Python/CI deste commit ainda depende da execução exata; a evidência anterior independente continua delimitada. Rollback: sucessor corretivo ou retenção da branch; preservar fontes e negativos. Literatura/credencial da #1247 permanece fora deste delta; não reintroduzir escritor agendado PAT_ACTIONS sem autoridade runtime verificada.
