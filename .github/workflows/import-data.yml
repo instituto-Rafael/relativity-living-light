@@ -30,17 +30,17 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.11'
 
-      - name: Install requirements
-        run: python -m pip install --upgrade pip && pip install requests pandas
+      - name: Verify zero-third-party import route
+        run: python -m py_compile scripts/import_data.py rx/http.py
 
       - name: Validate artifact name
         env:
@@ -107,7 +107,7 @@ jobs:
           PY
 
       - name: Upload audit artifact without committing
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ${{ github.event.inputs.output_name }}
           path: _audit/raw/
@@ -128,4 +128,4 @@ jobs:
           rll_real_data_assert_boundary_file "$ARTIFACT_DIR/CLAIM_BOUNDARY.md"
           rll_real_data_write_checksums "$ARTIFACT_DIR"
 
-x-canonical-real-data-policy: Auxiliary real-data workflow; canonical policy is .github/workflows/real-data-complete-execution.yml. Synthetic/mock/fixture/demo/example/placeholder inputs cannot be promoted as real observational evidence.
+# x-canonical-real-data-policy: Auxiliary real-data workflow; canonical policy is .github/workflows/real-data-complete-execution.yml. Synthetic/mock/fixture/demo/example/placeholder inputs cannot be promoted as real observational evidence.

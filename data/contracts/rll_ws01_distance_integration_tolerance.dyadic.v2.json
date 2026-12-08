@@ -1,0 +1,40 @@
+{
+  "schema": "rll.ws01_distance_integration_tolerance.v2",
+  "date": "2026-11-30",
+  "state": "SUCCESSOR_PROTOCOL_FROZEN_BEFORE_EXECUTION",
+  "claim_allowed": false,
+  "parent": {
+    "commit": "68c46d96bd594abfb4ac501eda7b70061a58ef8c",
+    "contract": "data/contracts/rll_ws01_distance_integration_tolerance.v1.json",
+    "git_blob": "517be9c3a6baba3431e37313bfa59218761e0050",
+    "historical_result": "FAIL_PREREGISTERED_DISTANCE_TOLERANCE",
+    "preserve": true
+  },
+  "reason": "Uniform direct-z Simpson over [0,1100] may undersample the low-redshift part. Test a distinct composite direct-z quadrature without changing the v1 algorithm or tolerance.",
+  "hypothesis": "At identical total even-panel budget, dyadic partitioning in 1+z with uniform z spacing within each segment satisfies all inherited numerical tolerance checks.",
+  "algorithm": {
+    "name": "direct_z_dyadic_simpson",
+    "coordinate": "z",
+    "boundaries": "0, 1, 3, 7, 15, ...; truncate final segment to z",
+    "allocation": "split total even panel budget into pairs; divide evenly among segments; distribute remainder to earliest segments; minimum one pair per segment, reject insufficient budget",
+    "fine_panels": 4096,
+    "integrand": "1/sqrt(E2(model,z,vector)) without variable transform",
+    "invalid": "nonfinite or nonpositive E2 fails closed",
+    "comparison": "inherit model vectors, omega_r, grid, fine/coarse log1p Simpson, trapezoid and tolerance exactly from pinned v1 bytes"
+  },
+  "acceptance": {
+    "rtol": 0.000001,
+    "atol_mpc": 0.001,
+    "row_count": 33,
+    "required": [
+      "fine_vs_trapezoid_reference",
+      "fine_vs_direct_z_dyadic_simpson",
+      "coarse_vs_fine"
+    ],
+    "all_or_nothing": true,
+    "retain_v1_negative_receipt": true,
+    "scope": "NUMERICAL_INTEGRATION_ONLY",
+    "promotion": "NO_CHANGE_TO_V1_GATE_OR_COSMOLOGICAL_CLAIMS_WITHOUT_SEPARATE_RECONCILIATION"
+  },
+  "rollback": "Leave successor unmerged or revert additive successor; v1 and negative evidence remain intact."
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "rll.science_source_lineage.s15",
+  "as_of": "2026-11-29",
+  "state": "CANDIDATE_LINEAGE_METADATA_ONLY",
+  "claim_allowed": false,
+  "purpose": "Prevent accidental reuse of correlated observation samples and promotion of literature abstracts to numerical likelihoods.",
+  "datasets": [
+    {
+      "id": "DESI_DR2_BAO_2025_13OBS",
+      "source_kind": "REPOSITORY_DECLARED_NUMERIC_VECTOR",
+      "authority_ref": "https://arxiv.org/abs/2503.14738",
+      "producer_locator": "data/real/cosmology/desi_dr2_bao_primary_points.csv",
+      "scientific_role": "BACKGROUND_BAO_VECTOR",
+      "lineage_groups": [
+        "DESI_DR2_LYA_FOREST",
+        "DESI_DR2_GALAXY_BAO"
+      ],
+      "source_readiness": "STRUCTURAL_LIKELIHOOD_ONLY",
+      "full_joint_covariance_proven": false,
+      "claim_allowed": false
+    },
+    {
+      "id": "DESI_DR2_LYA_AP_BAO_2026",
+      "source_kind": "AUTHOR_ABSTRACT_AND_OFFICIAL_PUBLICATION_INDEX",
+      "authority_ref": "https://arxiv.org/abs/2607.27410",
+      "producer_locator": "https://data.desi.lbl.gov/doc/papers/dr2/",
+      "scientific_role": "NEW_HIGH_Z_DISTANCE_ANCHOR_CANDIDATE",
+      "lineage_groups": [
+        "DESI_DR2_LYA_FOREST"
+      ],
+      "source_readiness": "REFERENCE_ONLY_JOINT_COVARIANCE_NOT_INGESTED",
+      "full_joint_covariance_proven": false,
+      "claim_allowed": false,
+      "reported_summary": {
+        "z_eff": 2.33,
+        "DH_over_rd": 8.6,
+        "sigma_DH": 0.066,
+        "DM_over_rd": 39.32,
+        "sigma_DM": 0.33
+      }
+    },
+    {
+      "id": "PANTHEON_PLUS_SN",
+      "source_kind": "PARTIAL_REPOSITORY_MATERIALIZATION",
+      "authority_ref": "https://github.com/PantheonPlusSH0ES/DataRelease",
+      "producer_locator": "data/real/cosmology/pantheon_plus/MANIFEST.json",
+      "scientific_role": "SUPERNOVA_DISTANCE_LADDER",
+      "lineage_groups": [
+        "PANTHEON_PLUS_SN_SUBSAMPLE"
+      ],
+      "source_readiness": "REFERENCE_ONLY_FULL_STAT_SYS_COVARIANCE_NOT_IN_MANIFEST",
+      "full_joint_covariance_proven": false,
+      "claim_allowed": false
+    },
+    {
+      "id": "SUPERNOVA_UNITE_2026",
+      "source_kind": "AUTHOR_ABSTRACT_PREPRINT",
+      "authority_ref": "https://arxiv.org/abs/2609.05053",
+      "producer_locator": "TOKEN_VAZIO_DATASET_NOT_MATERIALIZED",
+      "scientific_role": "PANTHEON_PLUS_DES_SN5YR_COMBINED",
+      "lineage_groups": [
+        "PANTHEON_PLUS_SN_SUBSAMPLE",
+        "DES_SN5YR"
+      ],
+      "source_readiness": "REFERENCE_ONLY_NUMERIC_RELEASE_NOT_INGESTED",
+      "full_joint_covariance_proven": false,
+      "claim_allowed": false
+    },
+    {
+      "id": "NASA_LAMBDA_CMB_INDEX",
+      "source_kind": "OFFICIAL_DATA_ARCHIVE_INDEX",
+      "authority_ref": "https://lambda.gsfc.nasa.gov/product/",
+      "producer_locator": "TOKEN_VAZIO_PINNED_CMB_LIKELIHOOD",
+      "scientific_role": "CMB_SOURCE_DISCOVERY_NOT_MODEL_VALIDATION",
+      "lineage_groups": [
+        "CMB_UNSELECTED"
+      ],
+      "source_readiness": "REFERENCE_ONLY_NO_PINNED_DATASET",
+      "full_joint_covariance_proven": false,
+      "claim_allowed": false
+    },
+    {
+      "id": "NOVOEXPORT_FORMULAS_PRIVATE",
+      "source_kind": "PRIVATE_CORPUS_INDEX_LOCATOR_ONLY",
+      "authority_ref": "Drive START HERE Ω V2.2 -> CURRENT_STATE -> NOVOexport receipts",
+      "producer_locator": "raf_private.novoexport_formula_observations_v1",
+      "scientific_role": "HYPOTHESIS_PROVENANCE_NOT_INDEPENDENT_OBSERVATIONS",
+      "lineage_groups": [],
+      "source_readiness": "REFERENCE_ONLY_NOT_OBSERVATIONAL_DATA",
+      "full_joint_covariance_proven": false,
+      "claim_allowed": false
+    }
+  ],
+  "risk_evidence": [
+    {
+      "id": "DESI_2025_2026_LYA_OVERLAP",
+      "sources": [
+        "DESI_DR2_BAO_2025_13OBS",
+        "DESI_DR2_LYA_AP_BAO_2026"
+      ],
+      "state": "BLOCK_SEPARATE_LIKELIHOOD_ADDITION_UNTIL_JOINT_COVARIANCE_REVIEW"
+    },
+    {
+      "id": "PANTHEON_PLUS_UNITE_OVERLAP",
+      "sources": [
+        "PANTHEON_PLUS_SN",
+        "SUPERNOVA_UNITE_2026"
+      ],
+      "state": "BLOCK_DUPLICATE_SN_COUNTS"
+    },
+    {
+      "id": "NOV2026_COVARIANCE_SENSITIVITY",
+      "sources": [
+        "DESI_DR2_BAO_2025_13OBS",
+        "PANTHEON_PLUS_SN"
+      ],
+      "authority_ref": "https://arxiv.org/abs/2611.13829",
+      "state": "REVIEW_FLEXIBLE_COVARIANCE_AND_SN_CROSS_CORRELATION_NO_MODEL_PROMOTION"
+    }
+  ],
+  "federation": {
+    "drive": "START HERE V2.2 -> CURRENT_STATE B0159 -> B0160 only with active writer lease and receipt",
+    "supabase": "raf_private source_reference_index_v1 / global_writer_leases_v1 / novoexport_formula_observations_v1",
+    "github": "producer source ref, exact commit and CI; no private corpus copied",
+    "notion": "decision pointer only",
+    "other_research_apps": "source discovery only until author abstract/method and license verified"
+  },
+  "evidence_rule": "METADATA_PASS_NOT_EQUAL_TO_COSMOLOGICAL_OR_BAYESIAN_PASS",
+  "rollback": "Revert additive metadata and gate commit; keep predecessor receipts and primary source files unchanged"
+}

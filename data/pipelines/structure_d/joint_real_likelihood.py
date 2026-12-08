@@ -1,7 +1,7 @@
 """Joint real-data likelihood for the RLL cosmology validation stack.
 
 This module intentionally keeps the current repository data local-first: it uses
-materialized H(z), DESI DR2 BAO primary points, the real fσ8 compilation, and the Planck
+materialized an independent cosmic-chronometer H(z) partition, DESI DR2 BAO primary points, the real fσ8 compilation, and the Planck
 CMB-shift summary already committed under ``data/``.  It does not download or
 invent missing data; when only a published covariance summary is present, the
 BAO covariance is built from the committed diagonal errors plus the committed
@@ -54,7 +54,7 @@ TEXTUAL_OUTPUTS = [
 BASE_DIR = Path(__file__).resolve().parents[3]
 RESULTS = BASE_DIR / "results" / "structure_d"
 
-HZ_PATH = BASE_DIR / "data" / "real" / "Hz_data_real.csv"
+HZ_PATH = BASE_DIR / "data" / "real" / "cosmology" / "Hz_cosmic_chronometers_independent.csv"
 DESI_POINTS_PATH = BASE_DIR / "data" / "real" / "cosmology" / "desi_dr2_bao_primary_points.csv"
 DESI_COV_SUMMARY_PATH = BASE_DIR / "data" / "real" / "cosmology" / "desi_dr2_bao_covariance_summary.csv"
 DESI_FULL_COV_PATH = BASE_DIR / "data" / "real" / "desi_dr2_bao_covariance.csv"
@@ -328,6 +328,22 @@ def _validate_model_parameter_registry(registry: dict) -> None:
 def _load_desi_covariance(points: pd.DataFrame, summary: pd.DataFrame) -> tuple[np.ndarray, dict[str, object]]:
     if DESI_FULL_COV_PATH.exists():
         full_cov = pd.read_csv(DESI_FULL_COV_PATH, index_col=0).to_numpy(dtype=float)
+        # Native DESI/Cobaya covariance ends Lya DH,DM; primary points end DM,DH.
+        # Do not accept an unlabelled covariance axis based on shape/Cholesky.
+        guard_path = BASE_DIR / "tools" / "build_desi_covariance_order_receipt.py"
+        spec = importlib.util.spec_from_file_location("rll_joint_desi_order_guard", guard_path)
+        if spec is None or spec.loader is None:
+            raise ValueError("DESI primary/covariance binding guard unavailable")
+        order_guard = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(order_guard)
+        order_receipt = order_guard.build_receipt(
+            BASE_DIR, points_override=DESI_POINTS_PATH, covariance_override=DESI_FULL_COV_PATH
+        )
+        if (order_guard.sha256_file(DESI_FULL_COV_PATH) != order_receipt["covariance_sha256"]
+                or order_guard.sha256_file(DESI_POINTS_PATH) != order_receipt["points_sha256"]):
+            raise ValueError("DESI points/covariance changed during order preflight")
+        permutation = order_receipt["covariance_index_for_primary_row"]
+        full_cov = full_cov[np.ix_(permutation, permutation)]
         readiness = covariance_readiness(full_cov, mode="official_full")
         if readiness.ready and full_cov.shape == (len(points), len(points)):
             return full_cov, {
@@ -340,7 +356,9 @@ def _load_desi_covariance(points: pd.DataFrame, summary: pd.DataFrame) -> tuple[
                 "sha256": _sha256_file(DESI_FULL_COV_PATH),
                 "metric": "chi2_with_covariance",
                 "baseline": [MODEL_LCDM, MODEL_WCDM, MODEL_CPL],
-                "uncertainty_or_covariance_status": "official_full_covariance_matrix",
+                "uncertainty_or_covariance_status": "manifest_bound_native_cobaya_permuted_to_primary_order",
+                "covariance_index_for_primary_row": permutation,
+                "native_covariance_manifest_sha256": order_receipt["native_covariance_binding"]["native_manifest_sha256"],
                 "command": "python -m data.pipelines.structure_d.joint_real_likelihood",
                 "claim_boundary": (
                     "Covariance readiness is a technical evidence gate for using the official full "

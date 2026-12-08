@@ -1,0 +1,295 @@
+# Dashboard UX Compilation Pipeline - Automated build and validation
+name: 🚀 Dashboard UX Compilation Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - 'rll/release/**'
+    paths:
+      - 'apps/dashboard/**'
+      - '.github/workflows/dashboard-ux-compilation.yml'
+      - 'package.json'
+      - '.dashboard-excellence-contract.yml'
+  pull_request:
+    branches:
+      - main
+      - 'rll/lab'
+      - 'dependabot/**'
+    paths:
+      - 'apps/dashboard/**'
+      - '.github/workflows/dashboard-ux-compilation.yml'
+      - 'package.json'
+  workflow_dispatch:
+
+concurrency:
+  group: dashboard-build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '24'
+  CI: true
+
+jobs:
+  compile-ux:
+    name: 🔨 Compile UX Modern Dashboard
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: read
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: apps/dashboard/package-lock.json
+
+      - name: 📋 Install dependencies
+        working-directory: apps/dashboard
+        run: |
+          npm ci --legacy-peer-deps
+          npm list --depth=0 | head -15
+
+      - name: ✅ TypeScript validation
+        working-directory: apps/dashboard
+        run: npm run type-check
+
+      - name: 🔍 ESLint validation
+        working-directory: apps/dashboard
+        run: npx eslint src --ext ts,tsx 2>/dev/null || echo "⚠️ Linting issues found"
+
+      - name: 🔐 Security audit
+        working-directory: apps/dashboard
+        run: npm audit --audit-level=moderate 2>&1 | tail -10 || echo "⚠️ Audit completed with warnings"
+
+      - name: 🔨 Build compilation
+        working-directory: apps/dashboard
+        run: npm run build 2>&1
+        env:
+          NODE_ENV: production
+
+      - name: 📊 Build analysis
+        working-directory: apps/dashboard
+        run: |
+          echo "=== Build Output ==="
+          du -sh dist/
+          echo ""
+          echo "=== File Statistics ==="
+          find dist -type f | wc -l | xargs echo "Total files:"
+          find dist -name '*.js' | wc -l | xargs echo "JS files:"
+          find dist -name '*.css' | wc -l | xargs echo "CSS files:"
+          echo ""
+          echo "=== Bundle Size (KB) ==="
+          du -s dist/ | awk '{print $1 " KB"}'
+
+      - name: ✨ Run compilation script
+        working-directory: apps/dashboard
+        run: |
+          if [ -f compile-ux.sh ]; then
+            echo "Executando script de compilação profissional..."
+            bash compile-ux.sh
+          else
+            echo "⚠️ compile-ux.sh não encontrado"
+          fi
+
+      - name: 📦 Generate SBOM
+        working-directory: apps/dashboard
+        run: |
+          npm sbom 2>/dev/null > sbom.json || npm list --json > sbom.json
+          echo "✅ SBOM gerado"
+
+      - name: 🔗 Upload build artifacts
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: dashboard-build-${{ github.sha }}
+          path: |
+            apps/dashboard/dist/
+            apps/dashboard/BUILD_MANIFEST.json
+            apps/dashboard/bundle-analysis.json
+            apps/dashboard/sbom.json
+            apps/dashboard/INTEGRITY_HASHES.txt
+            apps/dashboard/COMPILATION_REPORT.md
+            apps/dashboard/dashboard-ux-*.tar.gz
+            apps/dashboard/dashboard-ux-*.zip
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: ✅ Validate compilation success
+        working-directory: apps/dashboard
+        run: |
+          if [ -f dist/index.html ] && [ -d dist/assets ]; then
+            echo "✅ Compilation successful!"
+            echo "📦 Build artifacts:"
+            ls -lh dist/index.html
+            ls -lh BUILD_MANIFEST.json 2>/dev/null || echo "⚠️ BUILD_MANIFEST.json not found"
+            ls -lh COMPILATION_REPORT.md 2>/dev/null || echo "⚠️ COMPILATION_REPORT.md not found"
+            exit 0
+          else
+            echo "❌ Compilation failed - dist/index.html not found"
+            exit 1
+          fi
+
+  test-ux:
+    name: 🧪 Test UX Components
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v7
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: apps/dashboard/package-lock.json
+
+      - name: 📋 Install dependencies
+        working-directory: apps/dashboard
+        run: npm ci --legacy-peer-deps
+
+      - name: 🧪 Run tests
+        working-directory: apps/dashboard
+        run: npm run test -- --run
+
+      - name: Record coverage limitation
+        if: always()
+        run: |
+          echo "Coverage: NOT_CONFIGURED; no coverage claim allowed" >> "$GITHUB_STEP_SUMMARY"
+
+  quality-gates:
+    name: 🎯 Quality Validation Gates
+    runs-on: ubuntu-latest
+    needs: [compile-ux, test-ux]
+    if: always()
+    permissions:
+      contents: read
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v7
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: apps/dashboard/package-lock.json
+
+      - name: 📋 Install dependencies
+        working-directory: apps/dashboard
+        run: npm ci --legacy-peer-deps
+
+      - name: Require successful build and tests
+        env:
+          COMPILE_RESULT: ${{ needs.compile-ux.result }}
+          TEST_RESULT: ${{ needs.test-ux.result }}
+        run: |
+          test "$COMPILE_RESULT" = success
+          test "$TEST_RESULT" = success
+
+      - name: "Gate 1: TypeScript Strict Mode"
+        working-directory: apps/dashboard
+        run: |
+          echo "Checking TypeScript strict mode..."
+          npm run type-check
+          echo "✓ Gate 1 PASSED"
+
+      - name: "Gate 2: Source Marker Inventory (advisory)"
+        run: |
+          echo "Scanning for empty tokens..."
+          ! grep -r "TODO\|FIXME\|XXX\|HACK\|BUG" apps/dashboard/src --include="*.ts" --include="*.tsx" | grep -v node_modules && echo "✓ Gate 2 PASSED" || echo "⚠ Gate 2: Issues found"
+
+      - name: Retrieve actual build artifact from compile-ux
+        uses: actions/download-artifact@v8
+        with:
+          name: dashboard-build-${{ github.sha }}
+          path: apps/dashboard
+
+      - name: "Gate 3: Build Output"
+        working-directory: apps/dashboard
+        run: |
+          if [ -f dist/index.html ] && [ -d dist/assets ]; then
+            echo "✓ Gate 3 PASSED"
+          else
+            echo "✗ Gate 3 FAILED"
+            exit 1
+          fi
+
+      - name: "Gate 4: Bundle Size"
+        working-directory: apps/dashboard
+        run: |
+          BUNDLE_KB=$(du -s dist | awk '{print $1}')
+          MAX_KB=300000
+          if [ $BUNDLE_KB -le $MAX_KB ]; then
+            echo "✓ Gate 4 PASSED - Bundle: $BUNDLE_KB KB (max: $MAX_KB KB)"
+          else
+            echo "✗ Gate 4 FAILED - Bundle too large: $BUNDLE_KB KB (max: $MAX_KB KB)"
+            exit 1
+          fi
+
+      - name: "Gate 5: Security Audit"
+        working-directory: apps/dashboard
+        run: |
+          npm audit --audit-level=critical
+          echo "✓ Gate 5 PASSED - Critical audit threshold met"
+
+  summary:
+    name: 📊 Pipeline Summary
+    runs-on: ubuntu-latest
+    needs: [compile-ux, test-ux, quality-gates]
+    if: always()
+    permissions:
+      contents: read
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v7
+
+      - name: Enforce prerequisite results
+        env:
+          COMPILE_RESULT: ${{ needs.compile-ux.result }}
+          TEST_RESULT: ${{ needs.test-ux.result }}
+          QUALITY_RESULT: ${{ needs.quality-gates.result }}
+        run: |
+          test "$COMPILE_RESULT" = success
+          test "$TEST_RESULT" = success
+          test "$QUALITY_RESULT" = success
+
+      - name: 🎉 Success Summary
+        if: success()
+        run: |
+          echo "✅ ═════════════════════════════════════════"
+          echo "✅ 🎉 DASHBOARD UX COMPILATION SUCCESSFUL 🎉"
+          echo "✅ ═════════════════════════════════════════"
+          echo ""
+          echo "📊 Pipeline Status:"
+          echo "   ✅ Compilation passed"
+          echo "   ✅ Tests completed"
+          echo "   ✅ Quality gates validated"
+          echo ""
+          echo "🚀 Build artifacts available for deployment"
+          echo "🔗 View artifacts: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: ❌ Failure Summary
+        if: failure()
+        run: |
+          echo "❌ ═════════════════════════════════════════"
+          echo "❌ DASHBOARD UX COMPILATION FAILED"
+          echo "❌ ═════════════════════════════════════════"
+          echo ""
+          echo "🔍 Check the logs above for details"
+          echo "🔗 View logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          exit 1

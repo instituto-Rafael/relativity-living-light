@@ -1,0 +1,45 @@
+{
+  "schema": "rll.ws01.independent_crosscheck_receipt.v1",
+  "date": "2026-11-30",
+  "source": {
+    "candidate": "b3d0677191d2bf11b6aea133395476af5cfab99f",
+    "protocol_commit": "db8e5806e546edc09728cbb1ffda70df2a6a3500",
+    "v1_blob": "517be9c3a6baba3431e37313bfa59218761e0050",
+    "v2_source_blob": "bac1122eb1a0bbc48a041948482d1b8b69263035",
+    "v2_test_blob": "c4a8fb2e5865f0de0b8d055adaf92e8efba3b7e7"
+  },
+  "execution": {
+    "kind": "INDEPENDENT_HOSTED_JS_NUMERICAL_REIMPLEMENTATION",
+    "committed_python_executed": false,
+    "rows": 33,
+    "all_panels": 4096,
+    "v1_failed": [
+      [
+        "LCDM",
+        1100
+      ],
+      [
+        "RLL_NULL",
+        1100
+      ],
+      [
+        "RLL_PROBE",
+        1100
+      ]
+    ],
+    "v2_failed": [],
+    "max_relative_uniform": 0.00001530850273969348,
+    "max_relative_dyadic": 3.0556989606869015e-12,
+    "rtol": 0.000001,
+    "atol_mpc": 0.001,
+    "state": "PASS_SCOPED_INDEPENDENT_NUMERICAL_CHECK"
+  },
+  "replay": "Use pinned v1 models/grid and dyadic v2 protocol; evaluate independent composite Simpson in z and log1p z plus trapezoid; compare with exact inherited tolerance. Run committed Python tests separately.",
+  "limits": {
+    "python_ci": "PENDING",
+    "v1_governance_gate": "RETAINED",
+    "scientific_claim": false,
+    "claim_allowed": false
+  },
+  "rollback": "Append correction; preserve predecessor contract and negative evidence."
+}
