@@ -1,0 +1,50 @@
+{
+  "schema": "rll.archaeophotonic_sources.v1",
+  "claim_allowed": false,
+  "download_status": "NOT_DOWNLOADED",
+  "sources": [
+    {
+      "id": "ulfberht_berlin",
+      "kind": "PHOTOGRAPH",
+      "author": "Anagoria",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:1000_Sword_ULFBERTH_anagoria.JPG",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/b/b5/1000_Sword_ULFBERTH_anagoria.JPG",
+      "expected_dimensions": [
+        4422,
+        832
+      ],
+      "provider_sha1": "7e806f29569b707a1a053d4f3d4be0f6eab5eb26",
+      "sha256": null
+    },
+    {
+      "id": "saebo_illustration",
+      "kind": "HISTORICAL_ILLUSTRATION_NOT_PHOTOGRAPH",
+      "author": "George Stephens (1884); scan BabelStone",
+      "license": "Public Domain Mark 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Thurmuth_Rune_Sword_Inscription.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Thurmuth_Rune_Sword_Inscription.jpg",
+      "expected_dimensions": [
+        721,
+        310
+      ],
+      "sha256": null
+    },
+    {
+      "id": "langeid_oslo",
+      "kind": "PHOTOGRAPH",
+      "author": "Wolfmann",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Cultural_History_(historisk)_Museum_Oslo._VIKINGR_Norwegian_Viking-Age_Exhibition_16_Ornate_sword_from_Langeid,_Aust-Agder_(Langeidsverdet)_Inlays_of_gold,_silver,_copper_on_hilt,_Christian_crosses,_pagan_grave,_early_11th_c._4797.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Cultural_History_%28historisk%29_Museum_Oslo._VIKINGR_Norwegian_Viking-Age_Exhibition_16_Ornate_sword_from_Langeid%2C_Aust-Agder_%28Langeidsverdet%29_Inlays_of_gold%2C_silver%2C_copper_on_hilt%2C_Christian_crosses%2C_pagan_grave%2C_early_11th_c._4797.jpg",
+      "expected_dimensions": [
+        3106,
+        4660
+      ],
+      "sha256": null
+    }
+  ]
+}
