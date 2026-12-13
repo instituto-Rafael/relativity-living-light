@@ -1,0 +1,469 @@
+{
+  "schema": "rll.pcl.integration_map.v1",
+  "status": "INTEGRATION_CANDIDATE",
+  "claim_allowed": false,
+  "publication_effect": "CODE_AND_PUBLIC_RESEARCH_METADATA_ONLY",
+  "base_lab": "8865145594d61cd0766c706ddbd90bff2d259f87",
+  "source_package_sha256": "f11e7b350f2559a06b8ef200e37f1fc8639f8ab235c55c9b0cc00b89b7bb36e3",
+  "source_package_local_verification": {
+    "scope": "PCL only",
+    "unit_tests": 195,
+    "manifest_entries": 51,
+    "mutation_campaigns": {
+      "v2": 17,
+      "v3": 9,
+      "v4": 12
+    },
+    "reference_cases_v2": 55,
+    "reference_cases_v4": 48,
+    "remote_ci": "NOT_RUN_AT_PACKAGE_CREATION",
+    "academic_replication": "TOKEN_VAZIO"
+  },
+  "promotion_route": [
+    "work",
+    "rll/lab",
+    "rll/integration",
+    "rll/release",
+    "main"
+  ],
+  "files": [
+    {
+      "version": "V1",
+      "path": "src/rll_photonic/causal_column.py",
+      "git_blob_sha1": "647f01369867a96d35adb912201f6e7fce23faae",
+      "role": "SOURCE",
+      "scope": "Transport, cold slabs, point lens, static redshift, solar wind"
+    },
+    {
+      "version": "V1",
+      "path": "tests/test_causal_column.py",
+      "git_blob_sha1": "754a4722104c9ef28a44308e32f3bfda4a372930",
+      "role": "TEST",
+      "expected_unit_tests": 32
+    },
+    {
+      "version": "V2",
+      "path": "src/rll_photonic/causal_chain_v2.py",
+      "git_blob_sha1": "7fc16a2b79259d12d608b9605ec1de1676f95e7a",
+      "role": "SOURCE",
+      "scope": "Composed transfer, plasma lens, Schwarzschild scattering, MHD shock, covariance"
+    },
+    {
+      "version": "V2",
+      "path": "tests/test_causal_chain_v2.py",
+      "git_blob_sha1": "f271d20101f60f1d643500bada0b8b360b742296",
+      "role": "TEST",
+      "expected_unit_tests": 63
+    },
+    {
+      "version": "V2",
+      "path": "src/rll_photonic/background_bridge_v2.py",
+      "git_blob_sha1": "6db3f6f02fb4eea5db5f2cb05ff9738293bf9949",
+      "role": "SOURCE",
+      "scope": "LCDM/wCDM/CPL/RLL background; opacity separate from BAO"
+    },
+    {
+      "version": "V2",
+      "path": "tests/test_background_bridge_v2.py",
+      "git_blob_sha1": "2eb77e50253b35da07c42b5c1bef83a8dceee909",
+      "role": "TEST",
+      "expected_unit_tests": 14
+    },
+    {
+      "version": "V3",
+      "path": "src/rll_photonic/spectral_windows_v3.py",
+      "git_blob_sha1": "2645c23f44d75d87d1d3ffa8451fe1168d2a034c",
+      "role": "SOURCE",
+      "scope": "Spectral windows, tides, orbit, modal response"
+    },
+    {
+      "version": "V3",
+      "path": "tests/test_spectral_windows_v3.py",
+      "git_blob_sha1": "e3e7351e5cfd2ee84b2d7f9eeba6f1307938f06a",
+      "role": "TEST",
+      "expected_unit_tests": 35
+    },
+    {
+      "version": "V4",
+      "path": "src/rll_photonic/dynamic_windows_v4.py",
+      "git_blob_sha1": "fa22af7080edf1c7f7dd3a303c82777bcb5084f5",
+      "role": "SOURCE",
+      "scope": "Prescribed time-dependent transfer, stable antiderivative, Newtonian N-body"
+    },
+    {
+      "version": "V4",
+      "path": "tests/test_dynamic_windows_v4.py",
+      "git_blob_sha1": "55f3fc49a8d3f08e1065ab242b0d03480fbd913a",
+      "role": "TEST",
+      "expected_unit_tests": 51
+    }
+  ],
+  "predecessor_refs": [
+    {
+      "id": "PHOTONIC_ARCH",
+      "path": "docs/architecture/RLL_PHOTONIC_MATRIX_LOGISTICS.md",
+      "relation": "DERIVES_FROM"
+    },
+    {
+      "id": "PLASMA_GRAVITY",
+      "path": "docs/RLL_PHOTONIC_LOGISTIC_PLASMA_GRAVITY_NOTE.md",
+      "relation": "REFERENCES"
+    },
+    {
+      "id": "REVERBERATION",
+      "path": "docs/strong_gravity/GRAVITATIONAL_REVERBERATION_RESPONSE.md",
+      "relation": "REFERENCES"
+    },
+    {
+      "id": "ORBIT",
+      "path": "docs/science/ORBITAL_STATE_VECTOR_V2_REPORT.md",
+      "relation": "REFERENCES"
+    },
+    {
+      "id": "MANIFOLD",
+      "path": "data/navigation/rll_manifold_index_scaffolding_v1.yml",
+      "relation": "ROUTES_TO"
+    }
+  ],
+  "pending": [
+    {
+      "id": "P01",
+      "priority": "P0",
+      "scope": "Acoplamento covariante RLL: ação, Tμν e Qμ",
+      "state": "TOKEN_VAZIO_MECANISMO",
+      "parent_gates": [
+        "G06",
+        "G11",
+        "S11"
+      ],
+      "acceptance": "Derivar conservação total e limite GR; demonstrar estabilidade sem ganho arbitrário.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P02",
+      "priority": "P0",
+      "scope": "Perturbações RLL, crescimento, CMB e r_d",
+      "state": "NAO_EXECUTADO",
+      "parent_gates": [
+        "G10",
+        "G11",
+        "G15"
+      ],
+      "acceptance": "Fechar equações de perturbação e validar contra CLASS/CAMB e dados.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P03",
+      "priority": "P0",
+      "scope": "Ajuste cosmológico comparável e likelihood oficial",
+      "state": "NAO_EXECUTADO",
+      "parent_gates": [
+        "G10",
+        "G12",
+        "G15",
+        "S12"
+      ],
+      "acceptance": "Mesmos dados/covariâncias/priores para ΛCDM, wCDM, CPL, RLL; ablação e holdout.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P04",
+      "priority": "P0",
+      "scope": "Calibração, seleção e covariância observacional",
+      "state": "TOKEN_VAZIO_DADOS",
+      "parent_gates": [
+        "G12",
+        "S02",
+        "S12"
+      ],
+      "acceptance": "Covariâncias e resposta oficiais; propagação de incerteza e cobertura.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P05",
+      "priority": "P0",
+      "scope": "Acoplamento de strain a energia de cascata",
+      "state": "TOKEN_VAZIO_ACOPLAMENTO",
+      "parent_gates": [
+        "G06",
+        "S06",
+        "S11"
+      ],
+      "acceptance": "Modelo físico dimensionado, balanço de energia e falsificador independente; sem ganho universal.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P06",
+      "priority": "P0",
+      "scope": "Validação independente e CI de produtor",
+      "state": "NAO_EXECUTADO",
+      "parent_gates": [
+        "G14",
+        "S12"
+      ],
+      "acceptance": "Autorização de integração, CI no commit exato, revisão e reprodução independente.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P07",
+      "priority": "P1",
+      "scope": "História da fonte e época absoluta",
+      "state": "TOKEN_VAZIO_SOURCE_HISTORY",
+      "parent_gates": [
+        "G01",
+        "S01"
+      ],
+      "acceptance": "Curvas de luz e relógios calibrados, reconstrução de fonte versus meio.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P08",
+      "priority": "P1",
+      "scope": "Geometria e meio que evoluem autoconsistentemente",
+      "state": "PARCIAL_MODELO_PRESCRITO",
+      "parent_gates": [
+        "G02",
+        "G04",
+        "S03",
+        "S10"
+      ],
+      "acceptance": "Resolver trajetórias e estados simultâneos; comparar refinamento temporal e benchmark GRRT.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P09",
+      "priority": "P1",
+      "scope": "Transferência polarizada completa",
+      "state": "NAO_IMPLEMENTADO",
+      "parent_gates": [
+        "G02"
+      ],
+      "acceptance": "Dicromismo, conversão Faraday, espalhamento, emissão móvel e benchmark ipole/RAPTOR.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P10",
+      "priority": "P1",
+      "scope": "Integração espectral contínua e resposta instrumental",
+      "state": "PARCIAL_CELULAS",
+      "parent_gates": [
+        "G12",
+        "S01",
+        "S02"
+      ],
+      "acceptance": "Convolução com resposta calibrada, resolução adaptativa, controle de aliasing e covariância.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P11",
+      "priority": "P1",
+      "scope": "Lentes em cáusticas, múltiplas imagens e óptica ondulatória",
+      "state": "FORA_DO_DOMINIO",
+      "parent_gates": [
+        "G03"
+      ],
+      "acceptance": "Comparação de mapas de lente gerais e interferência, limites geométricos.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P12",
+      "priority": "P1",
+      "scope": "Kerr, captura e plasma magnetizado relativístico",
+      "state": "NAO_IMPLEMENTADO",
+      "parent_gates": [
+        "G04",
+        "S08"
+      ],
+      "acceptance": "Hamiltoniano em Kerr, modos de propagação, benchmark de raios e horizonte.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P13",
+      "priority": "P1",
+      "scope": "GRMHD, retroação e evolução térmica",
+      "state": "NAO_IMPLEMENTADO",
+      "parent_gates": [
+        "G05",
+        "G06",
+        "S09"
+      ],
+      "acceptance": "Conservação e divergência de B; testes de choque oblíquo, acreção e fechamento térmico.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P14",
+      "priority": "P1",
+      "scope": "Heliosfera dinâmica e choque terminal",
+      "state": "PARCIAL",
+      "parent_gates": [
+        "G07",
+        "G09"
+      ],
+      "acceptance": "Cruzar séries Voyager PLS/MAG/PWS no mesmo tempo e posição; simular heliopausa.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P15",
+      "priority": "P1",
+      "scope": "Potencial elétrico estático Voyager",
+      "state": "TOKEN_VAZIO_FONTE_MEDICAO",
+      "parent_gates": [
+        "G09"
+      ],
+      "acceptance": "Localizar medição primária, unidade, época e incerteza; separar ondas elétricas de potencial.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P16",
+      "priority": "P1",
+      "scope": "Hidrogênio e Lyman-alfa",
+      "state": "TOKEN_VAZIO_SECOES_E_DADOS",
+      "parent_gates": [
+        "G08"
+      ],
+      "acceptance": "Seções de troca de carga por espécie e velocidade, transferência ressonante e New Horizons.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P17",
+      "priority": "P1",
+      "scope": "N-corpos, efemérides e colisões reais",
+      "state": "PARCIAL_NEWTONIANO",
+      "parent_gates": [
+        "S04",
+        "S05",
+        "S06",
+        "S09"
+      ],
+      "acceptance": "JPL/Horizons, integrador adaptativo e contato, hidrodinâmica, conservação e erro de fase.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P18",
+      "priority": "P1",
+      "scope": "Coda sísmica lunar e impactos calibrados",
+      "state": "TOKEN_VAZIO_DADOS",
+      "parent_gates": [
+        "S06",
+        "S07"
+      ],
+      "acceptance": "Apollo: formas de onda, resposta do instrumento, velocidades, espalhamento e atenuação.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P19",
+      "priority": "P1",
+      "scope": "Fusões estelares, galácticas e remanescentes",
+      "state": "TOKEN_VAZIO_SIMULACAO",
+      "parent_gates": [
+        "S06",
+        "S08",
+        "S09"
+      ],
+      "acceptance": "Modelo hidro/NR com partição energética e dados independentes; distinguir colisão de fusão.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P20",
+      "priority": "P1",
+      "scope": "Modos quase normais, ringdown e memória",
+      "state": "TOKEN_VAZIO_QNM_NR",
+      "parent_gates": [
+        "S08",
+        "S11"
+      ],
+      "acceptance": "Espectros Kerr ligados a massa/spin e confrontados com simulação/strain calibrado.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P21",
+      "priority": "P1",
+      "scope": "Tempo próprio e curvatura em métrica dinâmica",
+      "state": "PARCIAL_CAMPO_FRACO",
+      "parent_gates": [
+        "S04",
+        "S10"
+      ],
+      "acceptance": "Integrar métrica e linha de universo; comparação relativística forte e invariantes.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P22",
+      "priority": "P1",
+      "scope": "Proveniência original dos JSONs",
+      "state": "PARCIAL_METADATA",
+      "parent_gates": [
+        "G13",
+        "S13"
+      ],
+      "acceptance": "Recuperar IDs, role, timestamp, hash, parent e fonte; não atribuir autoria por ocorrência.",
+      "claim_allowed": false
+    },
+    {
+      "id": "P23",
+      "priority": "P1",
+      "scope": "Cobertura numérica, domínios extremos e erro do modelo",
+      "state": "PARCIAL_NUMERICO",
+      "parent_gates": [
+        "G16",
+        "S01",
+        "S03",
+        "S05",
+        "S07"
+      ],
+      "acceptance": "Fuzz, escalas extremas, erro de discretização e validação externa; preservar falhas.",
+      "claim_allowed": false
+    }
+  ],
+  "dependencies": {
+    "P03": [
+      "P02",
+      "P04"
+    ],
+    "P02": [
+      "P01"
+    ],
+    "P05": [
+      "P01"
+    ],
+    "P12": [
+      "P08",
+      "P09"
+    ],
+    "P13": [
+      "P01"
+    ],
+    "P20": [
+      "P05"
+    ],
+    "P06": []
+  },
+  "glossary": {
+    "TOKEN_VAZIO": "Required value or evidence unknown; not zero, false or failure.",
+    "NAO_EXECUTADO": "No execution evidence.",
+    "NAO_IMPLEMENTADO": "No implementation in the stated scope.",
+    "PARCIAL": "Only a bounded sub-scope closed.",
+    "FORA_DO_DOMINIO": "Outside assumptions; reject rather than extrapolate.",
+    "PASS_SCOPED": "Test passed only in stated domain.",
+    "MERGED": "Provider confirms merge, not scientific validation.",
+    "READBACK": "Read merged commit and verify expected bytes/checks.",
+    "RLL_PCL": "Photonic Causal Logistics, prescribed source-to-observer operators.",
+    "DM": "Dispersion measure, pc cm^-3.",
+    "RM": "Rotation measure, rad m^-2.",
+    "GRMHD": "General relativistic magnetohydrodynamics.",
+    "QNM": "Quasinormal modes.",
+    "BAO": "Baryon acoustic oscillations.",
+    "CTQ": "Critical to quality.",
+    "DMAIC": "Define, Measure, Analyze, Improve, Control."
+  },
+  "acceptance": {
+    "file_hashes": "Git blob SHA1 of exact source/test bytes, not package SHA256",
+    "required_checks": [
+      "Branch maturity gate V2",
+      "Evolutionary semantic branch maturity gate",
+      "test"
+    ],
+    "rollback": "Revert reviewed additive commit/PR; never force-push or delete predecessor.",
+    "gate": "No scientific promotion; all 23 gap states preserved."
+  }
+}

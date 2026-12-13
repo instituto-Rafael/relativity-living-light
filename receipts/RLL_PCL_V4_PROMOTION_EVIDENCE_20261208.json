@@ -1,0 +1,118 @@
+{
+  "schema": "rll.pcl.promotion_evidence.v1",
+  "scope": "PCL V4 computational custody and prior provider CI only",
+  "claim_allowed": false,
+  "publication_effect": "NONE",
+  "predecessor": "data/contracts/rll_pcl_integration_map.v1.json",
+  "source_package_sha256": "f11e7b350f2559a06b8ef200e37f1fc8639f8ab235c55c9b0cc00b89b7bb36e3",
+  "prior_merges": [
+    {
+      "pr": 1278,
+      "head": "161e4d807b7f55ec5125864e134f5d5840f2ae42",
+      "merge": "dc9f0626a334027fe8d9b0a26e20f720cd484421",
+      "target": "rll/lab",
+      "checks": {
+        "success": 18,
+        "skipped": 1
+      },
+      "python_test_run": 48174838020,
+      "required_checks": "3/3 success",
+      "readback_blobs": "13/13"
+    },
+    {
+      "pr": 1279,
+      "head": "dc9f0626a334027fe8d9b0a26e20f720cd484421",
+      "merge": "e26879f60678bca314afca19938f3f0a04441593",
+      "target": "rll/integration",
+      "checks": {
+        "success": 16,
+        "skipped": 1
+      },
+      "required_checks": "2/2 success",
+      "readback_blobs": "13/13"
+    }
+  ],
+  "expected_blobs": [
+    {
+      "path": "src/rll_photonic/causal_column.py",
+      "git_blob_sha1": "647f01369867a96d35adb912201f6e7fce23faae"
+    },
+    {
+      "path": "tests/test_causal_column.py",
+      "git_blob_sha1": "754a4722104c9ef28a44308e32f3bfda4a372930"
+    },
+    {
+      "path": "src/rll_photonic/causal_chain_v2.py",
+      "git_blob_sha1": "7fc16a2b79259d12d608b9605ec1de1676f95e7a"
+    },
+    {
+      "path": "tests/test_causal_chain_v2.py",
+      "git_blob_sha1": "f271d20101f60f1d643500bada0b8b360b742296"
+    },
+    {
+      "path": "src/rll_photonic/background_bridge_v2.py",
+      "git_blob_sha1": "6db3f6f02fb4eea5db5f2cb05ff9738293bf9949"
+    },
+    {
+      "path": "tests/test_background_bridge_v2.py",
+      "git_blob_sha1": "2eb77e50253b35da07c42b5c1bef83a8dceee909"
+    },
+    {
+      "path": "src/rll_photonic/spectral_windows_v3.py",
+      "git_blob_sha1": "2645c23f44d75d87d1d3ffa8451fe1168d2a034c"
+    },
+    {
+      "path": "tests/test_spectral_windows_v3.py",
+      "git_blob_sha1": "e3e7351e5cfd2ee84b2d7f9eeba6f1307938f06a"
+    },
+    {
+      "path": "src/rll_photonic/dynamic_windows_v4.py",
+      "git_blob_sha1": "fa22af7080edf1c7f7dd3a303c82777bcb5084f5"
+    },
+    {
+      "path": "tests/test_dynamic_windows_v4.py",
+      "git_blob_sha1": "55f3fc49a8d3f08e1065ab242b0d03480fbd913a"
+    },
+    {
+      "path": "data/contracts/rll_pcl_integration_map.v1.json",
+      "git_blob_sha1": "7807d0fd017ae5bce7b70f632b91df5162e9b2c6"
+    },
+    {
+      "path": "docs/research/RLL_PCL_INTEGRATION_MAP_V1.md",
+      "git_blob_sha1": "92e1a023d9b240759c245e71a64f37a3d5666724"
+    },
+    {
+      "path": "tests/test_rll_pcl_integration_map.py",
+      "git_blob_sha1": "3eca180dcb6310ff6774a374b949cba63e0b10e3"
+    }
+  ],
+  "release_predecessor": {
+    "pr": 1280,
+    "base": "6524e9100005e7eaa87efb15c3a10d8b1b94ecaf",
+    "head": "e26879f60678bca314afca19938f3f0a04441593",
+    "status": "BLOCKED",
+    "failed_gates": [
+      {
+        "run": 48183385763,
+        "job": 147891977520,
+        "residual": "RELEASE_REQUIRES_EVIDENCE_OR_EXPLICIT_GAP",
+        "artifact": 16227836839
+      },
+      {
+        "run": 48183385708,
+        "job": 147891978328,
+        "residual": "EVIDENCE_OR_EXPLICIT_GAP_REQUIRED",
+        "score": 80,
+        "threshold": 80
+      }
+    ],
+    "fix": "Append actual prior CI and readback evidence; do not change gates or source modules."
+  },
+  "scientific_gaps": {
+    "count": 23,
+    "status": "TOKEN_VAZIO_SCIENTIFIC_VALIDATION",
+    "source": "data/contracts/rll_pcl_integration_map.v1.json"
+  },
+  "next_step": "Promote this evidence through work/lab/integration; rerun PR 1280 checks on exact new head, merge only after approval, verify all 14 paths. Final main promotion requires independent history reconciliation; do not merge unrelated changes.",
+  "rollback": "Reviewed revert of receipt only if incorrect; retain original failure records."
+}
