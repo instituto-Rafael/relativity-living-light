@@ -11,7 +11,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from rx.parameter_stability import layered_energy, stability_snapshot
+from tools.parameter_stability import layered_energy, stability_snapshot
 
 POLICY = dict(initial_step=.001, max_levels=12, derivative_tol=.001,
               rank_rtol=1e-7, rank_atol=1e-9)
