@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from rx.parameter_stability import layered_energy, stability_snapshot, delta_p_diagnostic
+from tools.parameter_stability import layered_energy, stability_snapshot, delta_p_diagnostic
 
 
 def test_overlays():
