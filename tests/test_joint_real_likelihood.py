@@ -164,3 +164,38 @@ def test_committed_joint_real_json_exposes_dataset_type_claim_boundary_and_fnext
     assert payload["fnext"]["score"] is None
     assert payload["fnext"]["claim_allowed"] is False
     assert not any("synthetic" in value or "fixtures" in value for value in payload["datasets"].values())
+
+
+@pytest.mark.parametrize('zt,wt,z', [(0.474857,1e-4,0.474957),(1.4,0.01,1100.0),(0.1,1e-6,2.33),(8.0,0.05,2.33)])
+def test_rll_distance_resolves_logistic_transition(zt, wt, z):
+    import math
+    from scipy.integrate import quad
+    from scipy.special import expit
+
+    h0, om, os0 = 70.0, 0.184376, 0.090051
+    ol = 1.0 - om - os0 - joint.ORAD
+    params = (h0, om, ol, os0, zt, wt)
+
+    def reference_integrand(zz):
+        t = 1.0 + zz
+        q = expit((zz - zt) / wt)
+        e2 = om*t**3 + joint.ORAD*t**4 + ol + os0*(1.0+q*(t**3-1.0))
+        return joint.C_KMS / (h0 * math.sqrt(e2))
+
+    points = sorted({v for v in (zt-24*wt, zt-6*wt, zt, zt+6*wt, zt+24*wt) if 0.0 < v < z})
+    expected = quad(reference_integrand, 0.0, z, points=points or None, epsrel=2e-12, epsabs=1e-10, limit=400)[0]
+    cache = {}
+    actual = joint.comoving_distance_mpc(z, joint.e2_rll, params, cache=cache)
+    assert actual == pytest.approx(expected, rel=1e-8)
+    assert joint.comoving_distance_mpc(z, joint.e2_rll, params, cache=cache).hex() == actual.hex()
+    assert len(cache) == 1
+
+
+@pytest.mark.parametrize('model,params', [('e2_lcdm',(70.,.3,.7-joint.ORAD)),('e2_wcdm',(70.,.3,.7-joint.ORAD,-.9)),('e2_cpl',(70.,.3,.7-joint.ORAD,-.8,-.4))])
+def test_non_rll_quadrature_unchanged(model, params):
+    from scipy.integrate import quad
+
+    fn = getattr(joint, model)
+    for z in (0., .295, 2.33, 1100.):
+        expected = quad(lambda zz: joint.C_KMS / float(joint.hz_from_e2(zz,fn,params)), 0., z, epsrel=1e-5, limit=200)[0]
+        assert joint.comoving_distance_mpc(z,fn,params).hex() == expected.hex()
