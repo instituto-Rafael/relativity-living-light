@@ -30,9 +30,12 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from data.pipelines.structure_d import joint_real_likelihood as joint  # noqa: E402
+from data.pipelines.structure_d import joint_real_likelihood_flat as flat  # noqa: E402
 
 MATRIX = ROOT / "data/inputs/cosmology_joint/h0_rd_ablation_matrix.json"
 SCHEMA = "rll.h0_rd_ablation_execution.v2"
+FLAT_SCHEMA = "rll.h0_rd_ablation_flat_execution.v1"
+FLAT_STATE = "VERIFIED_INTERNAL_H0_RD_FLAT_SENSITIVITY"
 CONVERGED_OBJECTIVE_GAP_MAX = 5.0e-2
 
 CANONICAL_STARTS: dict[str, np.ndarray] = {
@@ -86,6 +89,8 @@ def load_matrix(path: Path = MATRIX) -> dict[str, Any]:
     if len(set(ids)) != 6:
         raise ValueError("H0/r_d run ids must be unique")
     for row in runs:
+        if "_flat_closure" in row:
+            raise ValueError("flat closure is an explicit execution option, not a matrix override")
         parse_h0_bounds(row["H0_bounds"])
         if row["rd_policy"] not in {"fixed_for_all", "derived_for_all"}:
             raise ValueError(f"unsupported rd policy: {row['rd_policy']}")
@@ -143,8 +148,17 @@ def policy_role(spec: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _flat_mode(spec: dict[str, Any]) -> bool:
+    return spec.get("_flat_closure") is True
+
+
+def parameter_names(model: str, spec: dict[str, Any]) -> tuple[str, ...]:
+    return flat.FLAT_MODEL_PARAM_NAMES[model] if _flat_mode(spec) else joint.MODEL_PARAM_NAMES[model]
+
+
 def model_bounds(model: str, spec: dict[str, Any]) -> list[tuple[float, float]]:
-    bounds = [tuple(map(float, pair)) for pair in joint.MODEL_BOUNDS[model]]
+    source = flat.FLAT_MODEL_BOUNDS if _flat_mode(spec) else joint.MODEL_BOUNDS
+    bounds = [tuple(map(float, pair)) for pair in source[model]]
     bounds[0] = parse_h0_bounds(spec["H0_bounds"])
     return bounds
 
@@ -155,7 +169,8 @@ def objective(
     inputs: dict[str, Any],
     spec: dict[str, Any],
 ) -> tuple[float, dict[str, float]]:
-    components = joint.evaluate_components(model, np.asarray(vector, dtype=float), inputs)
+    evaluator = flat.evaluate_components if _flat_mode(spec) else joint.evaluate_components
+    components = evaluator(model, np.asarray(vector, dtype=float), inputs)
     data_total = float(components["total"])
     if not math.isfinite(data_total):
         return math.inf, {**components, "H0_conditioning": math.inf, "objective_total": math.inf}
@@ -170,6 +185,8 @@ def objective(
 def starts_for(model: str, spec: dict[str, Any]) -> list[np.ndarray]:
     bounds = model_bounds(model, spec)
     primary = CANONICAL_STARTS[model].copy()
+    if _flat_mode(spec):
+        primary = np.delete(primary, joint.MODEL_PARAM_NAMES[model].index("OL"))
     candidates: list[np.ndarray] = []
     h0_values = [float(spec["H0_prior_mean"])] if spec.get("H0_prior_mean") is not None else [68.0]
     h0_values += [55.0, 67.4, 73.04, 82.0]
@@ -271,14 +288,15 @@ def fit_model(
         raise RuntimeError(f"{spec['run_id']} {model}: {exc}") from exc
 
     vector = np.asarray(best["vector"], dtype=float)
-    runtime = joint._model_runtime(model, vector)
+    expanded = flat.expand_flat_vector(model, vector) if _flat_mode(spec) else vector
+    runtime = joint._model_runtime(model, expanded)
     ob_h2 = float(runtime[3])
     rd = (
         float(spec["rd_fixed_value_mpc"])
         if spec["rd_policy"] == "fixed_for_all"
         else float(joint.rd_drag_mpc(vector[0], vector[1], ob_h2))
     )
-    names = joint.MODEL_PARAM_NAMES[model]
+    names = parameter_names(model, spec)
     params = {name: float(value) for name, value in zip(names, vector)}
     boundary_hits = []
     for name, value, (lower, upper) in zip(names, vector, bounds):
@@ -287,7 +305,16 @@ def fit_model(
             boundary_hits.append({"parameter": name, "side": "lower", "bound": lower, "value": float(value)})
         if abs(float(value) - upper) <= 1.0e-5 * scale:
             boundary_hits.append({"parameter": name, "side": "upper", "bound": upper, "value": float(value)})
+    closure_receipt = {}
+    if _flat_mode(spec):
+        e0 = flat.e0_squared(model, vector)
+        if not math.isfinite(e0) or abs(e0 - 1.0) > 1.0e-12:
+            raise RuntimeError(f"{model}: flat closure failed at selected fit")
+        closure_receipt = {"e0_squared": e0,
+                           "H_at_zero": float(vector[0]) * math.sqrt(e0),
+                           "derived_Omega_Lambda": flat.derived_omega_lambda(model, vector)}
     return {
+        **closure_receipt,
         "model": model,
         "parameters": params,
         "rd_mpc": rd,
@@ -318,6 +345,8 @@ def run_cell(
     ftol: float,
 ) -> dict[str, Any]:
     role = policy_role(spec)
+    if _flat_mode(spec):
+        role = {**role, "information_criteria_authoritative": False}
     with rd_policy_context(spec["rd_policy"], spec.get("rd_fixed_value_mpc")):
         models = {
             model: fit_model(model, inputs, spec, maxiter=maxiter, ftol=ftol)
@@ -357,7 +386,7 @@ def write_csvs(output_dir: Path, cells: list[dict[str, Any]], nobs: int) -> list
         rows: list[dict[str, Any]] = []
         for model in joint.MODEL_ORDER:
             result = cell["models"][model]
-            k = len(joint.MODEL_PARAM_NAMES[model])
+            k = len(result["parameters"])
             chi2 = result["objective_total"]
             aic = chi2 + 2.0 * k
             aicc = aic + 2.0 * k * (k + 1) / (nobs - k - 1)
@@ -397,11 +426,27 @@ def write_csvs(output_dir: Path, cells: list[dict[str, Any]], nobs: int) -> list
     return paths
 
 
-def build(output: Path, output_dir: Path, *, maxiter: int = 180, ftol: float = 1.0e-9) -> dict[str, Any]:
+def _check_flat_output(output: Path, output_dir: Path) -> None:
+    # Keep successor outputs away from every historical destination.
+    root = ROOT.resolve()
+    successor = root / "artifacts" / "science" / "h0" / "flat_successor"
+    if (not output.resolve().is_relative_to(successor)
+            or not output_dir.resolve().is_relative_to(successor)
+            or output.suffix != ".json"
+            or output.exists() or output_dir.exists()
+            or output.resolve() == output_dir.resolve()):
+        raise ValueError("flat successor requires fresh JSON and CSV destinations under artifacts/science/h0/flat_successor")
+
+
+def build(output: Path, output_dir: Path, *, maxiter: int = 180, ftol: float = 1.0e-9,
+          flat_closure: bool = False) -> dict[str, Any]:
+    if flat_closure:
+        _check_flat_output(output, output_dir)
     matrix = load_matrix()
     inputs = joint.load_joint_inputs()
     began = time.perf_counter()
-    cells = [run_cell(spec, inputs, maxiter=maxiter, ftol=ftol) for spec in matrix["runs"]]
+    specs = [{**spec, "_flat_closure": True} for spec in matrix["runs"]] if flat_closure else matrix["runs"]
+    cells = [run_cell(spec, inputs, maxiter=maxiter, ftol=ftol) for spec in specs]
     nobs = n_data(inputs)
     csv_paths = write_csvs(output_dir, cells, nobs)
     all_finite = all(
@@ -413,7 +458,7 @@ def build(output: Path, output_dir: Path, *, maxiter: int = 180, ftol: float = 1
         for cell in cells for model in joint.MODEL_ORDER
     )
     state = (
-        "VERIFIED_INTERNAL_H0_RD_SENSITIVITY"
+        (FLAT_STATE if flat_closure else "VERIFIED_INTERNAL_H0_RD_SENSITIVITY")
         if all_finite and all_converged
         else "TOKEN_VAZIO_OPTIMIZATION_CONVERGENCE"
     )
@@ -424,7 +469,7 @@ def build(output: Path, output_dir: Path, *, maxiter: int = 180, ftol: float = 1
     if not all_converged:
         successors.insert(0, "TOKEN_VAZIO_H0_RD_OPTIMIZATION_CONVERGENCE")
     payload = {
-        "schema": SCHEMA,
+        "schema": FLAT_SCHEMA if flat_closure else SCHEMA,
         "state": state,
         "claim_allowed": False,
         "publication_ready": False,
@@ -459,6 +504,14 @@ def build(output: Path, output_dir: Path, *, maxiter: int = 180, ftol: float = 1
             "Replace the calibrated r_d approximation with a pinned CLASS/CAMB recombination calculation before formal H0/r_d inference."
         ],
     }
+    if flat_closure:
+        flat_path = ROOT / "data/pipelines/structure_d/joint_real_likelihood_flat.py"
+        payload.update({
+            "closure_mode": "flat_derived_Omega_Lambda",
+            "flat_likelihood_sha256": sha256_file(flat_path),
+            "historical_result_compatibility": "SEPARATE_SCHEMA_NO_OVERWRITE",
+            "scientific_boundary": payload["scientific_boundary"] + " Flat normalization is enforced; inherited growth and compressed-CMB approximations remain sensitivity-only, not full physical closure.",
+        })
     atomic_json(output, payload)
     return payload
 
@@ -469,9 +522,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--maxiter", type=int, default=180)
     parser.add_argument("--ftol", type=float, default=1.0e-9)
+    parser.add_argument("--flat-closure", action="store_true", help="use the additive normalized successor; new output namespace")
     args = parser.parse_args(argv)
     try:
-        payload = build(args.output, args.output_dir, maxiter=args.maxiter, ftol=args.ftol)
+        payload = build(args.output, args.output_dir, maxiter=args.maxiter, ftol=args.ftol, flat_closure=args.flat_closure)
     except Exception as exc:
         print(f"ERROR: {type(exc).__name__}: {exc}")
         return 2
@@ -481,7 +535,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         "all_best_fits_converged": payload["interpretation"]["all_best_fits_converged"],
         "claim_allowed": False,
     }, sort_keys=True))
-    return 0 if payload["state"] == "VERIFIED_INTERNAL_H0_RD_SENSITIVITY" else 3
+    expected_state = FLAT_STATE if args.flat_closure else "VERIFIED_INTERNAL_H0_RD_SENSITIVITY"
+    return 0 if payload["state"] == expected_state else 3
 
 
 if __name__ == "__main__":
