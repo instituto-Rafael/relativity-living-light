@@ -312,6 +312,46 @@ def _environment() -> dict[str, str]:
     }
 
 
+def _validate_g5_binding(manifest: dict[str, Any], expected: dict[str, Any]) -> None:
+    """Compare the complete frozen manifest, allowing only receipt relocation."""
+    if expected.get("state") != "READY_G5_CANONICAL_BACKGROUND_LIKELIHOOD":
+        raise RuntimeError("G5 prerequisite cannot be reconstructed from G4 receipt")
+    if set(manifest) != set(expected):
+        raise RuntimeError("G5 manifest field set mismatch")
+    if not isinstance(manifest.get("g4_receipt_path"), str) or not manifest["g4_receipt_path"]:
+        raise RuntimeError("G5 receipt locator missing")
+    for key in expected:
+        if key == "g4_receipt_path":
+            continue
+        # JSON comparison distinguishes booleans from numeric 0/1.
+        if json.dumps(manifest[key], sort_keys=True, allow_nan=False) != json.dumps(expected[key], sort_keys=True, allow_nan=False):
+            raise RuntimeError(f"G5 manifest mismatch in {key}")
+    if (manifest.get("claim_allowed") is not False
+            or manifest.get("scientific_confirmation") is not False
+            or manifest.get("negative_results_preserved") is not True
+            or manifest.get("publication_effect") != "NONE"):
+        raise RuntimeError("G5 claim or preservation boundary drift")
+
+
+def _verify_g5_inputs(manifest: dict[str, Any], root: Path, required_paths: Sequence[Path]) -> None:
+    """Verify actual input bytes rather than just equality of declared digests."""
+    root = root.resolve()
+    paths = [Path(path).resolve() for path in required_paths]
+    if any(not path.is_relative_to(root) for path in paths):
+        raise RuntimeError("G5 input outside repository root")
+    required = {str(path.relative_to(root)) for path in paths}
+    hashes = manifest.get("input_sha256")
+    if not required or len(required) != len(paths) or not isinstance(hashes, dict) or set(hashes) != required:
+        raise RuntimeError("G5 input hash coverage mismatch")
+    for name in sorted(required):
+        digest = hashes[name]
+        if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            raise RuntimeError(f"G5 invalid input digest: {name}")
+        path = root / name
+        if not path.is_file() or sha256_file(path) != digest:
+            raise RuntimeError(f"G5 input byte mismatch: {name}")
+
+
 def build_report(g4_receipt_path: Path, g5_manifest_path: Path, root: Path = ROOT) -> dict[str, Any]:
     g4 = _module("rll_g4_for_g6", root / G4_MODULE.relative_to(ROOT))
     g5_builder = _module("rll_g5_for_g6", root / G5_BUILDER.relative_to(ROOT))
@@ -320,15 +360,12 @@ def build_report(g4_receipt_path: Path, g5_manifest_path: Path, root: Path = ROO
     g5_manifest = _json(g5_manifest_path)
 
     expected_g5 = g5_builder.build_manifest(g4_receipt_path, root)
-    if expected_g5.get("state") != "READY_G5_CANONICAL_BACKGROUND_LIKELIHOOD":
-        raise RuntimeError("G5 prerequisite cannot be reconstructed from G4 receipt")
-    for key in ("g4_receipt_sha256", "executor_sha256", "g4_contract_sha256", "g5_contract_sha256", "input_sha256", "models", "selection_registry", "covariance_registry"):
-        if g5_manifest.get(key) != expected_g5.get(key):
-            raise RuntimeError(f"G5 manifest mismatch in {key}")
-    if g5_manifest.get("claim_allowed") is not False:
-        raise RuntimeError("G5 claim_allowed drift")
-
+    _validate_g5_binding(g5_manifest, expected_g5)
+    required_paths = [g4.HZ_PATH, g4.DESI_POINTS_PATH, g4.DESI_COV_PATH,
+                      g4.PANTHEON_CATALOG, g4.PANTHEON_COV, g4.CONTRACT_PATH]
+    _verify_g5_inputs(g5_manifest, root, required_paths)
     data = g4.load_data(integration_points=4096)
+    _verify_g5_inputs(g5_manifest, root, required_paths)
     best_by_model = {row["model"]: row for row in g4_receipt["rows"]}
     mcmc_cfg = contract["mcmc"]
     mcmc: dict[str, Any] = {}
