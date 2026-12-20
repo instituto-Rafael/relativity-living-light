@@ -7,7 +7,7 @@ Status: PROPOSED / NOT EXECUTED. claim_allowed=false. This note does not assert 
 - [Multi-probe consistency, arXiv:2612.04947](https://arxiv.org/abs/2612.04947): separate expansion, growth, geometric observables.
 - [Covariance sensitivity, arXiv:2611.13829](https://arxiv.org/abs/2611.13829): covariance rescaling and cross-survey correlations.
 - [Relative baryon-CDM perturbations, arXiv:2609.10794](https://arxiv.org/abs/2609.10794): independent perturbation-mode falsifier.
-- [Dark energy model comparison, arXiv:2611.16407](https://arxiv.org/abs/2611.16407): compare equal-footing parameterized alternatives.
+- [VCDM alternative-model comparison, arXiv:2611.16407v2](https://arxiv.org/abs/2611.16407v2): De Felice et al., *Minimal vacuum histories beyond ΛCDM: model comparison within VCDM* (13 Nov 2026). Compares F42, Ag and Qui using CMB, DESI DR2 and optionally DESY5; reports no robust Bayesian evidence preference among these alternatives. This is a methodological comparison, not evidence validating RLL.
 
 These are literature leads, not independently reproduced RLL evidence. Confirm original manuscripts, versions, licenses, dataset overlap and methodological comparability before any physical inference.
 
