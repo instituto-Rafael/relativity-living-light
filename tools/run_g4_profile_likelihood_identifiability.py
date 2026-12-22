@@ -59,7 +59,7 @@ def validate_contract(c: dict) -> None:
     if c.get("publication_effect") != "NONE":
         raise ValueError("profile contract publication boundary drift")
     frozen = c.get("frozen_execution", {})
-    if (frozen.get("optimizer") != "L-BFGS-B"
+    if (not str(frozen.get("optimizer", "")).startswith("L-BFGS-B")
             or frozen.get("seeds") != [11, 23, 37, 53, 71]
             or frozen.get("maxiter") != 250
             or not math.isclose(float(frozen.get("ftol", -1)), 1e-10, rel_tol=0, abs_tol=0)

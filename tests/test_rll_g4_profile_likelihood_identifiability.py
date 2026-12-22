@@ -97,3 +97,9 @@ def test_curve_refuses_any_failed_seed_run():
             profile.execute_curve(g4, None, item, contract["frozen_execution"])
     finally:
         profile.fit_fixed = original
+
+
+def test_frozen_optimizer_description_matches_preregistered_contract():
+    contract = profile.read_json(profile.CONTRACT)
+    profile.validate_contract(contract)
+    assert contract["frozen_execution"]["optimizer"] == "L-BFGS-B from existing G4 implementation"
