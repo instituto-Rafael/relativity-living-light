@@ -1,0 +1,130 @@
+{
+  "schema": "rll.instrument_operator_routes.v1",
+  "claim_allowed": false,
+  "predecessor": "data/observational/cosmological_matter_spectrometry_registry.v1.json",
+  "covariance_manifest": "results/structure_d/joint_real_likelihood_covariance_manifest.json",
+  "routes": [
+    {
+      "id": "RV",
+      "instruments": [
+        "HARPS",
+        "ESPRESSO",
+        "NEID",
+        "CARMENES",
+        "EXPRES"
+      ],
+      "unit": "m/s",
+      "operator": "rx.orbital_dynamics_v2:rv_curve",
+      "variables": [
+        "K",
+        "e",
+        "nu",
+        "omega"
+      ],
+      "regime": "G1",
+      "ingestion": "NOT_RUN",
+      "likelihood_binding": false
+    },
+    {
+      "id": "TRANSIT",
+      "instruments": [
+        "TESS",
+        "Kepler",
+        "CHEOPS"
+      ],
+      "unit": "1",
+      "operator": "rx.orbital_dynamics_v2:transit_depth",
+      "variables": [
+        "rp",
+        "rs"
+      ],
+      "regime": "G1",
+      "ingestion": "NOT_RUN",
+      "likelihood_binding": false
+    },
+    {
+      "id": "ASTROMETRY",
+      "instruments": [
+        "Gaia"
+      ],
+      "unit": "rad",
+      "operator": "rx.orbital_dynamics_v2:astrometric_angle",
+      "variables": [
+        "a",
+        "star",
+        "planet",
+        "distance"
+      ],
+      "regime": "G1",
+      "ingestion": "NOT_RUN",
+      "likelihood_binding": false
+    },
+    {
+      "id": "PLASMA",
+      "instruments": [
+        "Voyager PWS"
+      ],
+      "unit": "Hz",
+      "operator": "rx.multiscale_fields_v3:plasma_frequency",
+      "variables": [
+        "ne"
+      ],
+      "regime": "G4",
+      "ingestion": "NOT_RUN",
+      "likelihood_binding": false
+    },
+    {
+      "id": "LENS",
+      "instruments": [
+        "OGLE",
+        "MOA"
+      ],
+      "unit": "rad",
+      "operator": "rx.evolving_sources_v4:einstein_angle",
+      "variables": [
+        "mass",
+        "dl",
+        "ds",
+        "dls"
+      ],
+      "regime": "G6",
+      "ingestion": "NOT_RUN",
+      "likelihood_binding": false
+    },
+    {
+      "id": "SPECTRUM",
+      "instruments": [
+        "JWST",
+        "Hubble"
+      ],
+      "unit": "1",
+      "operator": "rx.orbital_perturbations_v1:spectral_shift",
+      "variables": [
+        "v_rad",
+        "phi_emit",
+        "phi_obs"
+      ],
+      "regime": "G2",
+      "ingestion": "NOT_RUN",
+      "likelihood_binding": false
+    }
+  ],
+  "pending": [
+    {
+      "instrument": "JPL Horizons",
+      "reason": "state vector adapter parity"
+    },
+    {
+      "instrument": "LIGO/Virgo/KAGRA",
+      "reason": "waveform likelihood not Peters rates"
+    },
+    {
+      "instrument": "DESI/Pantheon+/CMB",
+      "reason": "preserve existing producer pipeline"
+    },
+    {
+      "instrument": "Voyager PLS/MAG",
+      "reason": "calibration and data adapter"
+    }
+  ]
+}
