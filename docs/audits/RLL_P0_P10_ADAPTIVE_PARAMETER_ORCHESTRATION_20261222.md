@@ -13,17 +13,17 @@ This plan reuses the existing Notion G01–G11 inventory as P0–P10. It does no
 
 | Priority | Existing gate | Scope | Acceptance evidence | State at this patch |
 |---|---|---|---|---|
-| P0 | G01 | Orbital dynamics: perturbation composition, integrator and Newton/relativistic limits | h, h/2, h/4 convergence; conservation/invariants where applicable; independent reference cases | OPEN; reuse existing rx executors, no runtime receipt here |
-| P1 | G02 | Event history, causal replay, identities, epochs, units and merger lineage | deterministic replay; reject future/invalid events; no double count | OPEN; depends on P0 |
-| P2 | G03 | Observation/covariance contract: order, units, masks, calibration, SPD and correlations | independent Cholesky; simultaneous permutation invariance; reject singular/indefinite inputs and overlap | OPEN; depends on P1 and P7 |
-| P3 | G04 | Dynamic observation operators and physical background surfaces | analytic/numeric continuity, quadrature, extreme-domain and positivity tests; preserve null limit | PARTIAL EXISTING IMPLEMENTATION; no fresh execution in this patch |
-| P4 | G05 | Fair model comparison under common data, priors, covariance, nuisance and normalization | multi-seed fits, boundary/profile diagnostics, holdout, χ²/AICc/BIC; evidence only when valid | EXISTING G4/G5 path; this patch centralizes its configuration only |
-| P5 | G06 | Derivatives, inverse/antiderivative distinction, chain rules and Jacobians over F001–F155 | analytic vs adaptive finite differences; unit/domain/singularity and round-trip tests | OPEN |
-| P6 | G07 | Whitened Jacobian, Fisher, SVD/rank/conditioning and parameter identifiability | reparameterization invariance; expose rank deficiency; do not invert singular Fisher | OPEN |
-| P7 | G08 | Primary-source data ingestion and instrument-specific calibration/provenance | version, license, units, epoch, errors and covariance bound to immutable manifests | OPEN / PARALLEL |
-| P8 | G09 | Full regression, negative/boundary tests, exact-head CI and receipts | no skipped gate counted as PASS; exact commit/artifact digests; predecessor comparison | OPEN; current CI still requires triage |
-| P9 | G10 | alphaXiv literature mapping, equation provenance, license and novelty boundary | primary source read and mapped to equation/claim; no novelty statement without precedence audit | OPEN; private alphaXiv connector/auth not confirmed in this session |
-| P10 | G11 | Reconcile original external/other-AI analyses and conflicts | source IDs/time, proposition matrix, deduplication, falsifiers and missing-source tokens | OPEN; source corpus not completely recovered |
+| P0 | G01 | Orbital dynamics: perturbation composition, integrator and Newton/relativistic limits | h, h/2, h/4 convergence; conservation/invariants where applicable; independent reference cases | PARTIAL; state-vector/angular-momentum validators exist, but no integrated perturbation executor or convergence receipt; `TOKEN_VAZIO_ORBITAL_PERTURBATION_EXECUTOR` |
+| P1 | G02 | Event history, causal replay, identities, epochs, units and merger lineage | deterministic replay; reject future/invalid events; no double count | BLOCKED; `event_history_v5` and `instrument_routes_v1` are absent from main; generic replay scripts do not close this gate; `TOKEN_VAZIO_EVENT_HISTORY_EXECUTOR` |
+| P2 | G03 | Observation/covariance contract: order, units, masks, calibration, SPD and correlations | independent Cholesky; simultaneous permutation invariance; reject singular/indefinite inputs and overlap | PARTIAL/BLOCKED; DESI 13×13 and Pantheon STAT+SYS paths exist, but G3 compatibility/covariance receipt is still a prerequisite; depends on P1 and P7 |
+| P3 | G04 | Dynamic observation operators and physical background surfaces | analytic/numeric continuity, quadrature, extreme-domain and positivity tests; preserve null limit | PARTIAL; flat-closure likelihood exists, but `dynamic_observation_operators_v1` is absent; inherited growth/CMB proxies explicitly remain unvalidated; `TOKEN_VAZIO_DYNAMIC_OBSERVATION_OPERATOR` |
+| P4 | G05 | Fair model comparison under common data, priors, covariance, nuisance and normalization | multi-seed fits, boundary/profile diagnostics, holdout, χ²/AICc/BIC; evidence only when valid | LIMITED; six-model G4 and G5 builder exist; G6 sampler currently covers only LCDM/RLL and does not close the full adversarial family, perturbations or CMB |
+| P5 | G06 | Derivatives, inverse/antiderivative distinction, chain rules and Jacobians over F001–F155 | analytic vs adaptive finite differences; unit/domain/singularity and round-trip tests | PARTIAL; sensitivity derivative outputs and SN identifiability diagnostics exist, but a shared verified Jacobian/derivative suite across F001–F155 is not closed |
+| P6 | G07 | Whitened Jacobian, Fisher, SVD/rank/conditioning and parameter identifiability | reparameterization invariance; expose rank deficiency; do not invert singular Fisher | PARTIAL; DHA Fisher and SN boundary/identifiability tools exist, but there is no demonstrated full RLL whitened-Jacobian/Fisher/SVD closure across the parameter family |
+| P7 | G08 | Primary-source data ingestion and instrument-specific calibration/provenance | version, license, units, epoch, errors and covariance bound to immutable manifests | PARTIAL; master inventory explicitly lists unresolved DESI DR1, SDSS/eBOSS, Planck, ACT/PR4, CLASS/CAMB-native RLL, MCMC and per-source custody items |
+| P8 | G09 | Full regression, negative/boundary tests, exact-head CI and receipts | no skipped gate counted as PASS; exact commit/artifact digests; predecessor comparison | OPEN/BLOCKED; PR CI has queued/pending checks and two failed push-event workflows; no final green exact-head receipt yet |
+| P9 | G10 | alphaXiv literature mapping, equation provenance, license and novelty boundary | primary source read and mapped to equation/claim; no novelty statement without precedence audit | PARTIAL; 7-paper literature-action matrix, bibliography validator and fail-closed tests exist; private alphaXiv authentication and full primary-source review are not confirmed |
+| P10 | G11 | Reconcile original external/other-AI analyses and conflicts | source IDs/time, proposition matrix, deduplication, falsifiers and missing-source tokens | OPEN; Supabase TV09 and source-corpus recovery remain unresolved; `TOKEN_VAZIO_EXTERNAL_ANALYSIS_CORPUS` |
 
 A gate closes only on `SOURCE → ARTIFACT → EXECUTION → EVIDENCE → DECISION`, with command, environment, inputs, real hashes, outputs, negative result, uncertainty, reviewer and rollback. `SKIP` is not `PASS`; a useful missing value remains `TOKEN_VAZIO`.
 
@@ -96,3 +96,15 @@ Current first-slice implementation reads the G4 parameter space and optimizer co
 ## Result boundary
 
 This is a reproducibility and configuration-governance improvement. It is not a new posterior, better fit, faster runtime measurement, scientific confirmation, peer review, or financial valuation.
+
+## Repository main-tree audit snapshot
+
+The audited base is main commit `99ecccfe2e10c12e4caab635fddbe0df1639ae35` (tree `eae5cbea7b78e9c790120b82f1ce9df86c8f758b`, 4,687 entries, complete tree response). Exact paths absent from this main tree:
+
+- `rx/orbital_perturbations_v1.py` and `rx/orbital_dynamics_v2.py`.
+- `rx/event_history_v5.py` and `rx/instrument_routes_v1.py`.
+- `rx/dynamic_observation_operators_v1.py`.
+
+Existing partial assets are not equivalent substitutes: `scripts/validation/validate_orbital_state_vector_v2.py` compares Horizons state-vector angular momentum with a seed formula; `data/results/orbital_dynamics/orbital_state_vector_v2_validation.json` explicitly blocks claims and requests a longer time series, precision baseline and uncertainty model. The current flat-closure likelihood `data/pipelines/structure_d/joint_real_likelihood_flat.py` explicitly inherits growth-index and compressed-CMB approximations. `src/rll/dha_fisher.py` is a DHA modulation forecast, while `scripts/rll_sn_identifiability_diagnostics.py` is a SN fit-boundary diagnostic; neither alone is a full RLL Jacobian/Fisher identifiability gate.
+
+The real-data master inventory further marks Planck 2018, ACT DR6, Planck PR4, SDSS/eBOSS DR16, native CLASS/CAMB RLL, robust MCMC/nested sampling and full source hashes/licenses as needed or contract-only. These rows remain open; no status is upgraded by file existence alone.
