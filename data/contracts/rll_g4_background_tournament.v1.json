@@ -30,83 +30,30 @@
     "reason": "same-data fairness does not authorize applying one model's approximate perturbation proxy to another model"
   },
   "common_parameters": {
-    "H0": [
-      60,
-      80
-    ],
-    "Omega_m": [
-      0.1,
-      0.6
-    ],
-    "omega_b_h2": [
-      0.018,
-      0.026
-    ]
+    "H0": [60.0, 80.0],
+    "Omega_m": [0.10, 0.60],
+    "omega_b_h2": [0.018, 0.026]
   },
   "models": {
-    "LCDM": {
-      "specific_parameters": {},
-      "null_role": "baseline"
-    },
-    "wCDM": {
-      "specific_parameters": {
-        "w": [
-          -2,
-          -0.3
-        ]
-      }
-    },
-    "CPL": {
-      "specific_parameters": {
-        "w0": [
-          -2,
-          -0.3
-        ],
-        "wa": [
-          -3,
-          3
-        ]
-      }
-    },
+    "LCDM": {"specific_parameters": {}, "null_role": "baseline"},
+    "wCDM": {"specific_parameters": {"w": [-2.0, -0.3]}},
+    "CPL": {"specific_parameters": {"w0": [-2.0, -0.3], "wa": [-3.0, 3.0]}},
     "GEDE": {
-      "specific_parameters": {
-        "Delta": [
-          -10,
-          10
-        ]
-      },
+      "specific_parameters": {"Delta": [-10.0, 10.0]},
       "primary_source": "arXiv:2103.03815v2",
       "equation": "Omega_eDE(z)=Omega_DE0*[1-tanh(Delta*log10((1+z)/(1+zt)))]/[1+tanh(Delta*log10(1+zt))], with zt derived by rho_m(zt)=rho_DE(zt)",
       "null_limit": "Delta=0 -> LCDM",
       "prior_provenance": "Table I gives Delta in [-10,10]"
     },
     "IDE_QrhoLambda": {
-      "specific_parameters": {
-        "beta": [
-          -0.15,
-          0.15
-        ]
-      },
+      "specific_parameters": {"beta": [-0.15, 0.15]},
       "primary_source": "arXiv:1506.06349",
       "interaction": "Q=3*beta*H*rho_Lambda; dot(rho_Lambda)=Q; dot(rho_c)=-3H*rho_c-Q",
       "null_limit": "beta=0 -> LCDM",
       "prior_provenance": "paper uses beta in [-0.15,0.15] for Q proportional to rho_Lambda"
     },
     "RLL": {
-      "specific_parameters": {
-        "Omega_s0": [
-          0,
-          0.25
-        ],
-        "z_t": [
-          0.1,
-          10
-        ],
-        "w_t": [
-          0.05,
-          2
-        ]
-      },
+      "specific_parameters": {"Omega_s0": [0.0, 0.25], "z_t": [0.1, 10.0], "w_t": [0.05, 2.0]},
       "null_limit": "Omega_s0=0 -> LCDM",
       "source": "RLL canonical background implementation"
     }
@@ -119,13 +66,7 @@
     "optimizer": "same multistart L-BFGS-B implementation, seeds, maxiter and ftol",
     "information_criteria": "k counts H0, Omega_m, omega_b_h2, model-specific free parameters and profiled M_B"
   },
-  "seeds": [
-    11,
-    23,
-    37,
-    53,
-    71
-  ],
+  "seeds": [11, 23, 37, 53, 71],
   "maxiter": 250,
   "ftol": 1e-10,
   "integration_points": 4096,
@@ -143,106 +84,37 @@
     "growth/CMB is silently applied without perturbation closure",
     "claim_allowed becomes true"
   ],
-  "common_parameter_order": [
-    "H0",
-    "Omega_m",
-    "omega_b_h2"
-  ],
+  "common_parameter_order": ["H0", "Omega_m", "omega_b_h2"],
   "canonical_starts": {
-    "LCDM": {
-      "H0": 70,
-      "Omega_m": 0.3,
-      "omega_b_h2": 0.02236
-    },
-    "wCDM": {
-      "H0": 70,
-      "Omega_m": 0.3,
-      "omega_b_h2": 0.02236,
-      "w": -1
-    },
-    "CPL": {
-      "H0": 70,
-      "Omega_m": 0.3,
-      "omega_b_h2": 0.02236,
-      "w0": -1,
-      "wa": 0
-    },
-    "GEDE": {
-      "H0": 70,
-      "Omega_m": 0.3,
-      "omega_b_h2": 0.02236,
-      "Delta": 0
-    },
-    "IDE_QrhoLambda": {
-      "H0": 70,
-      "Omega_m": 0.3,
-      "omega_b_h2": 0.02236,
-      "beta": 0
-    },
-    "RLL": {
-      "H0": 70,
-      "Omega_m": 0.3,
-      "omega_b_h2": 0.02236,
-      "Omega_s0": 0,
-      "z_t": 1,
-      "w_t": 0.3
-    }
+    "LCDM": {"H0": 70.0, "Omega_m": 0.30, "omega_b_h2": 0.02236},
+    "wCDM": {"H0": 70.0, "Omega_m": 0.30, "omega_b_h2": 0.02236, "w": -1.0},
+    "CPL": {"H0": 70.0, "Omega_m": 0.30, "omega_b_h2": 0.02236, "w0": -1.0, "wa": 0.0},
+    "GEDE": {"H0": 70.0, "Omega_m": 0.30, "omega_b_h2": 0.02236, "Delta": 0.0},
+    "IDE_QrhoLambda": {"H0": 70.0, "Omega_m": 0.30, "omega_b_h2": 0.02236, "beta": 0.0},
+    "RLL": {"H0": 70.0, "Omega_m": 0.30, "omega_b_h2": 0.02236, "Omega_s0": 0.0, "z_t": 1.0, "w_t": 0.30}
   },
   "parameter_roles": {
-    "common_free": [
-      "H0",
-      "Omega_m",
-      "omega_b_h2"
-    ],
+    "common_free": ["H0", "Omega_m", "omega_b_h2"],
     "model_specific_free": "Read from models.<model>.specific_parameters",
-    "fixed": {
-      "Omega_r0": 0.00009,
-      "Omega_k": 0
-    },
+    "fixed": {"Omega_r0": 9.0e-5, "Omega_k": 0.0},
     "derived": {
       "Omega_Lambda": "1 - Omega_m - Omega_r0 - Omega_s0 (RLL); 1 - Omega_m - Omega_r0 otherwise",
       "r_d": "rd_drag_mpc(H0, Omega_m, omega_b_h2), shared approximation in this background-only gate"
     },
-    "nuisance": {
-      "M_B": {
-        "treatment": "analytically_profiled",
-        "counted_in_k": true
-      }
-    },
-    "excluded": [
-      "f_sigma8",
-      "CMB_full_or_compressed"
-    ]
+    "nuisance": {"M_B": {"treatment": "analytically_profiled", "counted_in_k": true}},
+    "excluded": ["f_sigma8", "CMB_full_or_compressed"]
   },
   "optimizer_policy": {
     "method": "L-BFGS-B",
     "gradient": "finite_difference_physical_gradient",
-    "gtol": 1e-7,
+    "gtol": 1.0e-7,
     "maxls": 30,
-    "starts": {
-      "first": "canonical_start",
-      "remaining": "seeded_uniform_multistart"
-    },
+    "starts": {"first": "canonical_start", "remaining": "seeded_uniform_multistart"},
     "adaptive_search": {
       "state": "BOUNDED_POLICY_DECLARED",
       "automatic_recovery_enabled": false,
-      "allowed_controls": [
-        "additional_initial_seeds",
-        "maxiter",
-        "integration_points",
-        "ftol",
-        "gtol"
-      ],
-      "forbidden_controls": [
-        "physical_parameter_bounds",
-        "prior_density",
-        "dataset_selection",
-        "observed_values",
-        "covariance",
-        "likelihood_definition",
-        "model_order",
-        "parameter_count"
-      ],
+      "allowed_controls": ["additional_initial_seeds", "maxiter", "integration_points", "ftol", "gtol"],
+      "forbidden_controls": ["physical_parameter_bounds", "prior_density", "dataset_selection", "observed_values", "covariance", "likelihood_definition", "model_order", "parameter_count"],
       "rule": "A recovery run must be separately receipted; it cannot overwrite or replace the canonical run.",
       "promotion": "No automatic scientific promotion. A changed prior, bound, likelihood, dataset, covariance or model family is a separately preregistered sensitivity branch."
     }
