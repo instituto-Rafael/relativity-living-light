@@ -1,5 +1,12 @@
+import hashlib
+import json
 import unittest
-from tools.rll_ws01_adaptive_numerical_recovery import load_policy, tolerance_ok
+
+from tools.rll_ws01_adaptive_numerical_recovery import (
+    load_policy,
+    summarize_level,
+    tolerance_ok,
+)
 
 
 class WS01AdaptiveNumericalRecoveryTests(unittest.TestCase):
@@ -27,6 +34,50 @@ class WS01AdaptiveNumericalRecoveryTests(unittest.TestCase):
         self.assertEqual(source["tolerance"]["atol_mpc"], 0.001)
         self.assertTrue(tolerance_ok(10.00001, 10.0, 1e-6, 0.001))
         self.assertFalse(tolerance_ok(10.002, 10.0, 1e-6, 0.001))
+
+    def test_rung_summary_preserves_each_failed_row_and_digest(self):
+        failures = [
+            {"model": "LCDM", "z": 0.5, "failed_checks": ["fine_vs_direct_z_simpson"]},
+            {"model": "RLL_PROBE", "z": 2.0, "failed_checks": ["coarse_vs_fine"]},
+        ]
+        result = {
+            "steps_fine": 4096,
+            "steps_coarse": 1024,
+            "steps_reference_trapezoid": 16384,
+            "row_count": 33,
+            "state": "FAIL_PREREGISTERED_DISTANCE_TOLERANCE",
+            "max_relative_fine_vs_trapezoid": 0.0,
+            "max_relative_fine_vs_direct": 0.0,
+            "max_relative_coarse_vs_fine": 0.0,
+            "failure_count": len(failures),
+            "failures": failures,
+            "rows": [],
+        }
+        summary = summarize_level(result)
+        self.assertEqual(summary["failure_details"], failures)
+        self.assertEqual(summary["failure_count"], len(summary["failure_details"]))
+        expected = json.dumps(
+            failures, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
+        ).encode("utf-8")
+        self.assertEqual(summary["failure_details_sha256"], hashlib.sha256(expected).hexdigest())
+
+    def test_passed_rung_has_empty_failure_details(self):
+        result = {
+            "steps_fine": 8192,
+            "steps_coarse": 4096,
+            "steps_reference_trapezoid": 32768,
+            "row_count": 33,
+            "state": "PASS_PREREGISTERED_DISTANCE_TOLERANCE",
+            "max_relative_fine_vs_trapezoid": 0.0,
+            "max_relative_fine_vs_direct": 0.0,
+            "max_relative_coarse_vs_fine": 0.0,
+            "failure_count": 0,
+            "failures": [],
+            "rows": [],
+        }
+        summary = summarize_level(result)
+        self.assertEqual(summary["failure_count"], 0)
+        self.assertEqual(summary["failure_details"], [])
 
 
 if __name__ == "__main__":
