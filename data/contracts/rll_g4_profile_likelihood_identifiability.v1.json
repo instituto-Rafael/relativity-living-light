@@ -1,0 +1,103 @@
+{
+  "schema": "rll.g4_profile_likelihood_identifiability.v1",
+  "protocol_version": "1.0.0",
+  "state": "PREREGISTERED_EXECUTION_PENDING",
+  "preregistered_utc": "2026-12-22",
+  "claim_allowed": false,
+  "scientific_confirmation": false,
+  "publication_effect": "NONE",
+  "purpose": "Audit local and boundary identifiability of selected G4 background parameters by one-dimensional profile likelihood, preserving the canonical six-model tournament and its unfavorable RLL-vs-LCDM result.",
+  "prerequisites": {
+    "g4_contract": "data/contracts/rll_g4_background_tournament.v1.json",
+    "g4_executor": "tools/run_g4_background_tournament.py",
+    "canonical_g4_receipt": "TOKEN_VAZIO_EXACT_HEAD_RECEIPT_REQUIRED",
+    "exact_source_commit": "TOKEN_VAZIO_MUST_BE_BOUND_AT_EXECUTION"
+  },
+  "scope": {
+    "datasets": "Exact unchanged G4 data selections, covariance blocks, data bytes, and likelihood definition",
+    "models": [
+      "LCDM",
+      "RLL"
+    ],
+    "parameters": [
+      {
+        "model": "RLL",
+        "parameter": "Omega_s0",
+        "role": "nested-null boundary parameter",
+        "bounds": [
+          0,
+          0.25
+        ],
+        "grid_policy": "fixed 21-point linear grid including both endpoints and null Omega_s0=0"
+      },
+      {
+        "model": "RLL",
+        "parameter": "omega_b_h2",
+        "role": "common parameter previously noted at optimizer boundary",
+        "bounds": [
+          0.018,
+          0.026
+        ],
+        "grid_policy": "fixed 21-point linear grid including both endpoints"
+      },
+      {
+        "model": "LCDM",
+        "parameter": "omega_b_h2",
+        "role": "baseline identifiability comparator",
+        "bounds": [
+          0.018,
+          0.026
+        ],
+        "grid_policy": "same fixed 21-point linear grid"
+      }
+    ],
+    "other_parameters": "At each fixed grid coordinate, re-optimize every remaining free parameter using the G4 objective and original bounds; analytically profile M_B exactly as G4 does."
+  },
+  "frozen_execution": {
+    "optimizer": "L-BFGS-B from existing G4 implementation",
+    "seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "seed_policy": "Use canonical start when compatible with fixed coordinate; use deterministic seeded starts otherwise. No new seeds after inspecting profile shape.",
+    "maxiter": 250,
+    "ftol": 1e-10,
+    "integration_points": 8192,
+    "integration_points_note": "Must use the WS01 numerical recovery resolution only if the exact same G4 executor accepts this value and its source contract; otherwise BLOCKED, do not silently substitute. This protocol's scientific inputs are not changed by resolution.",
+    "bounds": "Original G4 contract only; no bound widening or prior mutation.",
+    "threshold_interpretation": "Report Delta chi-square profile and customary 1-parameter reference thresholds 1.00 and 3.84 descriptively; do not treat as calibrated confidence interval without regularity and boundary checks."
+  },
+  "required_outputs": [
+    "row-level profile points with fixed parameter, optimized nuisance parameters, chi2, optimizer success, evaluations, seed and boundary hits",
+    "profile delta_chi2 relative to the best point within the preregistered grid, explicitly distinguished from global optimum",
+    "edge-minimum flags and grid-endpoint contact",
+    "numerical stability/repeatability receipt for selected profile points",
+    "local finite-difference curvature only where interior and numerically stable",
+    "identifiability interpretation with parameter degeneracies stated",
+    "input, contract, executor, and output SHA-256 hashes",
+    "preserved canonical six-model ΔBIC and prior G4 negative comparison"
+  ],
+  "fail_closed": [
+    "Missing or non-hash-bound canonical G4 receipt",
+    "Input hashes or selected rows/covariance differ from canonical G4",
+    "Any failed/nonfinite fixed-coordinate optimization",
+    "Profile minimum occurs at an edge without explicit boundary flag",
+    "Unexpected optimizer parameter bounds or model equation changes",
+    "Scientific data, covariance, likelihood, priors, model order, or canonical result are modified"
+  ],
+  "interpretation_limits": [
+    "Profile likelihood is conditional on the frozen G4 background-only likelihood and selected data.",
+    "Does not resolve physical meaning of Omega_s0 or conservation closure.",
+    "Does not establish perturbation/growth/CMB validity, Bayesian evidence, scientific confirmation, or model superiority.",
+    "One-dimensional profiles do not by themselves prove global identifiability; correlated multi-parameter degeneracies may remain."
+  ],
+  "F_ok": [],
+  "F_gap": [
+    "Exact canonical G4 receipt SHA and source commit are TOKEN_VAZIO until retrieved and bound",
+    "Profile executor and tests not yet implemented or run"
+  ],
+  "F_next": "Bind the canonical exact-head G4 receipt and hashes, implement executor and tests, then execute profiles only after preregistration passes validation."
+}

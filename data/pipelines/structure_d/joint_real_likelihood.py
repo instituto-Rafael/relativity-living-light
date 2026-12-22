@@ -219,7 +219,18 @@ def comoving_distance_mpc(z: float, e2_fn: Callable, params: tuple[float, ...], 
         return float(cache[key])
 
     integrand = lambda zz: C_KMS / float(hz_from_e2(zz, e2_fn, params))
-    value, _ = quad(integrand, 0.0, z_val, epsrel=1.0e-5, limit=200)
+    # Resolve the narrow logistic transition explicitly; other model paths
+    # retain the existing quadrature and tolerances.
+    if e2_fn is e2_rll and len(params) == 6:
+        zt = float(params[4])
+        wt = max(float(params[5]), 1.0e-6)  # matches transition_f
+        lo, hi = sorted((0.0, z_val))
+        points = sorted({x for x in (zt - 12.0 * wt, zt, zt + 12.0 * wt)
+                         if lo < x < hi})
+        value, _ = quad(integrand, 0.0, z_val, epsrel=1.0e-5, limit=200,
+                        points=points or None)
+    else:
+        value, _ = quad(integrand, 0.0, z_val, epsrel=1.0e-5, limit=200)
     if cache is not None:
         cache[key] = float(value)
     return float(value)
