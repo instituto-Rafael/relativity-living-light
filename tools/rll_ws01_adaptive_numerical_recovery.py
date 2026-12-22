@@ -68,7 +68,7 @@ def tolerance_ok(candidate, reference, rtol, atol):
     return abs(candidate - reference) <= atol + rtol * abs(reference)
 
 
-def evaluate_level(source, steps):
+def _evaluate_level_with_source_omega_r(source, steps):
     cosmology.ORAD = float(source["omega_r"])
     rtol = float(source["tolerance"]["rtol"])
     atol = float(source["tolerance"]["atol_mpc"])
@@ -121,6 +121,16 @@ def evaluate_level(source, steps):
         "max_relative_coarse_vs_fine":max(row["relative_coarse_vs_fine"] for row in rows),
         "failure_count":len(failures),"failures":failures,"rows":rows,
     }
+
+
+def evaluate_level(source, steps):
+    """Run a numerical rung while restoring the shared cosmology state."""
+    original_orad = cosmology.ORAD
+    try:
+        return _evaluate_level_with_source_omega_r(source, steps)
+    finally:
+        cosmology.ORAD = original_orad
+
 
 
 def summarize_level(result):
