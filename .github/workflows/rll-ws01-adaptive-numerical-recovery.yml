@@ -22,10 +22,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - name: Checkout exact head
+      - name: Checkout immutable PR head
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+
+      - name: Assert exact immutable source revision
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          test "$actual" = "$EXPECTED_SHA"
+          printf 'checked_out_sha=%s\n' "$actual"
 
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
@@ -38,13 +48,14 @@ jobs:
       - name: Execute preregistered adaptive numerical recovery
         run: python tools/rll_ws01_adaptive_numerical_recovery.py --write
 
-      - name: Verify receipt boundary and immutable tolerance
+      - name: Verify receipt boundary, failure detail, and immutable tolerance
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          receipt = json.loads(Path("artifacts/science/background/RLL_WS01_ADAPTIVE_NUMERICAL_RECOVERY_RECEIPT.json").read_text())
+          receipt = json.loads(Path("artifacts/science/background/RLL_WS01_ADAPTIVE_NUMERICAL_RECOVERY_RECEIPT_V2.json").read_text())
           source = json.loads(Path("data/contracts/rll_ws01_distance_integration_tolerance.v1.json").read_text())
+          assert receipt["schema"] == "rll.ws01_adaptive_numerical_recovery_receipt.v2"
           assert receipt["claim_allowed"] is False
           assert receipt["scientific_confirmation"] is False
           assert receipt["tolerance_changed"] is False
@@ -52,6 +63,10 @@ jobs:
           assert receipt["source_tolerance"] == source["tolerance"]
           assert receipt["data_model_parameter_vectors_redshift_grid_covariance_prior_policy_unchanged"] is True
           assert receipt["levels_observed"]
+          for level in receipt["levels_observed"]:
+              assert "failure_details" in level
+              assert level["failure_count"] == len(level["failure_details"])
+          assert receipt["final_level"]["failure_count"] == len(receipt["final_level"]["failures"])
           print(json.dumps({
             "state": receipt["state"],
             "levels_observed": receipt["levels_observed"],
@@ -67,15 +82,15 @@ jobs:
             data/contracts/rll_ws01_adaptive_numerical_recovery.v1.json \
             data/contracts/rll_ws01_distance_integration_tolerance.v1.json \
             tools/rll_ws01_adaptive_numerical_recovery.py \
-            artifacts/science/background/RLL_WS01_ADAPTIVE_NUMERICAL_RECOVERY_RECEIPT.json \
-            > artifacts/science/background/CHECKSUMS.sha256
+            artifacts/science/background/RLL_WS01_ADAPTIVE_NUMERICAL_RECOVERY_RECEIPT_V2.json \
+            > artifacts/science/background/CHECKSUMS_V2.sha256
 
       - name: Upload adaptive recovery receipt
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: rll-ws01-adaptive-recovery-${{ github.run_id }}
+          name: rll-ws01-adaptive-recovery-v2-${{ github.run_id }}
           path: |
-            artifacts/science/background/RLL_WS01_ADAPTIVE_NUMERICAL_RECOVERY_RECEIPT.json
-            artifacts/science/background/CHECKSUMS.sha256
+            artifacts/science/background/RLL_WS01_ADAPTIVE_NUMERICAL_RECOVERY_RECEIPT_V2.json
+            artifacts/science/background/CHECKSUMS_V2.sha256
           if-no-files-found: error
           retention-days: 30
