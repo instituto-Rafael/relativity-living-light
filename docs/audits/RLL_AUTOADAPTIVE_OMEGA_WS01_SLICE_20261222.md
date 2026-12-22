@@ -65,3 +65,28 @@ These edits do not change the numerical method, data, model vectors, redshift gr
 **F_gap:** Exact-head CI of the corrected workflow; full Python suite terminal receipt on the latest head; branch-topology promotion; complete covariance/likelihood parity; robust posterior inference; perturbation/growth closure; source-rights completion; independent replication.
 
 **F_next:** Require a new run whose log proves the checked-out SHA equals the immutable PR head; inspect its v2 receipt and checksums; only then consider the next authorized branch-promotion edge. No direct merge to main is authorized by this document.
+
+
+## Exact-head verification receipt — 2026-12-22, run 51055666988
+
+The corrected workflow has now completed on the immutable PR head:
+
+- PR head and checked-out SHA: `529884bfb31f11471c60eef668fc8e5908ec47a2`; the job log prints the same value for `checked_out_sha` and `EXPECTED_SHA`.
+- Workflow run: `51055666988`, job `157638742221`, conclusion `success`.
+- Receipt v2 state: `PASS_ADAPTIVE_NUMERICAL_RECOVERY`, with all 33 declared model/redshift rows evaluated.
+- The 4096-step rung retained exactly three failures: `LCDM`, `RLL_NULL`, and `RLL_PROBE`, each at (z=1100), each failing only `fine_vs_direct_z_simpson`. The failure details are preserved with SHA-256 `77edd68be05c3716ad50a7b433129ca8ef2c4223ae6c583b8ad94ea43b5a5f95`.
+- The 8192-step rung has zero failures. Maximum relative fine-vs-direct difference is (8.872395671702036\times10^{-7}); fine-vs-trapezoid is (6.800937563333012\times10^{-10}).
+- Frozen tolerance remains `rtol=1e-6`, `atol=0.001 Mpc`. No fit was performed. `claim_allowed=false`; `scientific_confirmation=false`.
+- Uploaded artifact: `rll-ws01-adaptive-recovery-v2-51055666988.zip`, ID `17544713154`. Executor SHA-256: `aa1148c66689ac123699ff77e4a056df9bd0df4dd891c4c3c5bc33e366e14765`.
+
+This supersedes the earlier pending-exact-head statements above for the corrected candidate. It does **not** supersede the earlier merge-ref observation; both records are retained. The result closes only the exact-head numerical integration gate.
+
+## Remaining integration and promotion boundary
+
+The PR's available pull-request-triggered scoped checks were observed as completed successfully, including the WS01 recovery, governance quality, claim-boundary, convention, inventory, formula artifacts, YAML audit and reference materialization checks. This is not a full posterior or end-to-end scientific certification.
+
+Separate push-triggered workflows on the same branch also reported failures in `.github/workflows/android-build.yml` and `.github/workflows/dashboard-ux-compilation.yml`. A dependency-submission job log also reports that the repository root could not be validated as a Gradle project because `gradle/wrapper/gradle-wrapper.jar` was unavailable. These are not WS01 numerical failures, but they remain visible CI findings and should not be silently marked PASS.
+
+The stacked PR #1297 remains a draft based directly on `main`, and the earlier Branch Maturity/Transit Tower results blocked that direct promotion route. PR #1298 also remains draft/unmerged. No branch topology, merge policy or scientific claim boundary was bypassed.
+
+**Current decision:** `PASS_EXACT_HEAD_WS01_NUMERICAL_RECOVERY`; `claim_allowed=false`; `PROMOTION_PENDING_AUTHORIZED_BRANCH_TOPOLOGY_AND_REMAINING_SCIENTIFIC_GATES`.
