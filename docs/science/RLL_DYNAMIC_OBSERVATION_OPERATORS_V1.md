@@ -1,0 +1,2 @@
+# Conserved background candidate
+Additive successor to PR 1294. Flat closure, H(0)=H0, effective continuity pressure, explicit external sound horizon, Simpson distances. No change to existing likelihood producer. Tests are authored, not yet verified. Remaining gates: covariance, optimizer nesting, real-data fit, growth/CMB physical closure, holdout and CI. claim_allowed=false. Rollback: revert this additive commit through producer review.
