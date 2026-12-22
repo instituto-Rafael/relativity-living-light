@@ -9,6 +9,9 @@ class WS01AdaptiveNumericalRecoveryTests(unittest.TestCase):
         self.assertFalse(policy["claim_allowed"])
         self.assertFalse(source["claim_allowed"])
         self.assertEqual(policy["resolution_ladder"], [4096, 8192, 16384, 32768, 65536])
+        self.assertEqual(policy["resolution_ladder"][0], source["steps"]["fine"])
+        self.assertEqual(source["steps"]["coarse"], 1024)
+        self.assertEqual(source["steps"]["reference_trapezoid"], 16384)
 
     def test_adaptation_scope_is_numerical_only(self):
         policy, _ = load_policy()
