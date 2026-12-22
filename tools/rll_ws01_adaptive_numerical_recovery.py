@@ -36,6 +36,12 @@ def load_policy():
         raise ValueError("resolution ladder must contain positive even step counts")
     if any(int(ladder[i + 1]) <= int(ladder[i]) for i in range(len(ladder) - 1)):
         raise ValueError("resolution ladder must be strictly increasing")
+    if int(ladder[0]) != int(source["steps"]["fine"]):
+        raise ValueError("adaptive ladder must begin at the frozen source fine resolution")
+    if int(policy.get("reference_steps_multiplier", 0)) != 4:
+        raise ValueError("reference resolution multiplier must remain preregistered at four")
+    if int(source["steps"]["reference_trapezoid"]) != int(source["steps"]["fine"]) * 4:
+        raise ValueError("source reference resolution does not match the preregistered multiplier")
     return policy, source
 
 
@@ -67,12 +73,17 @@ def evaluate_level(source, steps):
     rtol = float(source["tolerance"]["rtol"])
     atol = float(source["tolerance"]["atol_mpc"])
     ref_steps = int(steps) * 4
+    coarse_steps = (
+        int(source["steps"]["coarse"])
+        if int(steps) == int(source["steps"]["fine"])
+        else int(steps) // 2
+    )
     rows, failures = [], []
     for label, vector in source["models"].items():
         model = "RLL" if label.startswith("RLL") else label
         for z in source["redshift_grid"]:
             coarse = cosmology.comoving_distance_mpc(
-                model, z, vector, steps=int(steps) // 2, integration_mode="log1p")
+                model, z, vector, steps=coarse_steps, integration_mode="log1p")
             fine = cosmology.comoving_distance_mpc(
                 model, z, vector, steps=int(steps), integration_mode="log1p")
             direct = cosmology.comoving_distance_mpc(
@@ -99,7 +110,7 @@ def evaluate_level(source, steps):
                 failures.append({"model":label,"z":float(z),
                     "failed_checks":[key for key, passed in checks.items() if not passed]})
     return {
-        "steps_fine":int(steps),"steps_coarse":int(steps)//2,
+        "steps_fine":int(steps),"steps_coarse":coarse_steps,
         "steps_reference_trapezoid":ref_steps,"row_count":len(rows),
         "state":"PASS_PREREGISTERED_DISTANCE_TOLERANCE" if not failures else "FAIL_PREREGISTERED_DISTANCE_TOLERANCE",
         "max_relative_fine_vs_trapezoid":max(row["relative_fine_vs_trapezoid"] for row in rows),
