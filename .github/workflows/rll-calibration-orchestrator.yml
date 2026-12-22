@@ -121,8 +121,7 @@ jobs:
           set -euo pipefail
           python tools/run_g4_background_tournament.py \
             --output results/audit/warmstart_g4.json \
-            --seeds 11,23,37,53,71 --maxiter 250 --ftol 1e-10 \
-            --integration-points 4096 --require-pass
+            --require-pass
       - name: Freeze existing G5 canonical same-data likelihood
         run: |
           set -euo pipefail
