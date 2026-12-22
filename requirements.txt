@@ -1,5 +1,5 @@
 numpy>=1.25
-scipy>=1.11
+scipy==1.17.0  # WS01 QUADPACK preregistered environment
 matplotlib>=3.7
 pandas>=2.0
 astropy>=5.3
