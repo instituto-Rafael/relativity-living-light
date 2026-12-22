@@ -1,0 +1,132 @@
+name: "RLL | G4-G5 background gates (lab-safe)"
+
+"on":
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "Run a light preflight or the full frozen G4/G5 background stage"
+        type: choice
+        required: true
+        options: [preflight, run_g4_g5]
+        default: preflight
+  pull_request:
+    paths:
+      - "tools/run_g4_background_tournament.py"
+      - "data/contracts/rll_g4_background_tournament.v1.json"
+      - "tools/build_g5_canonical_background_manifest.py"
+      - "tests/test_g4_background_tournament.py"
+      - ".github/workflows/rll-calibration-orchestrator.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rll-g4-g5-lab-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout immutable revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Assert checked-out revision
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          test "$actual" = "$EXPECTED_SHA"
+          echo "checked_out_sha=$actual"
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Install bounded numerical runtime
+        run: python -m pip install "numpy>=1.26,<3" "scipy>=1.11,<2" "pytest>=8,<10"
+      - name: Run contract and model-boundary tests
+        run: python -m pytest -q tests/test_g4_background_tournament.py
+      - name: Run WS01 immutable tolerance bridge tests
+        run: python -m pytest -q tests/test_rll_ws01_adaptive_numerical_recovery.py tests/test_rll_ws01_distance_integration_tolerance.py
+      - name: Verify G4/G5 prerequisites without fitting
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          from tools.run_g3_dataset_compatibility import build_report
+          from tools.run_g4_background_tournament import load_contract, null_limit_receipt
+          from tools.build_g5_canonical_background_manifest import G5_CONTRACT
+          c = load_contract()
+          n = null_limit_receipt()
+          g3 = build_report()
+          cov = Path(c["datasets"]["pantheon_plus"]["covariance"])
+          print(json.dumps({
+              "models": list(c["models"]),
+              "null_limits_passed": n["passed"],
+              "g3_state": g3.get("state"),
+              "pantheon_full_covariance_present": cov.exists(),
+              "pantheon_covariance_state": "PRESENT" if cov.exists() else "TOKEN_VAZIO_MATERIALIZATION_REQUIRED",
+              "g5_contract_present": G5_CONTRACT.exists(),
+              "claim_allowed": False
+          }, sort_keys=True))
+          assert n["passed"]
+          assert g3.get("state") == "PASS_LIMITED_COMPATIBILITY_BRANCH"
+          assert G5_CONTRACT.exists()
+          PY
+  g4-g5:
+    needs: preflight
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.phase == 'run_g4_g5' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout immutable revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Install bounded numerical runtime
+        run: python -m pip install "numpy>=1.26,<3" "scipy>=1.11,<2"
+      - name: Materialize pinned official Pantheon covariance
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/science/g4_g5
+          python scripts/fetch_pantheon_covariance.py --receipt artifacts/science/g4_g5/pantheon_covariance_materialization.json
+      - name: Re-run frozen G3 compatibility gate
+        run: |
+          python - <<'PY'
+          from tools.run_g3_dataset_compatibility import build_report
+          r=build_report()
+          if r.get("state") != "PASS_LIMITED_COMPATIBILITY_BRANCH":
+              raise SystemExit("G3 prerequisite failed: "+str(r.get("state")))
+          print(r.get("state"))
+          PY
+      - name: Execute six-model G4 background tournament
+        run: python tools/run_g4_background_tournament.py --output artifacts/science/g4_g5/g4_background.json --require-pass
+      - name: Freeze exact G5 likelihood manifest
+        run: python tools/build_g5_canonical_background_manifest.py --g4-receipt artifacts/science/g4_g5/g4_background.json --output artifacts/science/g4_g5/g5_manifest.json --require-ready
+      - name: Verify G4/G5 claim boundary and hashes
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          g4=json.loads(Path("artifacts/science/g4_g5/g4_background.json").read_text())
+          g5=json.loads(Path("artifacts/science/g4_g5/g5_manifest.json").read_text())
+          assert g4["claim_allowed"] is False and g4["scientific_confirmation"] is False
+          assert g5["claim_allowed"] is False and g5["scientific_confirmation"] is False
+          assert g5["state"] == "READY_G5_CANONICAL_BACKGROUND_LIKELIHOOD"
+          assert g5["g4_receipt_sha256"]
+          print(json.dumps({"g4_state":g4["state"],"g5_state":g5["state"],"claim_allowed":False},sort_keys=True))
+          PY
+      - name: Upload G4/G5 evidence
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: rll-g4-g5-background-${{ github.run_id }}
+          path: artifacts/science/g4_g5/
+          if-no-files-found: error
+          retention-days: 30

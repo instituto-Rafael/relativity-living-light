@@ -44,22 +44,102 @@ PANTHEON_CATALOG = ROOT / "data/real/cosmology/pantheon_plus/Pantheon+_Data/4_DI
 PANTHEON_COV = ROOT / "data/real/cosmology/pantheon_plus/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES_STAT+SYS.cov"
 
 C_KM_S = 299_792.458
-OMEGA_R0 = 9.0e-5
-MODEL_ORDER = ("LCDM", "wCDM", "CPL", "GEDE", "IDE_QrhoLambda", "RLL")
-COMMON_NAMES = ("H0", "Omega_m", "omega_b_h2")
-COMMON_BOUNDS = ((60.0, 80.0), (0.10, 0.60), (0.018, 0.026))
-MODEL_SPEC: dict[str, dict[str, Any]] = {
-    "LCDM": {"extra_names": (), "extra_bounds": (), "canonical": (70.0, 0.30, 0.02236)},
-    "wCDM": {"extra_names": ("w",), "extra_bounds": ((-2.0, -0.3),), "canonical": (70.0, 0.30, 0.02236, -1.0)},
-    "CPL": {"extra_names": ("w0", "wa"), "extra_bounds": ((-2.0, -0.3), (-3.0, 3.0)), "canonical": (70.0, 0.30, 0.02236, -1.0, 0.0)},
-    "GEDE": {"extra_names": ("Delta",), "extra_bounds": ((-10.0, 10.0),), "canonical": (70.0, 0.30, 0.02236, 0.0)},
-    "IDE_QrhoLambda": {"extra_names": ("beta",), "extra_bounds": ((-0.15, 0.15),), "canonical": (70.0, 0.30, 0.02236, 0.0)},
-    "RLL": {
-        "extra_names": ("Omega_s0", "z_t", "w_t"),
-        "extra_bounds": ((0.0, 0.25), (0.10, 10.0), (0.05, 2.0)),
-        "canonical": (70.0, 0.30, 0.02236, 0.0, 1.0, 0.30),
-    },
-}
+STRICT_JSON_PATH = ROOT / "tools/strict_json_receipt.py"
+
+def _derive_parameter_runtime(contract: dict[str, Any]) -> dict[str, Any]:
+    """Derive all optimizer parameter metadata from the single G4 authority."""
+    if contract.get("schema") != "rll.g4_background_tournament.v1":
+        raise ValueError("unexpected G4 contract schema")
+    if contract.get("claim_allowed") is not False or contract.get("scientific_confirmation") is not False:
+        raise ValueError("G4 contract cannot promote a scientific claim")
+    common = contract.get("common_parameters")
+    common_order = tuple(contract.get("common_parameter_order", ()))
+    models = contract.get("models")
+    starts = contract.get("canonical_starts")
+    roles = contract.get("parameter_roles", {})
+    optimizer = contract.get("optimizer_policy", {})
+    if not isinstance(common, dict) or not common_order or set(common_order) != set(common):
+        raise ValueError("G4 common parameter order and bounds are inconsistent")
+    if not isinstance(models, dict) or not models or not isinstance(starts, dict) or set(starts) != set(models):
+        raise ValueError("G4 model definitions and canonical starts are inconsistent")
+
+    def checked_bounds(name: str, raw: Any) -> tuple[float, float]:
+        if not isinstance(raw, (list, tuple)) or len(raw) != 2:
+            raise ValueError(f"{name}: expected two finite bounds")
+        low, high = float(raw[0]), float(raw[1])
+        if not (math.isfinite(low) and math.isfinite(high) and low < high):
+            raise ValueError(f"{name}: invalid bounds [{low}, {high}]")
+        return low, high
+
+    common_bounds = tuple(checked_bounds(name, common[name]) for name in common_order)
+    model_spec: dict[str, dict[str, Any]] = {}
+    for model, definition in models.items():
+        specific = definition.get("specific_parameters", {})
+        if not isinstance(specific, dict):
+            raise ValueError(f"{model}: specific_parameters must be an object")
+        extra_names = tuple(specific)
+        extra_bounds = tuple(checked_bounds(f"{model}.{name}", specific[name]) for name in extra_names)
+        names = common_order + extra_names
+        start_map = starts[model]
+        if not isinstance(start_map, dict) or tuple(start_map) != names:
+            raise ValueError(f"{model}: canonical start order must match common + model-specific parameters")
+        canonical = tuple(float(start_map[name]) for name in names)
+        if not all(math.isfinite(value) for value in canonical):
+            raise ValueError(f"{model}: canonical start contains non-finite values")
+        for name, value, (low, high) in zip(names, canonical, common_bounds + extra_bounds, strict=True):
+            if value < low or value > high:
+                raise ValueError(f"{model}.{name}: canonical start outside declared bounds")
+        model_spec[model] = {"extra_names": extra_names, "extra_bounds": extra_bounds, "canonical": canonical}
+
+    fixed = roles.get("fixed", {})
+    nuisance = roles.get("nuisance", {})
+    omega_r0 = float(fixed.get("Omega_r0", math.nan))
+    if not math.isfinite(omega_r0) or omega_r0 < 0:
+        raise ValueError("G4 fixed Omega_r0 must be finite and non-negative")
+    profiled_count = sum(
+        1 for item in nuisance.values()
+        if isinstance(item, dict) and item.get("treatment") == "analytically_profiled" and item.get("counted_in_k") is True
+    )
+    if profiled_count < 1:
+        raise ValueError("G4 must declare at least one profiled nuisance parameter counted in k")
+    required_optimizer = {"method", "gtol", "maxls", "gradient", "starts", "adaptive_search"}
+    if not required_optimizer.issubset(optimizer):
+        raise ValueError(f"G4 optimizer policy missing: {sorted(required_optimizer - set(optimizer))}")
+    if optimizer.get("method") != "L-BFGS-B":
+        raise ValueError("unsupported G4 optimizer method")
+    gtol, maxls = float(optimizer["gtol"]), int(optimizer["maxls"])
+    if not math.isfinite(gtol) or gtol <= 0 or maxls < 1:
+        raise ValueError("invalid G4 optimizer tolerances")
+    adaptive = optimizer["adaptive_search"]
+    if adaptive.get("automatic_recovery_enabled") is not False:
+        raise ValueError("automatic recovery must remain separately implemented and disabled here")
+    forbidden = set(adaptive.get("forbidden_controls", []))
+    required_forbidden = {
+        "physical_parameter_bounds", "prior_density", "dataset_selection",
+        "observed_values", "covariance", "likelihood_definition",
+        "model_order", "parameter_count",
+    }
+    if not required_forbidden.issubset(forbidden):
+        raise ValueError("adaptive policy does not freeze all scientific target-defining controls")
+    return {
+        "model_order": tuple(models),
+        "common_names": common_order,
+        "common_bounds": common_bounds,
+        "model_spec": model_spec,
+        "omega_r0": omega_r0,
+        "profiled_nuisance_count": profiled_count,
+        "optimizer_policy": optimizer,
+    }
+
+_G4_PARAMETER_AUTHORITY = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
+_G4_RUNTIME = _derive_parameter_runtime(_G4_PARAMETER_AUTHORITY)
+MODEL_ORDER = _G4_RUNTIME["model_order"]
+COMMON_NAMES = _G4_RUNTIME["common_names"]
+COMMON_BOUNDS = _G4_RUNTIME["common_bounds"]
+MODEL_SPEC: dict[str, dict[str, Any]] = _G4_RUNTIME["model_spec"]
+OMEGA_R0 = _G4_RUNTIME["omega_r0"]
+PROFILED_NUISANCE_COUNT = _G4_RUNTIME["profiled_nuisance_count"]
+OPTIMIZER_POLICY = _G4_RUNTIME["optimizer_policy"]
 
 
 @dataclass
@@ -273,8 +353,8 @@ def bounds(model: str) -> tuple[tuple[float, float], ...]:
 
 
 def k_for_model(model: str) -> int:
-    # All optimized parameters + one analytically profiled Pantheon M_B.
-    return len(parameter_names(model)) + 1
+    # Count fitted parameters plus contract-declared profiled nuisance terms.
+    return len(parameter_names(model)) + PROFILED_NUISANCE_COUNT
 
 
 def _gede_omega_de(z: np.ndarray | float, omega_de0: float, delta: float, z_t: float) -> np.ndarray:
@@ -509,11 +589,8 @@ def information_criteria(chi2: float, n: int, k: int) -> dict[str, float | int]:
 
 
 NESTED_NULL_EXTRAS = {
-    "wCDM": (-1.0,),
-    "CPL": (-1.0, 0.0),
-    "GEDE": (0.0,),
-    "IDE_QrhoLambda": (0.0,),
-    "RLL": (0.0, 1.0, 0.30),
+    model: tuple(MODEL_SPEC[model]["canonical"][len(COMMON_NAMES):])
+    for model in ("wCDM", "CPL", "GEDE", "IDE_QrhoLambda", "RLL")
 }
 
 
@@ -577,10 +654,15 @@ def fit_model(data: TournamentData, model: str, seeds: Sequence[int], maxiter: i
         result = minimize(
             lambda x: objective_and_gradient(data, model, np.asarray(x, dtype=float)),
             x0,
-            method="L-BFGS-B",
+            method=str(OPTIMIZER_POLICY["method"]),
             jac=True,
             bounds=bounds(model),
-            options={"maxiter": int(maxiter), "ftol": float(ftol), "gtol": 1e-7, "maxls": 30},
+            options={
+                "maxiter": int(maxiter),
+                "ftol": float(ftol),
+                "gtol": float(OPTIMIZER_POLICY["gtol"]),
+                "maxls": int(OPTIMIZER_POLICY["maxls"]),
+            },
         )
         elapsed = time.perf_counter() - started
         try:
@@ -653,12 +735,14 @@ def fit_model(data: TournamentData, model: str, seeds: Sequence[int], maxiter: i
 
 def null_limit_receipt() -> dict[str, Any]:
     z = np.asarray([0.0, 0.1, 0.5, 1.0, 2.33], dtype=float)
-    lcdm = np.asarray([70.0, 0.30, 0.02236])
-    baseline = e2("LCDM", z, lcdm)
+    baseline = np.asarray(MODEL_SPEC["LCDM"]["canonical"], dtype=float)
+    gede_null = np.asarray(MODEL_SPEC["GEDE"]["canonical"], dtype=float)
+    ide_null = np.asarray(MODEL_SPEC["IDE_QrhoLambda"]["canonical"], dtype=float)
+    rll_null = np.asarray(MODEL_SPEC["RLL"]["canonical"], dtype=float)
     checks = {
-        "GEDE_Delta_0": float(np.max(np.abs(e2("GEDE", z, [70.0, 0.30, 0.02236, 0.0]) - baseline))),
-        "IDE_beta_0": float(np.max(np.abs(e2("IDE_QrhoLambda", z, [70.0, 0.30, 0.02236, 0.0]) - baseline))),
-        "RLL_Omega_s0_0": float(np.max(np.abs(e2("RLL", z, [70.0, 0.30, 0.02236, 0.0, 1.0, 0.30]) - baseline))),
+        "GEDE_Delta_0": float(np.max(np.abs(e2("GEDE", z, gede_null) - e2("LCDM", z, baseline)))),
+        "IDE_beta_0": float(np.max(np.abs(e2("IDE_QrhoLambda", z, ide_null) - e2("LCDM", z, baseline)))),
+        "RLL_Omega_s0_0": float(np.max(np.abs(e2("RLL", z, rll_null) - e2("LCDM", z, baseline)))),
     }
     return {"checks": checks, "tolerance": 1e-12, "passed": all(value <= 1e-12 for value in checks.values())}
 
@@ -744,6 +828,18 @@ def build_report(*, seeds: Sequence[int] | None = None, maxiter: int | None = No
             "ftol": ftol,
             "integration_points": integration_points,
             "optimizer": "multistart L-BFGS-B with analytic-profile nuisance and finite-difference physical gradient",
+            "optimizer_settings": {
+                "method": str(OPTIMIZER_POLICY["method"]),
+                "gradient": str(OPTIMIZER_POLICY["gradient"]),
+                "gtol": float(OPTIMIZER_POLICY["gtol"]),
+                "maxls": int(OPTIMIZER_POLICY["maxls"]),
+                "maxiter": maxiter,
+                "ftol": ftol,
+                "seeds": list(seeds),
+                "integration_points": integration_points,
+                "starts": dict(OPTIMIZER_POLICY["starts"]),
+                "adaptive_search": dict(OPTIMIZER_POLICY["adaptive_search"]),
+            },
             "nested_best_fit_anchor": "exact LCDM best parameters injected at each declared null limit",
             "nested_fit_gate": "a nested candidate cannot have chi2 larger than the LCDM best beyond numerical tolerance",
             "nested_failed_models": nested_failed,
@@ -779,23 +875,29 @@ def build_report(*, seeds: Sequence[int] | None = None, maxiter: int | None = No
     }
 
 
+def strict_json_dumps(value: Any) -> str:
+    """Use repository policy: non-finite diagnostics become null, never zero."""
+    strict_json = _module("rll_g4_strict_json_receipt", STRICT_JSON_PATH)
+    return strict_json.dumps(value, indent=2)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run six-model G4 background fairness tournament")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--seeds", default="11,23,37,53,71")
-    parser.add_argument("--maxiter", type=int, default=250)
-    parser.add_argument("--ftol", type=float, default=1e-10)
-    parser.add_argument("--integration-points", type=int, default=4096)
+    parser.add_argument("--seeds", default=None, help="Override contract seeds only for a separately documented sensitivity run")
+    parser.add_argument("--maxiter", type=int, default=None)
+    parser.add_argument("--ftol", type=float, default=None)
+    parser.add_argument("--integration-points", type=int, default=None)
     parser.add_argument("--require-pass", action="store_true")
     args = parser.parse_args()
-    seeds = tuple(int(item) for item in args.seeds.split(",") if item.strip())
+    seeds = None if args.seeds is None else tuple(int(item) for item in args.seeds.split(",") if item.strip())
     try:
         report = build_report(seeds=seeds, maxiter=args.maxiter, ftol=args.ftol, integration_points=args.integration_points)
     except Exception as exc:
         print(f"[rll] BLOCKED_G4_EXCEPTION: {exc}", file=sys.stderr)
         return 2
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+    args.output.write_text(strict_json_dumps(report) + "\n", encoding="utf-8")
     print(f"{report['state']} N={report['datasets']['N_total']} runtime={report['runtime_seconds']:.3f}s")
     for model in MODEL_ORDER:
         row = next(item for item in report["rows"] if item["model"] == model)
