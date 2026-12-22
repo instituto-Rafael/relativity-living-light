@@ -13,7 +13,7 @@ from rx import cosmology
 
 POLICY_PATH = ROOT / "data/contracts/rll_ws01_adaptive_numerical_recovery.v1.json"
 SOURCE_PATH = ROOT / "data/contracts/rll_ws01_distance_integration_tolerance.v1.json"
-OUT = ROOT / "artifacts/science/background/RLL_WS01_ADAPTIVE_NUMERICAL_RECOVERY_RECEIPT.json"
+OUT = ROOT / "artifacts/science/background/RLL_WS01_ADAPTIVE_NUMERICAL_RECOVERY_RECEIPT_V2.json"
 
 
 def sha256(path: Path) -> str:
@@ -107,8 +107,11 @@ def evaluate_level(source, steps):
             }
             rows.append(row)
             if not all(checks.values()):
-                failures.append({"model":label,"z":float(z),
-                    "failed_checks":[key for key, passed in checks.items() if not passed]})
+                failures.append({
+                    "model": label,
+                    "z": float(z),
+                    "failed_checks": [key for key, passed in checks.items() if not passed],
+                })
     return {
         "steps_fine":int(steps),"steps_coarse":coarse_steps,
         "steps_reference_trapezoid":ref_steps,"row_count":len(rows),
@@ -120,20 +123,35 @@ def evaluate_level(source, steps):
     }
 
 
+def summarize_level(result):
+    """Keep every failing model/redshift/check in the compact rung receipt."""
+    failures = result["failures"]
+    failure_bytes = json.dumps(
+        failures, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
+    ).encode("utf-8")
+    return {
+        key: result[key] for key in (
+            "steps_fine", "steps_coarse", "steps_reference_trapezoid", "row_count", "state",
+            "max_relative_fine_vs_trapezoid", "max_relative_fine_vs_direct",
+            "max_relative_coarse_vs_fine", "failure_count"
+        )
+    } | {
+        "failure_details": failures,
+        "failure_details_sha256": hashlib.sha256(failure_bytes).hexdigest(),
+    }
+
+
 def build():
     policy, source = load_policy()
     levels, final = [], None
     for steps in policy["resolution_ladder"]:
         final = evaluate_level(source, int(steps))
-        levels.append({key:final[key] for key in (
-            "steps_fine","steps_coarse","steps_reference_trapezoid","row_count","state",
-            "max_relative_fine_vs_trapezoid","max_relative_fine_vs_direct",
-            "max_relative_coarse_vs_fine","failure_count")})
+        levels.append(summarize_level(final))
         if final["state"].startswith("PASS"):
             break
     passed = bool(final and final["state"].startswith("PASS"))
     return {
-        "schema":"rll.ws01_adaptive_numerical_recovery_receipt.v1",
+        "schema":"rll.ws01_adaptive_numerical_recovery_receipt.v2",
         "state":"PASS_ADAPTIVE_NUMERICAL_RECOVERY" if passed else "FAIL_ADAPTIVE_NUMERICAL_RECOVERY",
         "claim_allowed":False,"scientific_confirmation":False,
         "promotion_scope":"NUMERICAL_INTEGRATION_ONLY" if passed else "NONE",
