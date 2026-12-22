@@ -28,43 +28,26 @@
     "walkers_per_ensemble": 16,
     "steps": 1200,
     "burn": 400,
-    "seeds": [
-      1103,
-      2207,
-      3301,
-      4409
-    ],
+    "seeds": [1103, 2207, 3301, 4409],
     "convergence": {
-      "max_split_Rhat": 1.1,
+      "max_split_Rhat": 1.10,
       "minimum_postburn_samples_per_ensemble": 12800
     },
     "initialization": "independent Gaussian clouds around the G4 best fit with sigma=0.02 of each sampled prior width; clipped strictly inside bounds"
   },
   "free_shape_arm": {
-    "sampled": [
-      "H0",
-      "Omega_m",
-      "omega_b_h2",
-      "Omega_s0",
-      "z_t",
-      "w_t"
-    ],
+    "sampled": ["H0", "Omega_m", "omega_b_h2", "Omega_s0", "z_t", "w_t"],
     "fixed": {}
   },
   "fixed_shape_diagnostic_arm": {
-    "sampled": [
-      "H0",
-      "Omega_m",
-      "omega_b_h2",
-      "Omega_s0"
-    ],
+    "sampled": ["H0", "Omega_m", "omega_b_h2", "Omega_s0"],
     "fixed": {
-      "z_t": 1,
-      "w_t": 0.3
+      "z_t": 1.0,
+      "w_t": 0.30
     },
     "fixed_value_authority": "data/contracts/rll_g4_background_tournament.v1.json -> canonical_starts.RLL (single numerical authority)",
     "interpretation": "Diagnostic removal of null-only shape freedom; not an alternative physical-model claim.",
-    "note": "Diagnostic fixed-shape values are a projection of the canonical G4 RLL start; the G4 contract is authoritative. The values remain preregistered here for backward-compatible execution until the G6 executor is migrated to read them by reference."
+    "note": "Diagnostic fixed-shape values are a projection of the canonical G4 RLL start; G4 is authoritative. Literals remain here for backwards-compatible execution until the G6 consumer is migrated."
   },
   "decision": {
     "supported_limited_when": "free_shape max_Rhat > 1.10 AND fixed_shape max_Rhat <= 1.10",
