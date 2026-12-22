@@ -10,7 +10,7 @@ WRAPPER = ROOT / "tools" / "run_rll_academic_claim_governance.py"
 
 def test_workflow_runs_the_integrated_wrapper_once_without_duplicate_standalone_steps() -> None:
     document = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
-    steps = document["jobs"]["governance"]["steps"]
+    steps = document["jobs"]["validate-academic-parameter-registry"]["steps"]
     names = [step["name"] for step in steps]
 
     assert names.count("Run integrated academic claim governance wrapper") == 1
@@ -36,7 +36,7 @@ def test_integrated_wrapper_owns_both_canonical_checks_and_no_write_mode() -> No
 
 def test_ablation_and_outcome_protocol_steps_remain_present() -> None:
     document = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
-    names = {step["name"] for step in document["jobs"]["governance"]["steps"]}
+    names = {step["name"] for step in document["jobs"]["validate-academic-parameter-registry"]["steps"]}
 
     assert "Validate H0/r_d ablation matrix generator" in names
     assert "Validate outcome action protocol for all possible statuses" in names
