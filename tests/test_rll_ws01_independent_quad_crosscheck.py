@@ -63,6 +63,8 @@ class WS01IndependentQuadCrosscheckTests(unittest.TestCase):
         policy = {
             "candidate": {"resolution_steps": 8192},
             "reference": {
+                "algorithm": "QUADPACK adaptive Gauss-Kronrod quadrature",
+                "coordinate": "direct_redshift_z",
                 "epsabs_integral": 1e-12,
                 "epsrel_integral": 1e-12,
                 "limit": 1000,
