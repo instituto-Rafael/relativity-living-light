@@ -117,3 +117,9 @@ This implementation is being forward-ported onto `rll/lab` without rewriting the
 G4/G5 CI is split into a light PR preflight (unit, null-limit and G3 checks) and an explicit manual full run. The full run materializes the pinned Pantheon+ full STAT+SYS covariance, executes all six background models under the frozen G4 contract, then builds G5 from the exact G4 receipt. It does not include full CMB or growth; those remain blocked until perturbation closure.
 
 No fit is performed by the PR preflight. Any manual G4/G5 execution must retain model failures, per-seed diagnostics, input hashes, and `claim_allowed=false`.
+
+## One-shot full execution run — pending, 2026-12-22
+
+A single, branch-scoped push workflow was added solely to execute G3 → G4 → G5 → G6/H52 in a fixed order after the PR preflight. It has read-only repository permissions, checks out the exact pushed SHA, materializes the pinned full Pantheon covariance, requires each upstream receipt to pass before continuing, preserves the H52 decision as diagnostic only, and uploads the complete evidence bundle. This temporary workflow will be removed after its terminal receipt is read back; the permanent manual-dispatch workflows remain the governed operational path.
+
+No fitting result is asserted in this note until the workflow reaches a terminal state and its artifact/checksums are verified.
