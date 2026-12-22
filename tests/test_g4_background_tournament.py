@@ -127,3 +127,72 @@ def test_g4_lyman_covariance_aligned_to_primary_dm_dh_order():
     left = float(residual @ np.linalg.solve(block.covariance, residual))
     right = float(native_residual @ np.linalg.solve(raw, native_residual))
     assert np.isclose(left, right, rtol=1e-11, atol=1e-11)
+
+
+def test_strict_json_serializer_maps_nonfinite_failed_seed_to_null():
+    mod = load_module()
+    rendered = mod.strict_json_dumps(
+        {
+            "chi2": float("inf"),
+            "M_B_profiled": float("nan"),
+            "claim_allowed": False,
+        }
+    )
+    parsed = json.loads(rendered)
+    assert parsed == {
+        "chi2": None,
+        "M_B_profiled": None,
+        "claim_allowed": False,
+    }
+    assert "Infinity" not in rendered
+    assert "NaN" not in rendered
+
+def test_executable_parameter_space_and_optimizer_are_loaded_from_canonical_contract():
+    contract = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
+    mod = load_module()
+    assert mod.MODEL_ORDER == tuple(contract["models"])
+    assert mod.COMMON_NAMES == tuple(contract["common_parameter_order"])
+    assert mod.COMMON_BOUNDS == tuple(tuple(contract["common_parameters"][name]) for name in mod.COMMON_NAMES)
+    assert mod.OMEGA_R0 == contract["parameter_roles"]["fixed"]["Omega_r0"]
+    assert mod.PROFILED_NUISANCE_COUNT == 1
+    assert mod.OPTIMIZER_POLICY["method"] == contract["optimizer_policy"]["method"]
+    assert mod.OPTIMIZER_POLICY["gtol"] == contract["optimizer_policy"]["gtol"]
+    assert mod.OPTIMIZER_POLICY["maxls"] == contract["optimizer_policy"]["maxls"]
+
+    for model in mod.MODEL_ORDER:
+        definition = contract["models"][model]["specific_parameters"]
+        names = mod.COMMON_NAMES + tuple(definition)
+        expected_bounds = mod.COMMON_BOUNDS + tuple(tuple(definition[name]) for name in definition)
+        expected_start = tuple(contract["canonical_starts"][model][name] for name in names)
+        assert mod.parameter_names(model) == names
+        assert mod.bounds(model) == expected_bounds
+        assert mod.MODEL_SPEC[model]["canonical"] == expected_start
+
+    assert mod.k_for_model("LCDM") == 4
+    assert mod.k_for_model("RLL") == 7
+    adaptive = mod.OPTIMIZER_POLICY["adaptive_search"]
+    assert adaptive["automatic_recovery_enabled"] is False
+    assert {"physical_parameter_bounds", "prior_density", "dataset_selection", "covariance", "likelihood_definition"} <= set(adaptive["forbidden_controls"])
+
+
+def test_nested_null_extras_are_projected_from_canonical_contract():
+    contract = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
+    mod = load_module()
+    for model, extras in mod.NESTED_NULL_EXTRAS.items():
+        expected = tuple(
+            contract["canonical_starts"][model][name]
+            for name in contract["common_parameter_order"][0:] 
+        )
+        names = tuple(contract["models"][model]["specific_parameters"])
+        expected = tuple(contract["canonical_starts"][model][name] for name in names)
+        assert extras == expected
+
+
+
+def test_downstream_resolution_is_reconstructed_from_exact_g4_receipt():
+    mod = load_module()
+    assert mod.integration_points_from_receipt({"method": {"integration_points": 8192}}) == 8192
+    with pytest.raises(ValueError, match="integration_points"):
+        mod.integration_points_from_receipt({"method": {"integration_points": True}})
+    with pytest.raises(ValueError, match="integration_points"):
+        mod.integration_points_from_receipt({"method": {"integration_points": 128}})

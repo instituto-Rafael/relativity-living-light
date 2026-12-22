@@ -364,7 +364,7 @@ def build_report(g4_receipt_path: Path, g5_manifest_path: Path, root: Path = ROO
     required_paths = [g4.HZ_PATH, g4.DESI_POINTS_PATH, g4.DESI_COV_PATH,
                       g4.PANTHEON_CATALOG, g4.PANTHEON_COV, g4.CONTRACT_PATH]
     _verify_g5_inputs(g5_manifest, root, required_paths)
-    data = g4.load_data(integration_points=4096)
+    data = g4.load_data(integration_points=g4.integration_points_from_receipt(g4_receipt))
     _verify_g5_inputs(g5_manifest, root, required_paths)
     best_by_model = {row["model"]: row for row in g4_receipt["rows"]}
     mcmc_cfg = contract["mcmc"]

@@ -1,0 +1,49 @@
+{
+  "schema": "rll.ws01_adaptive_numerical_recovery.v1",
+  "date": "2026-12-22",
+  "state": "PREREGISTERED_EXECUTABLE_FAIL_CLOSED",
+  "claim_allowed": false,
+  "scientific_confirmation": false,
+  "source_contract": "data/contracts/rll_ws01_distance_integration_tolerance.v1.json",
+  "scope": "NUMERICAL_RESOLUTION_RECOVERY_ONLY",
+  "resolution_ladder": [
+    4096,
+    8192,
+    16384,
+    32768,
+    65536
+  ],
+  "reference_steps_multiplier": 4,
+  "checks": [
+    "log1p_simpson_fine_vs_log1p_trapezoid_reference",
+    "log1p_simpson_fine_vs_direct_z_simpson_fine",
+    "log1p_simpson_coarse_vs_log1p_simpson_fine"
+  ],
+  "adaptation_policy": {
+    "trigger": "any preregistered check fails at current resolution",
+    "action": "double numerical integration steps to next declared ladder value",
+    "stop": "all checks pass or ladder is exhausted",
+    "immutable": [
+      "data selection",
+      "model family",
+      "cosmological parameter vectors",
+      "redshift grid",
+      "covariance",
+      "likelihood",
+      "prior bounds",
+      "preregistered rtol",
+      "preregistered atol_mpc",
+      "claim_allowed"
+    ],
+    "posthoc_tolerance_change": "PROHIBITED",
+    "fit_parameter_adaptation": "NOT_PERFORMED",
+    "publication_effect": "NONE"
+  },
+  "receipt_policy": {
+    "record_each_level": true,
+    "record_contract_and_executor_sha256": true,
+    "preserve_negative_result": true,
+    "success_scope": "numerical integration recovery only"
+  },
+  "boundary": "Recovery adapts numerical resolution only. It cannot adapt scientific parameters, priors, data, covariance, model selection, tolerances, and cannot validate cosmological physics."
+}
