@@ -20,6 +20,7 @@ jobs:
       OMP_NUM_THREADS: "1"
       OPENBLAS_NUM_THREADS: "1"
       MKL_NUM_THREADS: "1"
+      RLL_SOURCE_COMMIT: ${{ github.sha }}
     steps:
       - name: Checkout immutable pushed revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -38,7 +39,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install pinned major-version ranges
-        run: python -m pip install --disable-pip-version-check "numpy>=1.26,<2" "scipy>=1.11,<2" "emcee>=3.1,<4" "dynesty>=2.1,<4" "pytest>=8,<10"
+        run: python -m pip install --disable-pip-version-check "numpy>=1.26,<2" "scipy==1.17.0" "emcee>=3.1,<4" "dynesty>=2.1,<4" "pytest>=8,<10"
       - name: Run all gate-focused tests before scientific execution
         run: |
           python -m pytest -q tests/test_g4_background_tournament.py
@@ -52,7 +53,15 @@ jobs:
       - name: Re-run G3 compatibility on materialized primary inputs
         run: python tools/run_g3_dataset_compatibility.py --json --require-pass --output artifacts/science/rll_safe_full/g3_compatibility.json
       - name: Execute six-model frozen G4 background tournament
-        run: python tools/run_g4_background_tournament.py --output artifacts/science/rll_safe_full/g4_background.json --require-pass
+        run: python tools/run_g4_background_tournament.py --integration-points 8192 --output artifacts/science/rll_safe_full/g4_background.json --require-pass
+      - name: Execute preregistered G4 profile-likelihood identifiability
+        run: |
+          set -euo pipefail
+          python tools/run_g4_profile_likelihood_identifiability.py \
+            --g4-receipt artifacts/science/rll_safe_full/g4_background.json \
+            --source-commit "$GITHUB_SHA" \
+            --binding-output artifacts/science/rll_safe_full/g4_profile_binding.json \
+            --output artifacts/science/rll_safe_full/g4_profile_likelihood.json
       - name: Freeze exact G5 canonical background likelihood
         run: python tools/build_g5_canonical_background_manifest.py --g4-receipt artifacts/science/rll_safe_full/g4_background.json --output artifacts/science/rll_safe_full/g5_manifest.json --require-ready
       - name: Execute preregistered G6 H52 two-arm diagnostic
@@ -68,9 +77,16 @@ jobs:
           g4=json.loads((root/"g4_background.json").read_text())
           g5=json.loads((root/"g5_manifest.json").read_text())
           h52=json.loads((root/"h52_receipt.json").read_text())
+          profile=json.loads((root/"g4_profile_likelihood.json").read_text())
+          profile_binding=json.loads((root/"g4_profile_binding.json").read_text())
           assert g3["state"] == "PASS_LIMITED_COMPATIBILITY_BRANCH"
           assert g4["state"] == "PASS_LIMITED_G4_BACKGROUND_TOURNAMENT"
           assert g5["state"] == "READY_G5_CANONICAL_BACKGROUND_LIKELIHOOD"
+          assert profile["state"] == "PASS_LIMITED_PROFILE_LIKELIHOOD_DIAGNOSTIC"
+          assert profile["claim_allowed"] is False and profile["scientific_confirmation"] is False
+          assert profile["negative_results_preserved"] is True
+          assert profile_binding["canonical_g4_source_commit"] == g4["source_commit"]
+          assert profile_binding["canonical_g4_receipt_sha256"] == __import__("hashlib").sha256((root/"g4_background.json").read_bytes()).hexdigest()
           assert h52["claim_allowed"] is False and h52["scientific_confirmation"] is False
           assert h52["threshold_Rhat"] == 1.10
           assert h52["likelihood_identity_preserved"] is True
@@ -84,7 +100,7 @@ jobs:
             "claim_allowed":False
           },sort_keys=True))
           PY
-          sha256sum             artifacts/science/rll_safe_full/pantheon_covariance_materialization.json             artifacts/science/rll_safe_full/g3_compatibility.json             artifacts/science/rll_safe_full/g4_background.json             artifacts/science/rll_safe_full/g5_manifest.json             artifacts/science/rll_safe_full/h52_receipt.json             > artifacts/science/rll_safe_full/CHECKSUMS.sha256
+          sha256sum             artifacts/science/rll_safe_full/pantheon_covariance_materialization.json             artifacts/science/rll_safe_full/g3_compatibility.json             artifacts/science/rll_safe_full/g4_background.json             artifacts/science/rll_safe_full/g4_profile_binding.json             artifacts/science/rll_safe_full/g4_profile_likelihood.json             artifacts/science/rll_safe_full/g5_manifest.json             artifacts/science/rll_safe_full/h52_receipt.json             > artifacts/science/rll_safe_full/CHECKSUMS.sha256
       - name: Upload full G3/G4/G5/G6 evidence bundle
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:

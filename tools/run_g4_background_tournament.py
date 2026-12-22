@@ -342,6 +342,15 @@ def load_data(integration_points: int = 4096) -> TournamentData:
     return TournamentData(pantheon=pantheon, cc=cc, desi=desi, integration_grid=grid)
 
 
+def integration_points_from_receipt(receipt: dict[str, Any]) -> int:
+    """Return the exact numerical integration resolution recorded by G4."""
+    method = receipt.get("method", {})
+    points = method.get("integration_points") if isinstance(method, dict) else None
+    if isinstance(points, bool) or not isinstance(points, int) or points < 256:
+        raise ValueError("G4 receipt has no valid integration_points value")
+    return points
+
+
 def parameter_names(model: str) -> tuple[str, ...]:
     spec = MODEL_SPEC[model]
     return COMMON_NAMES + tuple(spec["extra_names"])
@@ -810,6 +819,8 @@ def build_report(*, seeds: Sequence[int] | None = None, maxiter: int | None = No
         "claim_allowed": False,
         "scientific_confirmation": False,
         "publication_effect": "NONE",
+        "source_commit": os.environ.get("RLL_SOURCE_COMMIT", ""),
+        "executor_sha256": sha256_file(Path(__file__).resolve()),
         "runtime_seconds": time.perf_counter() - started,
         "g3_prerequisite_state": g3["state"],
         "datasets": {

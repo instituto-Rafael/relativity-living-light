@@ -241,7 +241,7 @@ def build_report(g4_receipt_path: Path, g5_manifest_path: Path, root: Path = ROO
     g5 = _validate_manifest(g4_receipt_path, g5_manifest_path, root)
     g4_receipt = _json(g4_receipt_path)
     best = next(row for row in g4_receipt["rows"] if row["model"] == "RLL")
-    data = g4.load_data(integration_points=4096)
+    data = g4.load_data(integration_points=g4.integration_points_from_receipt(g4_receipt))
 
     cfg = contract["mcmc"]
     seeds = [int(value) for value in cfg["seeds"]]

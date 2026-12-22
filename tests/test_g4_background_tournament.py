@@ -186,3 +186,13 @@ def test_nested_null_extras_are_projected_from_canonical_contract():
         names = tuple(contract["models"][model]["specific_parameters"])
         expected = tuple(contract["canonical_starts"][model][name] for name in names)
         assert extras == expected
+
+
+
+def test_downstream_resolution_is_reconstructed_from_exact_g4_receipt():
+    mod = load_module()
+    assert mod.integration_points_from_receipt({"method": {"integration_points": 8192}}) == 8192
+    with pytest.raises(ValueError, match="integration_points"):
+        mod.integration_points_from_receipt({"method": {"integration_points": True}})
+    with pytest.raises(ValueError, match="integration_points"):
+        mod.integration_points_from_receipt({"method": {"integration_points": 128}})
