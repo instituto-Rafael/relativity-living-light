@@ -49,8 +49,10 @@ jobs:
         run: python -m pip install "numpy>=1.26,<3" "scipy>=1.11,<2" "pytest>=8,<10"
       - name: Run contract and model-boundary tests
         run: python -m pytest -q tests/test_g4_background_tournament.py
-      - name: Run WS01 immutable tolerance bridge tests
-        run: python -m pytest -q tests/test_rll_ws01_adaptive_numerical_recovery.py tests/test_rll_ws01_distance_integration_tolerance.py
+      - name: Run WS01 historical negative and adaptive successor tests
+        run: |
+          python -m unittest tests.test_rll_ws01_distance_integration_tolerance -v
+          python -m pytest -q tests/test_rll_ws01_adaptive_numerical_recovery.py tests/test_rll_ws01_distance_integration_tolerance_adaptive.py
       - name: Verify G4/G5 prerequisites without fitting
         run: |
           python - <<'PY'

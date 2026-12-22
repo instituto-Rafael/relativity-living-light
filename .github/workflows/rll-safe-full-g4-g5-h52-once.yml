@@ -42,7 +42,8 @@ jobs:
       - name: Run all gate-focused tests before scientific execution
         run: |
           python -m pytest -q tests/test_g4_background_tournament.py
-          python -m pytest -q tests/test_rll_ws01_adaptive_numerical_recovery.py tests/test_rll_ws01_distance_integration_tolerance.py
+          python -m unittest tests.test_rll_ws01_distance_integration_tolerance -v
+          python -m pytest -q tests/test_rll_ws01_adaptive_numerical_recovery.py tests/test_rll_ws01_distance_integration_tolerance_adaptive.py
           python -m pytest -q tests/test_g6_h52_nonidentifiability.py
       - name: Materialize pinned official Pantheon+ STAT+SYS covariance
         run: |

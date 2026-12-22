@@ -6,10 +6,11 @@ on:
     paths:
       - "data/contracts/rll_ws01_adaptive_numerical_recovery.v1.json"
       - "data/contracts/rll_ws01_distance_integration_tolerance.v1.json"
-      - "data/contracts/rll_ws01_distance_integration_tolerance.v1.json"
       - "tools/rll_ws01_adaptive_numerical_recovery.py"
+      - "tools/rll_ws01_distance_integration_tolerance_adaptive.py"
       - "tools/rll_ws01_distance_integration_tolerance.py"
       - "tests/test_rll_ws01_adaptive_numerical_recovery.py"
+      - "tests/test_rll_ws01_distance_integration_tolerance_adaptive.py"
       - "tests/test_rll_ws01_distance_integration_tolerance.py"
       - ".github/workflows/rll-ws01-adaptive-numerical-recovery.yml"
 
@@ -46,7 +47,10 @@ jobs:
           python-version: "3.12"
 
       - name: Test adaptive recovery policy
-        run: python -m unittest tests.test_rll_ws01_adaptive_numerical_recovery -v
+        run: |
+          python -m unittest tests.test_rll_ws01_adaptive_numerical_recovery -v
+          python -m unittest tests.test_rll_ws01_distance_integration_tolerance -v
+          python -m unittest tests.test_rll_ws01_distance_integration_tolerance_adaptive -v
 
       - name: Execute preregistered adaptive numerical recovery
         run: python tools/rll_ws01_adaptive_numerical_recovery.py --write

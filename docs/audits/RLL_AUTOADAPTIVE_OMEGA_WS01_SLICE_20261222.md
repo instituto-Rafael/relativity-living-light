@@ -105,3 +105,12 @@ This document's preceding CI observations are historical and retained. The imple
 - This forward-port does not rewrite the historical PRs, modify `main`, or bypass the lab → integration → release → main maturity chain.
 
 Current state at this documentation commit: `IMPLEMENTED_CANDIDATE; exact-head CI pending`. G4/G5 model fitting, G6/H52 posterior execution and branch maturity are not marked complete until terminal artifacts are read back.
+
+
+## Non-regression correction — retain the historical WS01 V1 negative control
+
+The governance quality gate exposed a path-compatibility requirement: `tools/rll_ws01_distance_integration_tolerance.py` and `tests/test_rll_ws01_distance_integration_tolerance.py` are the historical fixed-resolution V1 negative control. They remain at their original paths and contents so the predecessor failure can still be reproduced. The adaptive wrapper and tests are separate successor paths:
+- `tools/rll_ws01_distance_integration_tolerance_adaptive.py`
+- `tests/test_rll_ws01_distance_integration_tolerance_adaptive.py`
+
+The adaptive workflow invokes both the predecessor and successor suites. The V1 expected failure is evidence to preserve, not an error to erase; the adaptive V2 pass does not rewrite it.
