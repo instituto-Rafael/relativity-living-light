@@ -1,8 +1,12 @@
 import hashlib
 import json
 import unittest
+from unittest.mock import patch
+
+from rx import cosmology
 
 from tools.rll_ws01_adaptive_numerical_recovery import (
+    evaluate_level,
     load_policy,
     summarize_level,
     tolerance_ok,
@@ -79,6 +83,39 @@ class WS01AdaptiveNumericalRecoveryTests(unittest.TestCase):
         self.assertEqual(summary["failure_count"], 0)
         self.assertEqual(summary["failure_details"], [])
 
+
+    @staticmethod
+    def _minimal_source():
+        return {
+            "omega_r": 9.18e-5,
+            "tolerance": {"rtol": 1e-6, "atol_mpc": 0.001},
+            "steps": {"fine": 4, "coarse": 2},
+            "models": {"LCDM": [67.4, 0.315, 0.02236, 0.8]},
+            "redshift_grid": [0.5],
+        }
+
+    def test_evaluate_level_restores_global_omega_r_after_success(self):
+        original_orad = cosmology.ORAD
+        try:
+            cosmology.ORAD = 9.1e-5
+            with patch.object(cosmology, "comoving_distance_mpc", return_value=1.0), \
+                 patch("tools.rll_ws01_adaptive_numerical_recovery.distance_trapezoid_log1p", return_value=1.0):
+                result = evaluate_level(self._minimal_source(), 4)
+            self.assertEqual(result["state"], "PASS_PREREGISTERED_DISTANCE_TOLERANCE")
+            self.assertEqual(cosmology.ORAD, 9.1e-5)
+        finally:
+            cosmology.ORAD = original_orad
+
+    def test_evaluate_level_restores_global_omega_r_after_exception(self):
+        original_orad = cosmology.ORAD
+        try:
+            cosmology.ORAD = 9.1e-5
+            with patch.object(cosmology, "comoving_distance_mpc", side_effect=RuntimeError("sentinel")):
+                with self.assertRaisesRegex(RuntimeError, "sentinel"):
+                    evaluate_level(self._minimal_source(), 4)
+            self.assertEqual(cosmology.ORAD, 9.1e-5)
+        finally:
+            cosmology.ORAD = original_orad
 
 if __name__ == "__main__":
     unittest.main()
