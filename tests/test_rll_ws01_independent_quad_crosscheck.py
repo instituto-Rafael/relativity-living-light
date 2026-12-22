@@ -9,6 +9,8 @@ from tools.rll_ws01_independent_quad_crosscheck import (
     load_contracts,
     scipy_quad_direct_distance,
     tolerance_ok,
+    SOURCE_PATH,
+    sha256,
 )
 
 
@@ -73,7 +75,7 @@ class WS01IndependentQuadCrosscheckTests(unittest.TestCase):
             "scientific_confirmation": False,
             "tolerance_changed": False,
             "source_tolerance": source["tolerance"],
-            "source_contract_sha256": "not-validated-by-evaluate",
+            "source_contract_sha256": sha256(SOURCE_PATH),
             "final_level": {
                 "state": "PASS_PREREGISTERED_DISTANCE_TOLERANCE",
                 "steps_fine": 8192,
