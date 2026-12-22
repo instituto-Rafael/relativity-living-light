@@ -1,5 +1,5 @@
 import unittest
-from tools.rll_ws01_distance_integration_tolerance import build, load
+from tools.rll_ws01_distance_integration_tolerance_adaptive import build, load
 from tools.rll_ws01_adaptive_numerical_recovery import build as build_adaptive
 
 class WS01DistanceToleranceTests(unittest.TestCase):
