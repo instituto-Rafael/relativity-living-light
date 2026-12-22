@@ -769,7 +769,8 @@ def build_report(*, seeds: Sequence[int] | None = None, maxiter: int | None = No
             "maxiter": maxiter,
             "ftol": ftol,
             "integration_points": integration_points,
-            "optimizer": {
+            "optimizer": "multistart L-BFGS-B with analytic-profile nuisance and finite-difference physical gradient",
+            "optimizer_settings": {
                 "method": str(OPTIMIZER_POLICY["method"]),
                 "gradient": str(OPTIMIZER_POLICY["gradient"]),
                 "gtol": float(OPTIMIZER_POLICY["gtol"]),
