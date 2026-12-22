@@ -1,0 +1,56 @@
+{
+  "schema": "rll.ws01.independent_quad_crosscheck.v1",
+  "date": "2026-12-22",
+  "state": "PREREGISTERED_BEFORE_INDEPENDENT_QUAD_EXECUTION",
+  "claim_allowed": false,
+  "scientific_confirmation": false,
+  "scope": "INDEPENDENT_QUADRATURE_CROSSCHECK_ONLY",
+  "historical_relation": "This is a new successor check after the WS01 V1/V2 diagnostics; it does not rewrite or erase their outcomes.",
+  "source_contract": "data/contracts/rll_ws01_distance_integration_tolerance.v1.json",
+  "adaptive_recovery_contract": "data/contracts/rll_ws01_adaptive_numerical_recovery.v1.json",
+  "adaptive_receipt": "artifacts/science/background/RLL_WS01_ADAPTIVE_NUMERICAL_RECOVERY_RECEIPT_V2.json",
+  "candidate": {
+    "method": "rx.cosmology.comoving_distance_mpc",
+    "integration_mode": "log1p",
+    "resolution_steps": 8192,
+    "selection": "The first successful rung recorded by the unchanged WS01 adaptive recovery receipt."
+  },
+  "reference": {
+    "implementation": "scipy.integrate.quad",
+    "scipy_version": "1.17.0",
+    "algorithm": "QUADPACK adaptive Gauss-Kronrod quadrature",
+    "coordinate": "direct_redshift_z",
+    "integrand": "1 / sqrt(rx.cosmology.e2(model, z, frozen_parameter_vector))",
+    "interval": "[0, z]",
+    "epsabs_integral": 1e-12,
+    "epsrel_integral": 1e-12,
+    "limit": 1000,
+    "full_output": true,
+    "nonconvergence": "FAIL_CLOSED"
+  },
+  "acceptance": {
+    "row_count": 33,
+    "require_every_model_redshift_pair": true,
+    "formula": "abs(candidate-reference) <= atol_mpc + rtol*abs(reference)",
+    "tolerance_source": "data/contracts/rll_ws01_distance_integration_tolerance.v1.json",
+    "tolerance_mutation": "PROHIBITED"
+  },
+  "immutable": [
+    "source model vectors",
+    "radiation density",
+    "redshift grid",
+    "model equations",
+    "candidate resolution",
+    "rtol",
+    "atol_mpc",
+    "claim_allowed"
+  ],
+  "receipt_policy": {
+    "record_each_model_redshift_result": true,
+    "record_quad_error_estimate": true,
+    "record_quad_evaluations_and_subintervals": true,
+    "record_source_policy_executor_sha256": true,
+    "preserve_failures": true
+  },
+  "boundary": "This check independently validates the quadrature algorithm against QUADPACK while reusing the project cosmology E2 kernel. It is not an independent implementation of the physical model, a CLASS/CAMB comparison, a full likelihood validation, or scientific confirmation."
+}
