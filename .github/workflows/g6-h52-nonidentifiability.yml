@@ -122,7 +122,7 @@ jobs:
           assert d["threshold_Rhat"] == 1.10
           print(json.dumps({"state":d["state"],"comparison":d["comparison"],"claim_allowed":False},sort_keys=True))
           PY
-          sha256sum artifacts/science/g6_h52/* > artifacts/science/g6_h52/CHECKSUMS.sha256
+          sha256sum artifacts/science/g6_h52/pantheon_covariance_materialization.json artifacts/science/g6_h52/g4_background.json artifacts/science/g6_h52/g5_manifest.json artifacts/science/g6_h52/h52_receipt.json > artifacts/science/g6_h52/CHECKSUMS.sha256
       - name: Upload H52 evidence
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:

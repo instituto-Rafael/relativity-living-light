@@ -90,3 +90,18 @@ Separate push-triggered workflows on the same branch also reported failures in `
 The stacked PR #1297 remains a draft based directly on `main`, and the earlier Branch Maturity/Transit Tower results blocked that direct promotion route. PR #1298 also remains draft/unmerged. No branch topology, merge policy or scientific claim boundary was bypassed.
 
 **Current decision:** `PASS_EXACT_HEAD_WS01_NUMERICAL_RECOVERY`; `claim_allowed=false`; `PROMOTION_PENDING_AUTHORIZED_BRANCH_TOPOLOGY_AND_REMAINING_SCIENTIFIC_GATES`.
+
+
+## Forward-port to the canonical lab route — 2026-12-22
+
+This document's preceding CI observations are historical and retained. The implementation has been forward-ported onto a new non-protected work branch based on the observed `rll/lab` commit `edce40b2b088eddee143484340bb982b3fbbb24f`, rather than retargeting the main-derived stacked PR.
+
+- New branch: `work/rll-safe-gates-forwardport-20261222`.
+- WS01 v2 uses explicit immutable-head checkout and row-level failure details.
+- G4 numerical parameters, starts, fixed constants, nuisance count, and optimizer controls now derive from the G4 contract; existing laboratory nested-fit checks and tests are retained.
+- G4/G5 has a lightweight PR preflight and a separate manual full run. The full run materializes the pinned full Pantheon STAT+SYS covariance before fitting and freezes the exact G5 manifest.
+- G6/H52 is a separate fail-closed manual diagnostic with PR smoke tests. Its fixed-shape controls are checked against G4's canonical RLL start; no H52 result is promoted before fresh G4/G5 hashes are generated.
+- Workflows use read-only GitHub permissions, exact-head checkout for PR validation, immutable tolerance, and `claim_allowed=false`.
+- This forward-port does not rewrite the historical PRs, modify `main`, or bypass the lab → integration → release → main maturity chain.
+
+Current state at this documentation commit: `IMPLEMENTED_CANDIDATE; exact-head CI pending`. G4/G5 model fitting, G6/H52 posterior execution and branch maturity are not marked complete until terminal artifacts are read back.
