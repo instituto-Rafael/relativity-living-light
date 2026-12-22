@@ -5,6 +5,9 @@ on:
   pull_request:
     paths:
       - "data/contracts/rll_ws01_adaptive_numerical_recovery.v1.json"
+      - "data/contracts/rll_ws01_independent_quad_crosscheck.v1.json"
+      - "tools/rll_ws01_independent_quad_crosscheck.py"
+      - "tests/test_rll_ws01_independent_quad_crosscheck.py"
       - "data/contracts/rll_ws01_distance_integration_tolerance.v1.json"
       - "tools/rll_ws01_adaptive_numerical_recovery.py"
       - "tools/rll_ws01_distance_integration_tolerance_adaptive.py"
@@ -46,14 +49,54 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install pinned SciPy QUADPACK reference
+        run: python -m pip install --disable-pip-version-check "scipy==1.17.0"
+
       - name: Test adaptive recovery policy
         run: |
           python -m unittest tests.test_rll_ws01_adaptive_numerical_recovery -v
           python -m unittest tests.test_rll_ws01_distance_integration_tolerance -v
           python -m unittest tests.test_rll_ws01_distance_integration_tolerance_adaptive -v
+          python -m unittest tests.test_rll_ws01_independent_quad_crosscheck -v
 
       - name: Execute preregistered adaptive numerical recovery
         run: python tools/rll_ws01_adaptive_numerical_recovery.py --write
+
+      - name: Execute independent QUADPACK cross-check
+        id: independent-quad
+        run: |
+          set +e
+          python tools/rll_ws01_independent_quad_crosscheck.py --write
+          status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Verify independent QUADPACK receipt boundary and completeness
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          receipt = json.loads(Path("artifacts/science/background/RLL_WS01_INDEPENDENT_QUAD_CROSSCHECK_RECEIPT_V1.json").read_text())
+          source = json.loads(Path("data/contracts/rll_ws01_distance_integration_tolerance.v1.json").read_text())
+          assert receipt["schema"] == "rll.ws01.independent_quad_crosscheck_receipt.v1"
+          assert receipt["claim_allowed"] is False
+          assert receipt["scientific_confirmation"] is False
+          assert receipt["tolerance_changed"] is False
+          assert receipt["tolerance"] == source["tolerance"]
+          assert receipt["row_count"] == 33
+          assert receipt["expected_row_count"] == 33
+          assert receipt["failure_count"] == len(receipt["failures"])
+          assert len(receipt["rows"]) == 33
+          print(json.dumps({
+            "state": receipt["state"],
+            "row_count": receipt["row_count"],
+            "max_relative_difference": receipt["max_relative_difference"],
+            "max_quad_error_estimate_mpc": receipt["max_quad_error_estimate_mpc"],
+            "failure_count": receipt["failure_count"],
+            "claim_allowed": receipt["claim_allowed"]
+          }, sort_keys=True))
+          PY
 
       - name: Verify receipt boundary, failure detail, and immutable tolerance
         run: |
@@ -88,16 +131,28 @@ jobs:
           sha256sum \
             data/contracts/rll_ws01_adaptive_numerical_recovery.v1.json \
             data/contracts/rll_ws01_distance_integration_tolerance.v1.json \
+            data/contracts/rll_ws01_independent_quad_crosscheck.v1.json \
             tools/rll_ws01_adaptive_numerical_recovery.py \
+            tools/rll_ws01_independent_quad_crosscheck.py \
             artifacts/science/background/RLL_WS01_ADAPTIVE_NUMERICAL_RECOVERY_RECEIPT_V2.json \
+            artifacts/science/background/RLL_WS01_INDEPENDENT_QUAD_CROSSCHECK_RECEIPT_V1.json \
             > artifacts/science/background/CHECKSUMS_V2.sha256
 
-      - name: Upload adaptive recovery receipt
+      - name: Upload adaptive and independent quadrature receipts
+        if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: rll-ws01-adaptive-recovery-v2-${{ github.run_id }}
+          name: rll-ws01-adaptive-independent-quad-v1-${{ github.run_id }}
           path: |
             artifacts/science/background/RLL_WS01_ADAPTIVE_NUMERICAL_RECOVERY_RECEIPT_V2.json
+            artifacts/science/background/RLL_WS01_INDEPENDENT_QUAD_CROSSCHECK_RECEIPT_V1.json
             artifacts/science/background/CHECKSUMS_V2.sha256
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
+
+      - name: Enforce independent QUADPACK tolerance
+        if: always()
+        env:
+          QUAD_STATUS: ${{ steps.independent-quad.outputs.status }}
+        run: |
+          test "$QUAD_STATUS" = "0"
