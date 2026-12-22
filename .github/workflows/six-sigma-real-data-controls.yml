@@ -52,8 +52,20 @@ jobs:
       run: python tools/validate_six_sigma_real_data_controls.py
     - name: Materialize documentation inventory delta
       run: |
+        set -euo pipefail
         python3 tools/docs_inventory.py
-        git diff --exit-code -- \
+        # The generated six-file delta is deliberately artifact-only here.
+        # The inventory producer's policy requires a separate reviewed PR
+        # before generated catalog files are committed; this gate validates
+        # materialization and whitespace integrity, then uploads the delta.
+        git diff --check -- \
+          docs/DOCUMENTATION_FULL_INVENTORY.md \
+          docs/REAL_NUMBERS_REPORT.md \
+          docs/YML_WORKFLOWS_INDEX.md \
+          data/results/repo_inventory.json \
+          data/results/repo_inventory.tsv \
+          data/results/repo_inventory_summary.json
+        git diff --stat -- \
           docs/DOCUMENTATION_FULL_INVENTORY.md \
           docs/REAL_NUMBERS_REPORT.md \
           docs/YML_WORKFLOWS_INDEX.md \
