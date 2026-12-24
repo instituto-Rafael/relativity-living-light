@@ -294,6 +294,62 @@ class MultimessengerObservationTests(unittest.TestCase):
         with self.assertRaises(Exception):
             Draft202012Validator(schema).validate(fixture)
 
+    def test_desi_sample_count_rejects_boolean(self):
+        data = base("DESI_DR1_PHOTON_SPECTRUM", "PHOTON", "spectral_observation_input")
+        data["measurement"] = {
+            "spectral_axis": {"kind": "wavelength", "unit": "Angstrom", "sample_count": True},
+            "flux": {"unit": "flux_unit", "sample_count": True},
+            "inverse_variance": {"unit": "inverse_flux_variance", "sample_count": True},
+            "mask": {"unit": "bitmask", "sample_count": True},
+            "resolution_matrix": {"uri": "https://example.invalid/lsf", "sha256": None},
+        }
+        data["calibration"].update({
+            "wavelength_solution": "synthetic",
+            "flux_calibration": "synthetic",
+            "sky_subtraction": "synthetic",
+            "instrument_response": "synthetic_lsf_psf",
+        })
+        with self.assertRaises(ManifestError):
+            validate_manifest(data)
+
+    def test_icecube_rejects_out_of_range_coordinates_and_event_time(self):
+        data = base("ICECUBE_TRACK_NEUTRINO", "NEUTRINO", "neutrino_observation_input")
+        data["measurement"] = {
+            "event_time_utc": "2026-01-01T00:00:30Z",
+            "right_ascension_deg": -1.0,
+            "declination_deg": -5.0,
+            "energy_estimator_GeV": 1000.0,
+            "event_selection": "synthetic_track_selection",
+        }
+        for key in ("effective_area", "energy_response", "angular_response", "atmospheric_muon_background", "atmospheric_neutrino_background", "ice_optical_model", "dom_response"):
+            data["instrument"][key] = {"uri": "https://example.invalid/" + key, "sha256": None}
+        with self.assertRaises(ManifestError):
+            validate_manifest(data)
+        data["measurement"]["right_ascension_deg"] = 12.0
+        data["measurement"]["event_time_utc"] = "2026-01-01T00:02:00Z"
+        with self.assertRaises(ManifestError):
+            validate_manifest(data)
+
+    def test_environment_measurements_reject_boolean_values_and_negative_uncertainty(self):
+        data = base("ENVIRONMENTAL_EXPOSURE_CONTEXT", "ENVIRONMENTAL_STATE", "instrument_calibration_covariate_only")
+        data["instrument"]["site_id"] = "synthetic-site"
+        data["context_domain"] = "OPTICAL_SITE_ATMOSPHERE"
+        data["measurement"]["variables"] = [
+            {"name": "air_temperature", "value": True, "unit": "degC", "uncertainty": 0.2, "valid": True}
+        ]
+        data["linked_observations"] = [{
+            "id": "synthetic-desi-exposure",
+            "route_id": "DESI_DR1_PHOTON_SPECTRUM",
+            "site_id": "synthetic-site",
+            "time_window": data["time_window"],
+        }]
+        with self.assertRaises(ManifestError):
+            validate_manifest(data)
+        data["measurement"]["variables"][0]["value"] = 10.0
+        data["measurement"]["variables"][0]["uncertainty"] = -0.2
+        with self.assertRaises(ManifestError):
+            validate_manifest(data)
+
 
 if __name__ == "__main__":
     unittest.main()
