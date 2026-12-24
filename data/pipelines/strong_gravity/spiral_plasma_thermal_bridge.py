@@ -8,7 +8,7 @@ as an external AC drive and never as an atomic transition frequency.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from math import cos, exp, log, pi, sqrt
+from math import cos, exp, isfinite, log, pi, sqrt
 from typing import Dict, Iterable, Tuple
 
 ELEMENTARY_CHARGE_C = 1.602176634e-19
@@ -22,6 +22,18 @@ SPIRAL_RATIO = sqrt(3.0) / 2.0
 SPIRAL_SECTOR_RAD = pi / 3.0
 
 
+def _require_finite(name: str, value: float) -> None:
+    if not isfinite(value):
+        raise ValueError(f"{name} must be finite")
+
+
+def _vector3(values: Tuple[float, float, float], name: str) -> Tuple[float, float, float]:
+    data = tuple(float(value) for value in values)
+    if len(data) != 3 or not all(isfinite(value) for value in data):
+        raise ValueError(f"{name} must contain three finite components")
+    return data[0], data[1], data[2]
+
+
 @dataclass(frozen=True)
 class PlasmaState:
     electron_density_m3: float
@@ -31,12 +43,17 @@ class PlasmaState:
     ionization_fraction: float
 
     def validate(self) -> None:
-        if self.electron_density_m3 <= 0.0:
-            raise ValueError("electron_density_m3 must be positive")
-        if self.electron_temperature_k <= 0.0:
-            raise ValueError("electron_temperature_k must be positive")
-        if self.effective_collision_hz <= 0.0:
-            raise ValueError("effective_collision_hz must be positive")
+        positive = {
+            "electron_density_m3": self.electron_density_m3,
+            "electron_temperature_k": self.electron_temperature_k,
+            "effective_collision_hz": self.effective_collision_hz,
+        }
+        for name, value in positive.items():
+            _require_finite(name, value)
+            if value <= 0.0:
+                raise ValueError(f"{name} must be positive")
+        _require_finite("magnetic_field_t", self.magnetic_field_t)
+        _require_finite("ionization_fraction", self.ionization_fraction)
         if not 0.0 <= self.ionization_fraction <= 1.0:
             raise ValueError("ionization_fraction must be in [0, 1]")
 
@@ -48,6 +65,9 @@ class DriveComponent:
     phase_rad: float = 0.0
 
     def validate(self) -> None:
+        _require_finite("frequency_hz", self.frequency_hz)
+        _require_finite("electric_field_v_m", self.electric_field_v_m)
+        _require_finite("phase_rad", self.phase_rad)
         if self.frequency_hz <= 0.0:
             raise ValueError("frequency_hz must be positive")
         if self.electric_field_v_m < 0.0:
@@ -66,8 +86,15 @@ class ThermalBudget:
     outflow_w_m3: float = 0.0
 
     def validate(self) -> None:
+        _require_finite("heat_capacity_j_m3_k", self.heat_capacity_j_m3_k)
         if self.heat_capacity_j_m3_k <= 0.0:
             raise ValueError("heat_capacity_j_m3_k must be positive")
+        for name in (
+            "compression_w_m3", "gravity_w_m3", "reconnection_w_m3",
+            "radiation_absorption_w_m3", "nonlinear_mixing_w_m3",
+            "cooling_w_m3", "outflow_w_m3",
+        ):
+            _require_finite(name, getattr(self, name))
 
 
 @dataclass(frozen=True)
@@ -100,16 +127,21 @@ class BridgeResult:
 
 
 def angular_frequency(frequency_hz: float) -> float:
+    _require_finite("frequency_hz", frequency_hz)
     if frequency_hz <= 0.0:
         raise ValueError("frequency_hz must be positive")
     return 2.0 * pi * frequency_hz
 
 
 def photon_energy_ev(frequency_hz: float) -> float:
+    _require_finite("frequency_hz", frequency_hz)
+    if frequency_hz < 0.0:
+        raise ValueError("frequency_hz must be non-negative")
     return PLANCK_EV_S * frequency_hz
 
 
 def mev_to_hz(energy_mev: float) -> float:
+    _require_finite("energy_mev", energy_mev)
     if energy_mev <= 0.0:
         raise ValueError("energy_mev must be positive")
     return (energy_mev * 1.0e-3) / PLANCK_EV_S
@@ -117,6 +149,8 @@ def mev_to_hz(energy_mev: float) -> float:
 
 def spiral_radius(radius0_m: float, phi_rad: float) -> float:
     """Continuous form of r_n = r_0 (sqrt(3)/2)^n at 60-degree sectors."""
+    _require_finite("radius0_m", radius0_m)
+    _require_finite("phi_rad", phi_rad)
     if radius0_m <= 0.0:
         raise ValueError("radius0_m must be positive")
     exponent = log(SPIRAL_RATIO) * (phi_rad / SPIRAL_SECTOR_RAD)
@@ -164,10 +198,11 @@ def biermann_source_t_s(
     grad_temperature_k_m: Tuple[float, float, float],
 ) -> float:
     """Magnitude of -(k_B/e)(grad n_e x grad T_e)/n_e in tesla/second."""
+    _require_finite("electron_density_m3", electron_density_m3)
     if electron_density_m3 <= 0.0:
         raise ValueError("electron_density_m3 must be positive")
-    ax, ay, az = grad_density_m4
-    bx, by, bz = grad_temperature_k_m
+    ax, ay, az = _vector3(grad_density_m4, "grad_density_m4")
+    bx, by, bz = _vector3(grad_temperature_k_m, "grad_temperature_k_m")
     cross = (
         ay * bz - az * by,
         az * bx - ax * bz,
@@ -203,6 +238,7 @@ def harmonic_drive_value(
     fundamental: DriveComponent,
     second_harmonic: DriveComponent,
 ) -> float:
+    _require_finite("time_s", time_s)
     fundamental.validate()
     second_harmonic.validate()
     if abs(second_harmonic.frequency_hz - 2.0 * fundamental.frequency_hz) > 1.0e-9:
