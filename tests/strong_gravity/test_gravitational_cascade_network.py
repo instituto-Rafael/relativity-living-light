@@ -75,23 +75,23 @@ def test_input_guards_block_superluminal_parameters():
 
 
 def test_non_finite_node_and_edge_inputs_are_rejected():
-    for node in (
-        Node("A", float("nan"), 1.0),
-        Node("A", 1.0, float("inf")),
+    for make_node in (
+        lambda: Node("A", float("nan"), 1.0),
+        lambda: Node("A", 1.0, float("inf")),
     ):
         try:
-            node.__post_init__()
+            make_node()
         except ValueError:
             pass
         else:
             raise AssertionError("non-finite node energy must fail closed")
 
-    for edge in (
-        Edge("A", "B", float("nan"), 0.5),
-        Edge("A", "B", 1.0, float("inf")),
+    for make_edge in (
+        lambda: Edge("A", "B", float("nan"), 0.5),
+        lambda: Edge("A", "B", 1.0, float("inf")),
     ):
         try:
-            edge.__post_init__()
+            make_edge()
         except ValueError:
             pass
         else:
