@@ -10,6 +10,7 @@ on:
     - tools/validate_academic_parameter_registry.py
     - tools/scan_rll_model_evidence.py
     - tools/run_rll_academic_claim_governance.py
+    - tests/test_academic_governance_wrapper_contract.py
     - tools/make_h0_rd_ablation_matrix.py
     - tools/apply_rll_outcome_protocol.py
     - tools/check_rll_report_claim_language.py
@@ -31,6 +32,7 @@ on:
     - tools/validate_academic_parameter_registry.py
     - tools/scan_rll_model_evidence.py
     - tools/run_rll_academic_claim_governance.py
+    - tests/test_academic_governance_wrapper_contract.py
     - tools/make_h0_rd_ablation_matrix.py
     - tools/apply_rll_outcome_protocol.py
     - tools/check_rll_report_claim_language.py
@@ -63,11 +65,9 @@ jobs:
       uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # pinned
       with:
         python-version: '3.11'
-    - name: Validate registry JSON and academic governance invariants
-      run: python3 tools/validate_academic_parameter_registry.py
-    - name: Scan current RLL model evidence table
-      run: python3 tools/scan_rll_model_evidence.py --no-write
-    - name: Run integrated academic claim governance wrapper
+    - name: Verify governance wrapper regression contract
+      run: python3 tests/test_academic_governance_wrapper_contract.py
+    - name: Run integrated registry validation and evidence scan (single invocation)
       run: python3 tools/run_rll_academic_claim_governance.py --no-write
     - name: Validate H0/r_d ablation matrix generator
       run: python3 tools/make_h0_rd_ablation_matrix.py --no-write
@@ -86,7 +86,7 @@ jobs:
 
         '
     - name: Print claim boundary reminder
-      run: 'echo "PASS: registry, evidence scanner, governance wrapper, ablation matrix and outcome protocol checks completed."
+      run: 'echo "PASS: integrated registry validation, evidence scan, ablation matrix and outcome protocol checks completed."
 
         echo "Reminder: this gate validates provenance, calculable evidence, ablation policy, outcome routing and claim boundaries only."
 
