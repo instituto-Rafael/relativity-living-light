@@ -4,7 +4,7 @@
   "observed_date": "2026-12-24",
   "predecessor": {
     "path": "data/governance/RLL_WAVE2_RECONCILIATION_RECEIPT_20261224_V3.json",
-    "blob_sha": "f49c7052e19fbbc77013b4e168cc9162ef00fad1"
+    "blob_sha": "f5b32ebdfd37a1ded8506ac7d9a8028c0ec46d31"
   },
   "final_route_graph": {
     "decomposition": {
@@ -81,5 +81,9 @@
     "unresolved": "Physical route selection and all route-specific derivation/test gates.",
     "claim_allowed": false,
     "publication_ready": false
+  },
+  "dependency_predecessor_verified": {
+    "path": "data/governance/RLL_WAVE2_RECONCILIATION_RECEIPT_20261224_V3.json",
+    "blob_sha": "f5b32ebdfd37a1ded8506ac7d9a8028c0ec46d31"
   }
 }
