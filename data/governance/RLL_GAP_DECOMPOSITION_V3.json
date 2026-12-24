@@ -11,9 +11,7 @@
       "domain": "growth",
       "status": "TOKEN_VAZIO_PHYSICAL_SEMANTICS_ROUTE_SELECTION",
       "claim_allowed": false,
-      "depends_on": [
-        "GROWTH-CONSERVATION-001"
-      ],
+      "depends_on": [],
       "result": null,
       "urgency": "P0",
       "priority_rank": 1,
@@ -49,7 +47,8 @@
       "falsifier": "reject the chosen route if its continuity residual, total stress-energy conservation, receiving-sector balance, transition regularity or observable mapping fails its declared gate",
       "reverse_rollback": "revert only the route overlay and restore TOKEN_VAZIO; retain all A0 negative evidence and previous route receipts",
       "exclusive_boundary": "do not treat operational priority, a background fit, or configured cs2 as physical selection",
-      "recursive_feedback": "a selected route opens only its conditional child gaps; it does not unlock D(z), fσ8, CLASS/CAMB or model selection"
+      "recursive_feedback": "a selected route opens only its conditional child gaps; it does not unlock D(z), fσ8, CLASS/CAMB or model selection",
+      "dependency_note": "Root decision: must precede, not depend on, GROWTH-CONSERVATION-001. Route selection supplies the conditional policy needed before conservation residuals can be evaluated."
     },
     {
       "id": "COSMO-CLOSURE-001",
