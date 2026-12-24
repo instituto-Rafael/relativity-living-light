@@ -1400,7 +1400,7 @@
     "ref": "science/growth-cs2-candidate-v1-20260912",
     "blob_sha": "ab1bfe8d4766ee041e6d1162988a713885c76f71"
   },
-  "gap_decomposition_successor": "data/governance/RLL_GAP_DECOMPOSITION_V2.json",
+  "gap_decomposition_successor": "data/governance/RLL_GAP_DECOMPOSITION_V3.json",
   "update_policy": "Append-only successor; previous receipts remain immutable.",
   "publication_ready": false,
   "supersedes_decision": "V3's GROWTH-QMU-001 best-next-step is conditional, not a global route. Existing continuity gate and final consolidation take precedence.",
@@ -1458,5 +1458,7 @@
     "continuity_gate_blob": "2e9d86a1383a72e7cd35c59ddb9af9f6c5d0b94d",
     "final_consolidation_blob": "9561e396d122e28c225dcf10e3ff081e4995bc63",
     "p0_status_v2_blob": "7e517a7cfaf6ff80e54e1ff5eae0a6a54eabca8f"
-  }
+  },
+  "gap_decomposition_successor_blob": "675269d40876988ac5ddb8231b51f7a3680376dc",
+  "dependency_dag_invariant": "GROWTH-SEMANTICS-ROUTE-001 is a root decision with no dependency on GROWTH-CONSERVATION-001; route choice precedes the conditional conservation gate."
 }
