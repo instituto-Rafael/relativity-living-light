@@ -1,0 +1,141 @@
+{
+  "schema": "rll.multimessenger_public_source_inventory.v1",
+  "inventory_id": "RLL-MM-PUBLIC-SOURCES-20261224-V1",
+  "observed_date": "2026-12-24",
+  "branch_context": {
+    "pull_request": 1308,
+    "branch": "work/rll-multimessenger-calibration-bridge-20261224",
+    "base": "rll/lab",
+    "purpose": "Register official data sources and their verified limits before ingestion. This inventory is not an observation manifest and does not claim that raw files were downloaded."
+  },
+  "sources": [
+    {
+      "source_id": "DESI_DR1_SPECTROSCOPIC_RELEASE",
+      "authority": "Dark Energy Spectroscopic Instrument (DESI)",
+      "release": "DESI Data Release 1",
+      "release_date": "2025-03-19",
+      "official_landing_page": "https://data.desi.lbl.gov/doc/releases/dr1/",
+      "official_data_root": "https://data.desi.lbl.gov/public/dr1/",
+      "license": "CC-BY-4.0",
+      "license_verified": true,
+      "data_status": "PUBLIC_AVAILABLE_NOT_DOWNLOADED",
+      "stated_scope": {
+        "unique_targets_over": 18000000,
+        "main_survey_observation_window": "2021-05 through 2022-06",
+        "includes_reprocessed_survey_validation": true
+      },
+      "relevant_product": {
+        "name": "DESI DR1 Sky Spectra VAC",
+        "documentation": "https://data.desi.lbl.gov/doc/releases/dr1/vac/skyspec/",
+        "directory": "https://data.desi.lbl.gov/public/dr1/vac/dr1/skyspec/",
+        "file": "sky_spectra_vac_v1.fits",
+        "file_uri": "https://data.desi.lbl.gov/public/dr1/vac/dr1/skyspec/sky_spectra_vac_v1.fits",
+        "documented_shape": {
+          "samples": 9176,
+          "wavelength_bins": 7781,
+          "wavelength_unit": "Angstrom",
+          "wavelength_range_A": [
+            3600,
+            9824
+          ],
+          "wavelength_spacing_A": 0.8
+        },
+        "documented_metadata_fields": [
+          "NIGHT",
+          "EXPID",
+          "TILEID",
+          "MJD",
+          "EXPTIME",
+          "AIRMASS",
+          "EBV",
+          "SEEING_ETC",
+          "TRANSPARENCY_GFA",
+          "SEEING_GFA",
+          "MOONFRAC",
+          "MOONALT",
+          "MOONSEP",
+          "SUNALT",
+          "SUNSEP",
+          "OBSALT",
+          "OBSAZ"
+        ],
+        "data_status": "PUBLIC_PRODUCT_DOCUMENTED_NOT_DOWNLOADED",
+        "checksum_sha256": null,
+        "limitation": "The Sky Spectra VAC documentation identifies wavelength, flux and metadata. It does not, on the cited product page, document the inverse-variance, mask and resolution-matrix fields required by the full DESI_DR1_PHOTON_SPECTRUM observation schema. Treat this as a calibration/sky-background source candidate, not as a complete conforming spectrum record.",
+        "permitted_role": "SKY_BACKGROUND_AND_EXPOSURE_CALIBRATION_CONTEXT",
+        "prohibited_inference": "Its atmospheric/exposure metadata are not a direct cosmological observable and do not by themselves supply a weather-station record."
+      },
+      "next_ingestion_gate": [
+        "Retrieve the exact FITS bytes from the official data URI.",
+        "Record file size, release/version, retrieval time and SHA-256 after download.",
+        "Inspect FITS HDUs and confirm units, masks, inverse variance and resolution products before constructing a full observation manifest.",
+        "Preserve native rows and arrays; create derived subsets as separate, traceable artifacts."
+      ]
+    },
+    {
+      "source_id": "ICECUBE_ICETRACKS_DR2",
+      "authority": "IceCube Collaboration",
+      "release": "IceTracks-DR2",
+      "release_publication_date": "2026-05-21",
+      "observation_window_utc": {
+        "start": "2008-04-06",
+        "end": "2022-05-23"
+      },
+      "official_landing_page": "https://icecube.wisc.edu/data-releases/2026/05/icecube-second-track-data-release-icetracks-dr2-data-from-2008-2022-for-neutrino-source-searches/",
+      "persistent_identifier": "doi:10.7910/DVN/MMIIZA",
+      "dataset_uri": "https://doi.org/10.7910/DVN/MMIIZA",
+      "data_status": "PUBLIC_RELEASE_AVAILABLE_NOT_DOWNLOADED",
+      "documented_scope": {
+        "duration_years": 14,
+        "event_family": "muon track-like neutrino events for point-source searches",
+        "updated_event_selection": true,
+        "improved_detector_calibration_and_event_processing": true,
+        "binned_instrument_response_functions_included": true,
+        "effective_areas_included": true
+      },
+      "license": "NOT_VERIFIED_FROM_DATASET_TERMS",
+      "license_verified": false,
+      "checksum_sha256": null,
+      "scientific_boundary": "This is a reconstructed neutrino-track sample with instrument-response products. It is not an optical-photon spectrum, and the public track release must not be represented as the full raw primary detector stream.",
+      "calibration_boundary": "Ice optical-medium and DOM calibration are detector-response layers; only attach specific calibration files after their exact source, version and hash have been identified.",
+      "next_ingestion_gate": [
+        "Read the Dataverse dataset metadata and version-specific file inventory.",
+        "Verify dataset terms/license before redistribution or committing any data bytes.",
+        "Download only a bounded sample plus the matching response/effective-area products.",
+        "Compute and record SHA-256 for every acquired file; preserve event-selection and detector configuration metadata."
+      ]
+    }
+  ],
+  "cross_source_invariants": [
+    "DESI_PHOTON_SPECTRUM != ICECUBE_NEUTRINO_TRACK",
+    "DESI_SKY_BACKGROUND_CONTEXT != DIRECT_COSMOLOGICAL_LIKELIHOOD",
+    "CHERENKOV_PHOTONS_IN_ICE != OPTICAL_TELESCOPE_SKY_SPECTRUM",
+    "WEATHER_JOIN_REQUIRES_REAL_SITE_AND_TIME_MATCH",
+    "NO_CHECKSUM_IS_ASSERTED_BEFORE_BYTES_ARE_DOWNLOADED",
+    "PUBLIC_AVAILABILITY != LOCAL_INGESTION",
+    "STRUCTURAL_REGISTRATION != SCIENTIFIC_VALIDATION",
+    "NO_RAW_DATA_MUTATION_OR_PARAMETER_UPDATE"
+  ],
+  "ingestion_state": {
+    "desi_dr1_raw_spectra_ingested": false,
+    "desi_dr1_sky_spectra_vac_ingested": false,
+    "icetracks_dr2_ingested": false,
+    "icecube_in_ice_calibration_ingested": false,
+    "environmental_site_time_join_executed": false,
+    "joint_cosmological_likelihood_executed": false,
+    "claim_allowed": false,
+    "promotion_allowed": false
+  },
+  "decision": {
+    "inflection_point": "Official public source releases exist; the next true bottleneck is byte-level acquisition with source/version/license/checksum provenance, followed by field-level compatibility checks.",
+    "first_bounded_target": "DESI DR1 Sky Spectra VAC as calibration/sky-background source candidate; it is not yet a complete DESI observation under the PR's stricter spectrum schema.",
+    "second_bounded_target": "IceTracks-DR2 limited sample with matching binned IRFs and effective-area products; do not download the full multi-year corpus into Git.",
+    "storage_policy": "Commit source manifests, small derived test fixtures and hashes. Keep large immutable source binaries at their official repositories or external object storage."
+  },
+  "epistemic_labels": {
+    "observed": "Official release pages and their documented product metadata were inspected.",
+    "derived": "The first ingestion gate and schema compatibility boundaries are derived from the PR's existing observation schema/validator.",
+    "unknown": "Actual file hashes, downloaded byte counts, Dataverse license terms and file-level event data contents until acquisition.",
+    "not_claimed": "No data ingestion, joint fit, new cosmological result or scientific confirmation has occurred."
+  }
+}
