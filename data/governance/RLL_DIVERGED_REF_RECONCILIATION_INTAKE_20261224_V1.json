@@ -1,0 +1,157 @@
+{
+  "schema": "rll.diverged_ref_reconciliation_intake.v1",
+  "record_id": "RLL-DIVERGED-REF-RECONCILIATION-20261224-V1",
+  "observed_date": "2026-12-24",
+  "purpose": "Trigger a fresh full remote-ref topology census and patch-equivalence/PR-lineage audit. This record is an intake snapshot, not a completed census.",
+  "claim_allowed": false,
+  "publication_ready": false,
+  "promotion_allowed": false,
+  "policy": {
+    "no_branch_delete": true,
+    "no_force_push": true,
+    "no_hard_reset": true,
+    "no_bulk_merge": true,
+    "no_patch_port_without_semantic_review": true,
+    "preserve_negative_results": true,
+    "missing_values_remain_typed": true
+  },
+  "repositories": [
+    {
+      "repository": "instituto-Rafael/relativity-living-light",
+      "default_branch": "main",
+      "observed_branch_count": 1147,
+      "protected_branches": [
+        "main",
+        "rll/lab",
+        "rll/integration",
+        "rll/release"
+      ],
+      "protected_heads": {
+        "main": "99ecccfe2e10c12e4caab635fddbe0df1639ae35",
+        "rll/lab": "326081820cb7f2ec19e21e7b690b5a8de59ac12a",
+        "rll/integration": "aa11bcefd5968384fe961f4754621b830714668e",
+        "rll/release": "4ea9aadbe421d13138e019e7c0c1555badce9c8d"
+      },
+      "observed_protection_count": 4,
+      "tree_identity": {
+        "rll_lab_tree_sha": "f3656537b3a9024734129278531550b9612f7d24",
+        "rll_integration_tree_sha": "f3656537b3a9024734129278531550b9612f7d24",
+        "lab_integration_content_state": "IDENTICAL_TREE",
+        "integration_release_tree_sha": "NOT_EQUAL",
+        "main_lab_merge_base": "c5d1f5b4ef249f7b59043ae1325b4d7a0d6637a1"
+      },
+      "topology": {
+        "lab_to_integration": {
+          "state": "PROMOTED_BY_PR_1300",
+          "merge_commit": "aa11bcefd5968384fe961f4754621b830714668e",
+          "source_head": "326081820cb7f2ec19e21e7b690b5a8de59ac12a"
+        },
+        "integration_vs_release": {
+          "state": "DIVERGED",
+          "integration_only_commits": 78,
+          "release_only_commits": 2,
+          "merge_base": "139de689e5385870232e1a9469aeb44b27bf57b3",
+          "promotion_decision": "BLOCKED_PENDING_EXACT_PATCH_AND_TREE_REVIEW"
+        },
+        "main_vs_lab": {
+          "state": "DIVERGED",
+          "lab_only_commits": 1139,
+          "main_only_commits": 1401,
+          "promotion_decision": "BLOCKED_NO_DIRECT_MERGE"
+        }
+      },
+      "open_pull_requests": [
+        1307,
+        1308,
+        1296,
+        1265,
+        1247
+      ],
+      "known_gate_blockers": [
+        "PR_1265_TARGETS_MAIN_DIRECTLY_AND_BRANCH_MATURITY_GATE_REJECTS_INVALID_TRANSITION",
+        "PR_1265_RLL_GOVERNANCE_QUALITY_GATE_FAILS_PREREGISTERED_WS01_DISTANCE_TOLERANCE",
+        "PR_1296_MAIN_BASED_CANDIDATE_HAS_PRIOR_BRANCH_MATURITY_GOVERNANCE_AND_TRANSIT_BLOCKERS"
+      ]
+    },
+    {
+      "repository": "rafaelmeloreisnovo/Rafaelia_Private",
+      "default_branch": "main",
+      "observed_branch_count": 224,
+      "protected_branches": [],
+      "protected_heads": {
+        "main": "e2db6305b16af6949708fb0b1fb187755fa22250",
+        "MAIN_OLD": "08a3aac28b1a91d225bf862398b2fe6b61567e65"
+      },
+      "main_vs_MAIN_OLD": {
+        "state": "DESCENDANT",
+        "main_only_commits": 72,
+        "MAIN_OLD_only_commits": 0,
+        "merge_base": "08a3aac28b1a91d225bf862398b2fe6b61567e65",
+        "decision": "PRESERVE_MAIN_OLD_AS_ANCESTRAL_ARCHIVE_NO_FORWARD_MERGE"
+      }
+    },
+    {
+      "repository": "rafaelmeloreisnovo/RafGitTools",
+      "default_branch": "main",
+      "observed_branch_count": 577,
+      "protected_branches": [],
+      "protected_heads": {
+        "main": "1048f5893a2a35cedbe83f60007fe330526169f6",
+        "develop": "f59f8a1c7825280492398bca9a20b92e91deec17"
+      },
+      "main_vs_develop": {
+        "state": "DIVERGED",
+        "develop_only_commits": 236,
+        "main_only_commits": 7,
+        "merge_base": "e42e19d5922db2ebb1e551d5e256375cf9bcab41",
+        "main_only_changed_files": [
+          ".github/workflows/checkvalidation.yml",
+          "checkvalidation/README.md",
+          "checkvalidation/check.py",
+          "checkvalidation/profiles/rafgittools.v1.json",
+          "docs/governance/BRANCH_PUBLICATION_MODEL_V1.md"
+        ],
+        "decision": "BLOCKED_BULK_PROMOTION_REQUIRE_PATCH_EQUIVALENCE_AND_EXPLICIT_AUTHORIZATION"
+      }
+    }
+  ],
+  "fresh_census": {
+    "required_workflow": ".github/workflows/all-ref-topology-census.yml",
+    "baseline": "refs/remotes/origin/main",
+    "required_outputs": [
+      "artifacts/audit/ALL_GIT_REFS_TOPOLOGY_CENSUS_CURRENT.json",
+      "artifacts/audit/DIVERGED_REF_PATCH_EQUIVALENCE_CURRENT.json",
+      "artifacts/audit/DIVERGED_REF_PR_LINEAGE_CURRENT.json"
+    ],
+    "last_known_source_census_observed_refs": 599,
+    "current_branch_count_observed": 1147,
+    "fresh_all_refs_census": "PENDING_CI",
+    "fresh_diverged_cohort_patch_equivalence": "PENDING_CI",
+    "fresh_pr_lineage": "PENDING_CI",
+    "refresh_required_after_later_branch_creation": true,
+    "post_snapshot_refs": [
+      {
+        "repository": "instituto-Rafael/relativity-living-light",
+        "branch": "work/rll-topology-gate-corrected-20261224",
+        "purpose": "Clean two-file topology gate correction; created after census run 51558725490 and must be included in the next live census.",
+        "pull_request": 1311
+      }
+    ],
+    "note": "The 1,154-ref census is an exact historical snapshot. Any later work branches are not implicitly included; the next run must enumerate current refs again."
+  },
+  "F_ok": [
+    "Exact protected branch refs and tree identities were read back.",
+    "RLL lab and integration have identical tree contents after PR 1300.",
+    "Rafaelia_Private main is a 72-commit descendant of MAIN_OLD.",
+    "RafGitTools main/develop divergence and seven main-only files were identified."
+  ],
+  "F_gap": [
+    "Current full branch plus tag ref census and current topology classes.",
+    "Patch-equivalence and PR lineage over the frozen 35-ref diverged cohort.",
+    "Semantic value review of unique patches.",
+    "Integration-to-release exact file and commit reconciliation.",
+    "RafGitTools develop/main selected feature lineage and CI evidence.",
+    "Provider branch-protection evidence for RafGitTools and Rafaelia_Private."
+  ],
+  "F_next": "Run the existing all-ref-topology-census workflow on this exact PR head; use its checksum-bound artifacts to classify no-op, absorbed, unique-patch, and unresolved refs before any promotion."
+}
