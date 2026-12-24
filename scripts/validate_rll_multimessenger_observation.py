@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 from datetime import datetime
 from pathlib import Path
@@ -36,6 +37,10 @@ def require(condition: bool, message: str) -> None:
 
 def nonempty(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
+
+
+def finite_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(float(value))
 
 
 def valid_sha(value: Any, required: bool) -> bool:
@@ -114,7 +119,7 @@ def validate_manifest(data: dict[str, Any]) -> dict[str, Any]:
         axis = measurement.get("spectral_axis")
         require(not isinstance(axis, dict) or axis.get("kind") != "wavelength" or axis.get("unit") not in {"Angstrom", "angstrom"}, "DESI spectra require wavelength in Angstrom")
         count = axis.get("sample_count")
-        require(not isinstance(count, int) or count <= 0, "spectral_axis.sample_count must be positive")
+        require(not isinstance(count, int) or isinstance(count, bool) or count <= 0, "spectral_axis.sample_count must be a positive integer")
         for key in ("flux", "inverse_variance", "mask"):
             value = measurement.get(key)
             require(not isinstance(value, dict), f"measurement.{key} is required")
@@ -141,6 +146,14 @@ def validate_manifest(data: dict[str, Any]) -> dict[str, Any]:
         for key in ("event_time_utc", "right_ascension_deg", "declination_deg", "energy_estimator_GeV", "event_selection"):
             require(key not in measurement, f"measurement.{key} is required")
         require(not valid_utc(measurement.get("event_time_utc")), "event_time_utc must be ISO-8601 UTC")
+        event_time = measurement["event_time_utc"]
+        require(event_time < window["start_utc"] or event_time > window["end_utc"], "IceCube event_time_utc is outside the manifest time window")
+        ra = measurement["right_ascension_deg"]
+        dec = measurement["declination_deg"]
+        energy = measurement["energy_estimator_GeV"]
+        require(not finite_number(ra) or ra < 0.0 or ra >= 360.0, "right_ascension_deg must be finite and in [0, 360)")
+        require(not finite_number(dec) or dec < -90.0 or dec > 90.0, "declination_deg must be finite and in [-90, 90]")
+        require(not finite_number(energy) or energy <= 0.0, "energy_estimator_GeV must be finite and positive")
         for key in ("effective_area", "energy_response", "angular_response", "atmospheric_muon_background", "atmospheric_neutrino_background", "ice_optical_model", "dom_response"):
             require(not valid_ref(instrument.get(key), real), f"instrument.{key} reference is required")
         require(use.get("role") != "neutrino_observation_input", "IceCube track role must be neutrino_observation_input")
@@ -162,7 +175,15 @@ def validate_manifest(data: dict[str, Any]) -> dict[str, Any]:
             require(not isinstance(item, dict), f"variables[{index}] must be an object")
             for key in ("name", "value", "unit", "uncertainty", "valid"):
                 require(key not in item, f"variables[{index}].{key} is required")
+            require(not nonempty(item.get("name")), f"variables[{index}].name is required")
             require(not nonempty(item.get("unit")), f"variables[{index}].unit is required")
+            measured_value = item.get("value")
+            measured_uncertainty = item.get("uncertainty")
+            if measured_value is not None:
+                require(not finite_number(measured_value), f"variables[{index}].value must be a finite number or null")
+                require(not finite_number(measured_uncertainty) or measured_uncertainty < 0.0, f"variables[{index}].uncertainty must be finite and non-negative for a valid measurement")
+            elif measured_uncertainty is not None:
+                require(not finite_number(measured_uncertainty) or measured_uncertainty < 0.0, f"variables[{index}].uncertainty must be finite and non-negative when present")
             if item.get("value") is None:
                 require(item.get("valid") is not False or not nonempty(item.get("missing_token")), f"variables[{index}] missing value requires valid=false and typed missing_token")
             else:
