@@ -1459,6 +1459,6 @@
     "final_consolidation_blob": "9561e396d122e28c225dcf10e3ff081e4995bc63",
     "p0_status_v2_blob": "7e517a7cfaf6ff80e54e1ff5eae0a6a54eabca8f"
   },
-  "gap_decomposition_successor_blob": "675269d40876988ac5ddb8231b51f7a3680376dc",
-  "dependency_dag_invariant": "GROWTH-SEMANTICS-ROUTE-001 is a root decision with no dependency on GROWTH-CONSERVATION-001; route choice precedes the conditional conservation gate."
+  "gap_decomposition_successor_blob": "e196e069bea4c899bb8e9b5352a2df448c6a0f3c",
+  "dependency_dag_invariant": "GROWTH-SEMANTICS-ROUTE-001 is a root; GROWTH-CS2/QMU/SIGMA/GAUGE/IC descend from it; GROWTH-CONSERVATION descends from all five policy children. No cycle or reverse dependency."
 }
