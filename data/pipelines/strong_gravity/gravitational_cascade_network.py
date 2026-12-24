@@ -32,6 +32,8 @@ class Node:
     def __post_init__(self) -> None:
         if not self.node_id:
             raise ValueError("node_id must be non-empty")
+        if not math.isfinite(self.threshold_j) or not math.isfinite(self.reservoir_j):
+            raise ValueError("energies must be finite")
         if self.threshold_j < 0.0 or self.reservoir_j < 0.0:
             raise ValueError("energies must be non-negative")
         if not 0.0 <= self.release_fraction <= 1.0:
@@ -48,8 +50,12 @@ class Edge:
     def __post_init__(self) -> None:
         if self.source == self.target:
             raise ValueError("self edges are not permitted")
+        if not math.isfinite(self.distance_m):
+            raise ValueError("distance_m must be finite")
         if self.distance_m < 0.0:
             raise ValueError("distance_m must be non-negative")
+        if not math.isfinite(self.coupling):
+            raise ValueError("coupling must be finite")
         if not 0.0 <= self.coupling <= 1.0:
             raise ValueError("coupling must be in [0, 1]")
 
@@ -113,10 +119,10 @@ class CascadeNetwork:
             raise ValueError("network requires at least one node")
         if len(self.nodes) != len(node_list):
             raise ValueError("node_id values must be unique")
-        if attenuation_scale_m <= 0.0:
-            raise ValueError("attenuation_scale_m must be > 0")
-        if attenuation_exponent < 0.0:
-            raise ValueError("attenuation_exponent must be >= 0")
+        if not math.isfinite(attenuation_scale_m) or attenuation_scale_m <= 0.0:
+            raise ValueError("attenuation_scale_m must be finite and > 0")
+        if not math.isfinite(attenuation_exponent) or attenuation_exponent < 0.0:
+            raise ValueError("attenuation_exponent must be finite and >= 0")
         if not 0.0 < propagation_speed_m_s <= C_M_S:
             raise ValueError("propagation speed must be in (0, c]")
 
@@ -138,8 +144,16 @@ class CascadeNetwork:
                 )
 
     def attenuation(self, distance_m: float) -> float:
+        if not math.isfinite(distance_m) or distance_m < 0.0:
+            raise ValueError("distance_m must be finite and non-negative")
         x = distance_m / self.attenuation_scale_m
-        return 1.0 / (1.0 + x ** self.attenuation_exponent)
+        try:
+            powered = x ** self.attenuation_exponent
+        except OverflowError:
+            return 0.0
+        if math.isinf(powered):
+            return 0.0
+        return 1.0 / (1.0 + powered)
 
     def run(self, seeds: Mapping[str, float]) -> CascadeResult:
         if not seeds:
@@ -186,6 +200,8 @@ class CascadeNetwork:
                 if transmitted <= 0.0:
                     continue
                 delay = edge.distance_m / self.propagation_speed_m_s
+                if not math.isfinite(delay):
+                    raise ValueError("propagation delay must be finite")
                 heapq.heappush(
                     queue,
                     _Pulse(
