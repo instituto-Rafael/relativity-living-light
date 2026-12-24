@@ -109,7 +109,10 @@ def build(root: Path) -> dict:
               ("rll/release", "main"),
               ("rll/lab", "main"))]
     valid = all(x["state"] == "OBSERVED_REMOTE_REF" for x in snap.values())
-    risky = any(e["state"] not in ("IDENTICAL", "DESCENDANT") for e in edges)
+    # Edge order is source -> destination. HEAD_BEHIND means the source owns
+    # commits not yet in the destination: a pending fast-forward promotion.
+    # DESCENDANT means the destination advanced without the declared source.
+    risky = any(e["state"] not in ("IDENTICAL", "HEAD_BEHIND") for e in edges)
     contract_drift = any(s["contract_state"] != "MATCH" for s in snap.values())
     head_ok, head = git(root, "rev-parse", "--verify", "HEAD^{commit}")
     return {"schema": SCHEMA, "scope": "READ_ONLY_BRANCH_WORKFLOW_TOPOLOGY",
