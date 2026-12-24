@@ -47,7 +47,8 @@ jobs:
           python -m unittest -v \
             tests.test_all_git_refs_topology_census_v1 \
             tests.test_diverged_ref_patch_equivalence_v1 \
-            tests.test_diverged_ref_triage_v1
+            tests.test_diverged_ref_triage_v1 \
+            tests.test_build_live_diverged_ref_cohort_v1
       - name: Execute complete current census
         run: |
           python tools/audit_all_git_refs_v1.py \
@@ -135,6 +136,85 @@ jobs:
           assert d['summary']['active_recovery_prs'] == 2
           print(json.dumps(d['summary'], sort_keys=True))
           PY
+      - name: Build complete live diverged-branch cohort
+        run: |
+          set -euo pipefail
+          python tools/build_live_diverged_ref_cohort_v1.py \
+            --census artifacts/audit/ALL_GIT_REFS_TOPOLOGY_CENSUS_CURRENT.json \
+            --source-run-id "$GITHUB_RUN_ID" \
+            --output artifacts/audit/LIVE_DIVERGED_BRANCH_COHORT_CURRENT.json
+          sha256sum artifacts/audit/LIVE_DIVERGED_BRANCH_COHORT_CURRENT.json \
+            > artifacts/audit/LIVE_DIVERGED_BRANCH_COHORT_CURRENT.sha256
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          census=json.loads(Path("artifacts/audit/ALL_GIT_REFS_TOPOLOGY_CENSUS_CURRENT.json").read_text())
+          cohort=json.loads(Path("artifacts/audit/LIVE_DIVERGED_BRANCH_COHORT_CURRENT.json").read_text())
+          assert cohort["claim_allowed"] is False
+          assert cohort["publication_ready"] is False
+          assert cohort["source_observed_ref_count"] == census["current_observed_ref_count"]
+          assert cohort["source_branch_ref_count"] == sum(1 for x in census["refs"] if x["kind"]=="remote_branch")
+          assert cohort["cohort_size"] == sum(1 for x in census["refs"] if x["kind"]=="remote_branch" and x["class"] in {"DESCENDANT_OF_BASELINE","DIVERGED_FROM_BASELINE"})
+          print(json.dumps({
+            "source_observed_ref_count": cohort["source_observed_ref_count"],
+            "source_branch_ref_count": cohort["source_branch_ref_count"],
+            "source_tag_ref_count": cohort["source_tag_ref_count"],
+            "live_diverged_branch_cohort_size": cohort["cohort_size"],
+            "claim_allowed": False
+          },sort_keys=True))
+          PY
+      - name: Audit every current non-ancestor branch by patch equivalence
+        run: |
+          set -euo pipefail
+          python tools/audit_diverged_ref_patches_v1.py \
+            --cohort artifacts/audit/LIVE_DIVERGED_BRANCH_COHORT_CURRENT.json \
+            --baseline refs/remotes/origin/main \
+            --output artifacts/audit/LIVE_DIVERGED_BRANCH_PATCH_EQUIVALENCE_CURRENT.json
+          sha256sum artifacts/audit/LIVE_DIVERGED_BRANCH_PATCH_EQUIVALENCE_CURRENT.json \
+            > artifacts/audit/LIVE_DIVERGED_BRANCH_PATCH_EQUIVALENCE_CURRENT.sha256
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("artifacts/audit/LIVE_DIVERGED_BRANCH_PATCH_EQUIVALENCE_CURRENT.json").read_text())
+          s=d["summary"]
+          assert d["claim_allowed"] is False
+          assert s["missing_or_non_commit_refs"] == 0
+          assert s["cohort_size"] == d["source_cohort"]["cohort_size"]
+          assert s["refs_with_unique_patches"] + s["refs_without_unique_patch_after_equivalence"] == s["cohort_size"]
+          assert d["candidate_transition"] == "REDUCED_PATCH_EQUIVALENCE_COMPLETE"
+          print(json.dumps(s,sort_keys=True))
+          PY
+      - name: Audit exact merged PR lineage for every current candidate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python tools/audit_diverged_ref_pr_lineage_v1.py \
+            --patch-receipt artifacts/audit/LIVE_DIVERGED_BRANCH_PATCH_EQUIVALENCE_CURRENT.json \
+            --repo "$GITHUB_REPOSITORY" \
+            --output artifacts/audit/LIVE_DIVERGED_BRANCH_PR_LINEAGE_CURRENT.json
+          sha256sum artifacts/audit/LIVE_DIVERGED_BRANCH_PR_LINEAGE_CURRENT.json \
+            > artifacts/audit/LIVE_DIVERGED_BRANCH_PR_LINEAGE_CURRENT.sha256
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("artifacts/audit/LIVE_DIVERGED_BRANCH_PR_LINEAGE_CURRENT.json").read_text())
+          s=d["summary"]
+          total=s["cohort_size"]
+          classified=(
+            s["patch_equivalent_to_main"]
+            + s["exact_head_merged_direct_to_main"]
+            + s["exact_head_merged_to_non_main_requires_chain_audit"]
+            + s["unique_patch_no_exact_merged_pr_head"]
+          )
+          assert d["claim_allowed"] is False
+          assert classified == total
+          assert s["remaining_semantic_or_chain_review"] == (
+            s["exact_head_merged_to_non_main_requires_chain_audit"]
+            + s["unique_patch_no_exact_merged_pr_head"]
+          )
+          print(json.dumps(s,sort_keys=True))
+          PY
       - name: Upload complete census, lineage and triage receipts
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -147,6 +227,12 @@ jobs:
             artifacts/audit/DIVERGED_REF_PATCH_EQUIVALENCE_CURRENT.sha256
             artifacts/audit/DIVERGED_REF_PR_LINEAGE_CURRENT.json
             artifacts/audit/DIVERGED_REF_PR_LINEAGE_CURRENT.sha256
+            artifacts/audit/LIVE_DIVERGED_BRANCH_COHORT_CURRENT.json
+            artifacts/audit/LIVE_DIVERGED_BRANCH_COHORT_CURRENT.sha256
+            artifacts/audit/LIVE_DIVERGED_BRANCH_PATCH_EQUIVALENCE_CURRENT.json
+            artifacts/audit/LIVE_DIVERGED_BRANCH_PATCH_EQUIVALENCE_CURRENT.sha256
+            artifacts/audit/LIVE_DIVERGED_BRANCH_PR_LINEAGE_CURRENT.json
+            artifacts/audit/LIVE_DIVERGED_BRANCH_PR_LINEAGE_CURRENT.sha256
             data/governance/RLL_DIVERGED_REF_TRIAGE_20260808_V1.json
             data/governance/RLL_TO_ADD_LEGACY_CUSTODY_20260225_V1.json
             docs/archive/2026-07-09/REPO_SESSION_ARTIFACT_MAP_RAFAELIA.branch-573dd27.md
