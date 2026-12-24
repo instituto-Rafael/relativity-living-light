@@ -63,10 +63,6 @@ jobs:
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # pinned
       with:
         python-version: '3.11'
-    - name: Validate registry JSON and academic governance invariants
-      run: python3 tools/validate_academic_parameter_registry.py
-    - name: Scan current RLL model evidence table
-      run: python3 tools/scan_rll_model_evidence.py --no-write
     - name: Run integrated academic claim governance wrapper
       run: python3 tools/run_rll_academic_claim_governance.py --no-write
     - name: Validate H0/r_d ablation matrix generator
@@ -86,7 +82,7 @@ jobs:
 
         '
     - name: Print claim boundary reminder
-      run: 'echo "PASS: registry, evidence scanner, governance wrapper, ablation matrix and outcome protocol checks completed."
+      run: 'echo "PASS: integrated registry/evidence governance wrapper, ablation matrix and outcome protocol checks completed."
 
         echo "Reminder: this gate validates provenance, calculable evidence, ablation policy, outcome routing and claim boundaries only."
 
