@@ -1,5 +1,5 @@
 schema: rll.workflow_contract.v1
-updated_at: "2026-12-22"
+updated_at: "2026-12-24"
 
 inventory:
   active_workflows: 128
@@ -335,3 +335,10 @@ main_deployment_path_v1:
     - "RESOLVED_NEGATIVE != PASS"
     - "IMPLEMENTED_UNTESTED != PASS"
     - "feature/research branch != direct main promotion"
+
+# Reconciliation note (2026-12-24):
+# pending release promotion candidate tracked by PR #1322; this note records a gate residual, not approval.
+# observed source: rll/integration @ d5e08e460860bf922b28ccea7053368c68cf8c50
+# observed target: rll/release @ 4fbfa6da706b046bfccd35acafbab65f693ae9fb
+# inventory verified on source: 128 active workflows; value preserved above.
+# scientific claims, publication readiness, and main promotion remain false / unapproved.
