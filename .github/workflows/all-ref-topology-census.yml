@@ -233,13 +233,22 @@ jobs:
           import json
           from pathlib import Path
           d=json.loads(Path("artifacts/audit/LIVE_DIVERGED_BRANCH_PROTECTED_CHAIN_CURRENT.json").read_text())
+          lineage=json.loads(Path("artifacts/audit/LIVE_DIVERGED_BRANCH_PR_LINEAGE_CURRENT.json").read_text())
           s=d["summary"]
+          expected_rows=lineage["summary"]["exact_head_merged_to_non_main_requires_chain_audit"]
+          expected_unique_merge_commits=len({
+              row["pr"]["merge_commit_sha"]
+              for row in lineage["rows"]
+              if row.get("lineage_state") == "EXACT_HEAD_MERGED_TO_NON_MAIN_REQUIRES_CHAIN_AUDIT"
+              and row.get("pr", {}).get("merge_commit_sha")
+          })
           assert d["claim_allowed"] is False
           assert d["promotion_allowed"] is False
-          assert s["exact_merged_non_main_pr_rows"] == 165
-          assert s["absorbed_in_protected_chain"] + s["chain_pending"] == s["exact_merged_non_main_pr_rows"]
-          assert s["unique_merge_commits"] == 164
+          assert s["exact_merged_non_main_pr_rows"] == expected_rows
+          assert s["absorbed_in_protected_chain"] + s["chain_pending"] == expected_rows
+          assert s["unique_merge_commits"] == expected_unique_merge_commits
           assert s["chain_pending"] >= 0
+          assert s["absorbed_in_protected_chain"] >= 0
           print(json.dumps(s,sort_keys=True))
           PY
       - name: Upload complete census, lineage and triage receipts
