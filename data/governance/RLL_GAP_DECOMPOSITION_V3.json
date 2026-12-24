@@ -181,7 +181,8 @@
       "status": "CONFIGURED_CANDIDATE_NOT_EFFECTIVE",
       "claim_allowed": false,
       "depends_on": [
-        "COSMO-CLOSURE-001"
+        "COSMO-CLOSURE-001",
+        "GROWTH-SEMANTICS-ROUTE-001"
       ],
       "result": "rest-frame c_s^2=1 smooth-fluid comparator selected as a versioned candidate; not derived from the RLL background and not effective in a perturbation solver",
       "next_step": "keep c_s,rest^2=1 as CONFIGURED_CANDIDATE_NOT_EFFECTIVE; it is usable only within route A after the physical semantics/continuity gate is selected and passed; no solver is unlocked",
@@ -199,7 +200,8 @@
       "status": "TOKEN_VAZIO_GAUGE_POLICY",
       "claim_allowed": false,
       "depends_on": [
-        "COSMO-CLOSURE-001"
+        "COSMO-CLOSURE-001",
+        "GROWTH-SEMANTICS-ROUTE-001"
       ],
       "result": null,
       "next_step": "freeze gauge choice and define gauge-mapping checks before a perturbation solver implementation"
@@ -210,7 +212,8 @@
       "status": "TOKEN_VAZIO_SUPERHORIZON_INITIAL_CONDITIONS",
       "claim_allowed": false,
       "depends_on": [
-        "COSMO-CLOSURE-001"
+        "COSMO-CLOSURE-001",
+        "GROWTH-SEMANTICS-ROUTE-001"
       ],
       "result": null,
       "next_step": "freeze super-horizon initial conditions consistent with the selected perturbation variables"
@@ -221,7 +224,8 @@
       "status": "TOKEN_VAZIO_INTERACTION_CURRENT_POLICY",
       "claim_allowed": false,
       "depends_on": [
-        "COSMO-CLOSURE-001"
+        "COSMO-CLOSURE-001",
+        "GROWTH-SEMANTICS-ROUTE-001"
       ],
       "result": null,
       "next_step": "conditional route decision: route A may use the separately-conserved Q_mu=0 candidate only within A1; route B requires an explicit covariant Q_mu and equal/opposite receiving-sector prescription; route C makes no exact perturbative Q_mu claim. Do not rank Q_mu as a universal prerequisite before route selection."
@@ -232,7 +236,8 @@
       "status": "TOKEN_VAZIO_ANISOTROPIC_STRESS_POLICY",
       "claim_allowed": false,
       "depends_on": [
-        "COSMO-CLOSURE-001"
+        "COSMO-CLOSURE-001",
+        "GROWTH-SEMANTICS-ROUTE-001"
       ],
       "result": null,
       "next_step": "freeze anisotropic-stress policy and its claim boundary"
@@ -244,10 +249,10 @@
       "claim_allowed": false,
       "depends_on": [
         "GROWTH-CS2-001",
-        "GROWTH-GAUGE-001",
-        "GROWTH-IC-001",
         "GROWTH-QMU-001",
-        "GROWTH-SIGMA-001"
+        "GROWTH-SIGMA-001",
+        "GROWTH-GAUGE-001",
+        "GROWTH-IC-001"
       ],
       "result": null,
       "next_step": "run conservation residual, transition regularity, gauge mapping and numerical-stability gates on the frozen policy"
@@ -516,5 +521,59 @@
       }
     }
   },
-  "publication_ready": false
+  "publication_ready": false,
+  "dependency_dag_invariants": {
+    "route_selector": {
+      "id": "GROWTH-SEMANTICS-ROUTE-001",
+      "depends_on": []
+    },
+    "route_children": [
+      {
+        "id": "GROWTH-CS2-001",
+        "depends_on": [
+          "COSMO-CLOSURE-001",
+          "GROWTH-SEMANTICS-ROUTE-001"
+        ]
+      },
+      {
+        "id": "GROWTH-QMU-001",
+        "depends_on": [
+          "COSMO-CLOSURE-001",
+          "GROWTH-SEMANTICS-ROUTE-001"
+        ]
+      },
+      {
+        "id": "GROWTH-SIGMA-001",
+        "depends_on": [
+          "COSMO-CLOSURE-001",
+          "GROWTH-SEMANTICS-ROUTE-001"
+        ]
+      },
+      {
+        "id": "GROWTH-GAUGE-001",
+        "depends_on": [
+          "COSMO-CLOSURE-001",
+          "GROWTH-SEMANTICS-ROUTE-001"
+        ]
+      },
+      {
+        "id": "GROWTH-IC-001",
+        "depends_on": [
+          "COSMO-CLOSURE-001",
+          "GROWTH-SEMANTICS-ROUTE-001"
+        ]
+      }
+    ],
+    "conservation": {
+      "id": "GROWTH-CONSERVATION-001",
+      "depends_on": [
+        "GROWTH-CS2-001",
+        "GROWTH-QMU-001",
+        "GROWTH-SIGMA-001",
+        "GROWTH-GAUGE-001",
+        "GROWTH-IC-001"
+      ]
+    },
+    "cycle_check": "Route selector is a root; all policy children descend from it; conservation descends from all policy children. No route-to-conservation reverse edge."
+  }
 }
