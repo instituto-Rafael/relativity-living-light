@@ -50,7 +50,7 @@ class ProtectedBranchChainAuditTests(unittest.TestCase):
         seen = []
         def compare(merge, target, repo):
             seen.append((merge, target, repo))
-            return comparison(merge, "identical" if merge == "2" * 40 else "ahead")
+            return comparison(merge, "diverged", behind=2) if merge == "3" * 40 else comparison(merge, "identical" if merge == "2" * 40 else "ahead")
         result = MODULE.audit_chain(lineage(), b"{}", "owner/repo", compare)
         self.assertEqual(result["summary"]["exact_merged_non_main_pr_rows"], 3)
         self.assertEqual(result["summary"]["absorbed_in_protected_chain"], 2)
