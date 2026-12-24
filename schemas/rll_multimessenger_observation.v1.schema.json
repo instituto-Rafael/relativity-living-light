@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://instituto-rafael.example/schemas/rll_multimessenger_observation.v1.schema.json",
   "title": "RLL Multimessenger Observation Manifest V1",
-  "description": "Typed observation envelope for DESI, IceCube and environmental calibration. Structural validity is not scientific validation.",
+  "description": "Typed observation envelope for DESI, IceCube and environmental calibration. Structural contract status: additive shadow contract; structural validity is not scientific validation.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "manifest_id", "route_id", "evidence_state", "source", "time_window", "instrument", "measurement", "calibration", "uncertainty", "use_policy", "epistemic_boundary"],
