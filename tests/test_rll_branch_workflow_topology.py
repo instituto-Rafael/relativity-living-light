@@ -57,6 +57,53 @@ def test_matching_roots_keep_claims_blocked(tmp_path):
     assert result["promotion_blocked"] is False and result["claim_allowed"] is False
 
 
+
+def test_source_ahead_is_pending_fast_forward_not_blocked(tmp_path):
+    root = fixture(tmp_path)
+    base = call(root, "rev-parse", "HEAD")
+    (root / "source-progress.txt").write_text("lab-only pending promotion\\n")
+    call(root, "add", "source-progress.txt")
+    call(root, "commit", "-qm", "lab progress")
+    lab = call(root, "rev-parse", "HEAD")
+    call(root, "update-ref", branch_ref("rll/lab"), lab)
+    for destination in ("rll/integration", "rll/release", "main"):
+        call(root, "update-ref", branch_ref(destination), base)
+    report = build(root)
+    lab_to_integration = next(
+        edge for edge in report["edges"]
+        if edge["base"] == "rll/lab" and edge["head"] == "rll/integration"
+    )
+    lab_to_main = next(
+        edge for edge in report["edges"]
+        if edge["base"] == "rll/lab" and edge["head"] == "main"
+    )
+    assert lab_to_integration["state"] == "HEAD_BEHIND"
+    assert lab_to_integration["base_only_commits"] == 1
+    assert lab_to_integration["head_only_commits"] == 0
+    assert lab_to_main["state"] == "HEAD_BEHIND"
+    assert report["promotion_blocked"] is False
+    assert report["claim_allowed"] is False
+
+
+def test_destination_ahead_is_not_silently_accepted(tmp_path):
+    root = fixture(tmp_path)
+    base = call(root, "rev-parse", "HEAD")
+    (root / "integration-progress.txt").write_text("destination-only drift\\n")
+    call(root, "add", "integration-progress.txt")
+    call(root, "commit", "-qm", "integration ahead")
+    destination = call(root, "rev-parse", "HEAD")
+    call(root, "update-ref", branch_ref("rll/integration"), destination)
+    for branch in ("rll/lab", "rll/release", "main"):
+        call(root, "update-ref", branch_ref(branch), base)
+    report = build(root)
+    edge = next(
+        item for item in report["edges"]
+        if item["base"] == "rll/lab" and item["head"] == "rll/integration"
+    )
+    assert edge["state"] == "DESCENDANT"
+    assert report["promotion_blocked"] is True
+    assert report["claim_allowed"] is False
+
 def test_detects_independent_commit_divergence(tmp_path):
     root = fixture(tmp_path)
     base = call(root, "rev-parse", "HEAD")
