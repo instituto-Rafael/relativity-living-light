@@ -10,6 +10,8 @@ on:
       - "docs/archive/2026-07-09/REPO_SESSION_ARTIFACT_MAP_RAFAELIA.branch-573dd27.md"
       - "tools/audit_diverged_ref_patches_v1.py"
       - "tools/audit_diverged_ref_pr_lineage_v1.py"
+      - "tools/audit_diverged_ref_protected_chain_v1.py"
+      - "tests/test_audit_diverged_ref_protected_chain_v1.py"
       - "tests/test_diverged_ref_patch_equivalence_v1.py"
       - "tests/test_diverged_ref_triage_v1.py"
       - ".github/workflows/all-ref-topology-census.yml"
