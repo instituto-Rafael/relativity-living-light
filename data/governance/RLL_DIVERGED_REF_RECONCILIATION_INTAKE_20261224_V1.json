@@ -60,7 +60,13 @@
           "promotion_decision": "BLOCKED_NO_DIRECT_MERGE"
         }
       },
-      "open_pull_requests": [1307, 1308, 1296, 1265, 1247],
+      "open_pull_requests": [
+        1307,
+        1308,
+        1296,
+        1265,
+        1247
+      ],
       "known_gate_blockers": [
         "PR_1265_TARGETS_MAIN_DIRECTLY_AND_BRANCH_MATURITY_GATE_REJECTS_INVALID_TRANSITION",
         "PR_1265_RLL_GOVERNANCE_QUALITY_GATE_FAILS_PREREGISTERED_WS01_DISTANCE_TOLERANCE",
@@ -121,7 +127,17 @@
     "current_branch_count_observed": 1147,
     "fresh_all_refs_census": "PENDING_CI",
     "fresh_diverged_cohort_patch_equivalence": "PENDING_CI",
-    "fresh_pr_lineage": "PENDING_CI"
+    "fresh_pr_lineage": "PENDING_CI",
+    "refresh_required_after_later_branch_creation": true,
+    "post_snapshot_refs": [
+      {
+        "repository": "instituto-Rafael/relativity-living-light",
+        "branch": "work/rll-topology-gate-corrected-20261224",
+        "purpose": "Clean two-file topology gate correction; created after census run 51558725490 and must be included in the next live census.",
+        "pull_request": 1311
+      }
+    ],
+    "note": "The 1,154-ref census is an exact historical snapshot. Any later work branches are not implicitly included; the next run must enumerate current refs again."
   },
   "F_ok": [
     "Exact protected branch refs and tree identities were read back.",
