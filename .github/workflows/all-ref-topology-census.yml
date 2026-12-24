@@ -48,7 +48,8 @@ jobs:
             tests.test_all_git_refs_topology_census_v1 \
             tests.test_diverged_ref_patch_equivalence_v1 \
             tests.test_diverged_ref_triage_v1 \
-            tests.test_build_live_diverged_ref_cohort_v1
+            tests.test_build_live_diverged_ref_cohort_v1 \
+            tests.test_audit_diverged_ref_protected_chain_v1
       - name: Execute complete current census
         run: |
           python tools/audit_all_git_refs_v1.py \
@@ -215,6 +216,30 @@ jobs:
           )
           print(json.dumps(s,sort_keys=True))
           PY
+      - name: Prove exact merged PR ancestry through protected branch chain
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python tools/audit_diverged_ref_protected_chain_v1.py \
+            --lineage-receipt artifacts/audit/LIVE_DIVERGED_BRANCH_PR_LINEAGE_CURRENT.json \
+            --repo "$GITHUB_REPOSITORY" \
+            --output artifacts/audit/LIVE_DIVERGED_BRANCH_PROTECTED_CHAIN_CURRENT.json
+          sha256sum artifacts/audit/LIVE_DIVERGED_BRANCH_PROTECTED_CHAIN_CURRENT.json \
+            > artifacts/audit/LIVE_DIVERGED_BRANCH_PROTECTED_CHAIN_CURRENT.sha256
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("artifacts/audit/LIVE_DIVERGED_BRANCH_PROTECTED_CHAIN_CURRENT.json").read_text())
+          s=d["summary"]
+          assert d["claim_allowed"] is False
+          assert d["promotion_allowed"] is False
+          assert s["exact_merged_non_main_pr_rows"] == 165
+          assert s["absorbed_in_protected_chain"] + s["chain_pending"] == s["exact_merged_non_main_pr_rows"]
+          assert s["unique_merge_commits"] == 164
+          assert s["chain_pending"] >= 0
+          print(json.dumps(s,sort_keys=True))
+          PY
       - name: Upload complete census, lineage and triage receipts
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -233,6 +258,8 @@ jobs:
             artifacts/audit/LIVE_DIVERGED_BRANCH_PATCH_EQUIVALENCE_CURRENT.sha256
             artifacts/audit/LIVE_DIVERGED_BRANCH_PR_LINEAGE_CURRENT.json
             artifacts/audit/LIVE_DIVERGED_BRANCH_PR_LINEAGE_CURRENT.sha256
+            artifacts/audit/LIVE_DIVERGED_BRANCH_PROTECTED_CHAIN_CURRENT.json
+            artifacts/audit/LIVE_DIVERGED_BRANCH_PROTECTED_CHAIN_CURRENT.sha256
             data/governance/RLL_DIVERGED_REF_TRIAGE_20260808_V1.json
             data/governance/RLL_TO_ADD_LEGACY_CUSTODY_20260225_V1.json
             docs/archive/2026-07-09/REPO_SESSION_ARTIFACT_MAP_RAFAELIA.branch-573dd27.md
