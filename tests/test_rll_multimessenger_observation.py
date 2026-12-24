@@ -280,6 +280,20 @@ class MultimessengerObservationTests(unittest.TestCase):
         with self.assertRaises(ManifestError):
             validate_manifest(data)
 
+    def test_schema_accepts_synthetic_fixture_and_rejects_schema_invalidity(self):
+        from jsonschema import Draft202012Validator
+        schema = json.loads(
+            (ROOT / "schemas" / "rll_multimessenger_observation.v1.schema.json").read_text(encoding="utf-8")
+        )
+        fixture = json.loads(
+            (ROOT / "data" / "synthetic" / "rll_multimessenger_observation.example.json").read_text(encoding="utf-8")
+        )
+        Draft202012Validator.check_schema(schema)
+        Draft202012Validator(schema).validate(fixture)
+        fixture["epistemic_boundary"]["claim_allowed"] = True
+        with self.assertRaises(Exception):
+            Draft202012Validator(schema).validate(fixture)
+
 
 if __name__ == "__main__":
     unittest.main()
