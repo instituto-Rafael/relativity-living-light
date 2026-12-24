@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://instituto-rafael.example/schemas/rll_multimessenger_observation.v1.schema.json",
+  "title": "RLL Multimessenger Observation Manifest V1",
+  "description": "Typed observation envelope for DESI, IceCube and environmental calibration. Structural validity is not scientific validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "manifest_id", "route_id", "evidence_state", "source", "time_window", "instrument", "measurement", "calibration", "uncertainty", "use_policy", "epistemic_boundary"],
+  "properties": {
+    "schema": {"const": "rll.multimessenger_observation.v1"},
+    "manifest_id": {"type": "string", "minLength": 1},
+    "route_id": {"enum": ["DESI_DR1_PHOTON_SPECTRUM", "DESI_DR2_DERIVED_COSMOLOGY", "ICECUBE_TRACK_NEUTRINO", "ICECUBE_IN_ICE_OPTICAL_CALIBRATION", "ENVIRONMENTAL_EXPOSURE_CONTEXT"]},
+    "evidence_state": {"enum": ["SYNTHETIC", "PUBLIC_NOT_INGESTED", "OBSERVATIONAL", "IN_SITU", "TOKEN_VAZIO"]},
+    "source": {
+      "type": "object",
+      "required": ["authority", "release", "uri", "license"],
+      "properties": {
+        "authority": {"type": "string", "minLength": 1},
+        "release": {"type": "string", "minLength": 1},
+        "uri": {"type": "string", "pattern": "^https://"},
+        "license": {"type": "string", "minLength": 1},
+        "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "time_window": {
+      "type": "object",
+      "required": ["start_utc", "end_utc"],
+      "properties": {
+        "start_utc": {"type": "string", "format": "date-time"},
+        "end_utc": {"type": "string", "format": "date-time"}
+      }
+    },
+    "instrument": {"type": "object", "minProperties": 2},
+    "measurement": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "variables": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "value", "unit", "uncertainty", "valid"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "value": {"type": ["number", "null"]},
+              "unit": {"type": "string", "minLength": 1},
+              "uncertainty": {"type": ["number", "null"]},
+              "valid": {"type": "boolean"},
+              "missing_token": {"type": "string", "minLength": 1}
+            },
+            "allOf": [
+              {"if": {"properties": {"value": {"type": "null"}}}, "then": {"required": ["missing_token"], "properties": {"valid": {"const": false}}}},
+              {"if": {"properties": {"value": {"type": "number"}}}, "then": {"properties": {"valid": {"const": true}}}}
+            ]
+          }
+        }
+      }
+    },
+    "calibration": {"type": "object", "required": ["version"], "properties": {"version": {"type": "string", "minLength": 1}}},
+    "uncertainty": {
+      "type": "object",
+      "required": ["statistical_declared", "systematics_declared", "covariance_state"],
+      "properties": {
+        "statistical_declared": {"const": true},
+        "systematics_declared": {"const": true},
+        "covariance_state": {"enum": ["DECLARED", "DIAGONAL_ONLY", "TOKEN_VAZIO", "NOT_APPLICABLE"]}
+      }
+    },
+    "context_domain": {"enum": ["OPTICAL_SITE_ATMOSPHERE", "ICECUBE_ATMOSPHERIC_SHOWER_BACKGROUND", "LOCAL_DETECTOR_MEDIUM"]},
+    "linked_observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "route_id", "site_id", "time_window"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "route_id": {"type": "string", "minLength": 1},
+          "site_id": {"type": "string", "minLength": 1},
+          "time_window": {
+            "type": "object",
+            "required": ["start_utc", "end_utc"],
+            "properties": {
+              "start_utc": {"type": "string", "format": "date-time"},
+              "end_utc": {"type": "string", "format": "date-time"}
+            }
+          }
+        }
+      }
+    },
+    "use_policy": {
+      "type": "object",
+      "required": ["role", "mutates_raw_data", "updates_priors", "updates_parameters", "promotes_claim"],
+      "properties": {
+        "role": {"type": "string", "minLength": 1},
+        "direct_cosmological_likelihood": {"type": "boolean"},
+        "mutates_raw_data": {"const": false},
+        "updates_priors": {"const": false},
+        "updates_parameters": {"const": false},
+        "promotes_claim": {"const": false}
+      }
+    },
+    "epistemic_boundary": {
+      "type": "object",
+      "required": ["claim_allowed", "unresolved"],
+      "properties": {
+        "claim_allowed": {"const": false},
+        "unresolved": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"route_id": {"const": "DESI_DR1_PHOTON_SPECTRUM"}}},
+      "then": {
+        "properties": {
+          "instrument": {"required": ["name", "messenger"], "properties": {"messenger": {"const": "PHOTON"}}},
+          "measurement": {"required": ["spectral_axis", "flux", "inverse_variance", "mask", "resolution_matrix"]},
+          "calibration": {"required": ["version", "wavelength_solution", "flux_calibration", "sky_subtraction", "instrument_response"]}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"route_id": {"const": "DESI_DR2_DERIVED_COSMOLOGY"}}},
+      "then": {
+        "properties": {
+          "instrument": {"required": ["name", "messenger"], "properties": {"messenger": {"const": "PHOTON_DERIVED_STATISTIC"}}},
+          "measurement": {"required": ["observable_vector", "data_vector", "full_covariance", "likelihood_definition"]},
+          "uncertainty": {"properties": {"covariance_state": {"const": "DECLARED"}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"route_id": {"const": "ICECUBE_TRACK_NEUTRINO"}}},
+      "then": {
+        "properties": {
+          "instrument": {"required": ["name", "messenger", "effective_area", "energy_response", "angular_response", "ice_optical_model", "dom_response"], "properties": {"messenger": {"const": "NEUTRINO"}}},
+          "measurement": {"required": ["event_time_utc", "right_ascension_deg", "declination_deg", "energy_estimator_GeV", "event_selection"]}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"route_id": {"const": "ICECUBE_IN_ICE_OPTICAL_CALIBRATION"}}},
+      "then": {
+        "properties": {
+          "instrument": {"required": ["name", "messenger"], "properties": {"messenger": {"const": "CALIBRATION_PHOTON"}}},
+          "measurement": {"required": ["calibration_source_id", "dom_charge_or_time", "ice_absorption_model", "ice_scattering_model"]},
+          "use_policy": {"properties": {"role": {"const": "detector_calibration_only"}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"route_id": {"const": "ENVIRONMENTAL_EXPOSURE_CONTEXT"}}},
+      "then": {
+        "required": ["context_domain", "linked_observations"],
+        "properties": {
+          "instrument": {"required": ["name", "messenger", "site_id"], "properties": {"messenger": {"const": "ENVIRONMENTAL_STATE"}}},
+          "measurement": {"required": ["variables"]},
+          "use_policy": {"required": ["direct_cosmological_likelihood"], "properties": {"direct_cosmological_likelihood": {"const": false}}}
+        }
+      }
+    }
+  ]
+}
