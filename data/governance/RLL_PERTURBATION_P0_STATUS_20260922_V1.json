@@ -41,7 +41,8 @@
     "derive super-horizon initial conditions",
     "run Bianchi/constraint residual gates",
     "run transition regularity sweep",
-    "only then implement independent CLASS and CAMB paths"
+    "only then implement independent CLASS and CAMB paths",
+    "derive C02 theta_s evolution"
   ],
   "non_regression": [
     "A0 0/9 negative evidence remains immutable",
@@ -59,6 +60,18 @@
     "python_full_suite_run": 35698287778,
     "python_full_suite_artifact": 10680928751,
     "python_full_suite_artifact_sha256": "42ee709732982e2dde3328606a92c55e616ddc696004e588c653bd7afc1efdb5",
-    "necessary_cases": "9/9_PASS"
+    "necessary_cases": "9/9_PASS",
+    "current_reconciliation": {
+      "historical_successful_runs": [
+        35698287683,
+        35698287778,
+        35797890689
+      ],
+      "historical_action_steps_read_back": true,
+      "historical_artifacts_currently_retrievable": false,
+      "historical_log_endpoint_status": "HTTP_410",
+      "current_independent_replay": "TOKEN_VAZIO",
+      "claim_allowed": false
+    }
   }
 }
