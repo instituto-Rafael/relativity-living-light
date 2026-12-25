@@ -67,3 +67,26 @@ GitHub stores identities, bounded observations, semantic state, provenance point
 - semantic schema for source 003: `TOKEN_VAZIO`
 - independent scientific reproduction: `TOKEN_VAZIO`
 - scientific claim promotion: `BLOCKED`
+
+## Main-side source details retained in reconciliation
+
+The following original main-side lines are retained verbatim as provenance notes. They do not supersede release-side custody readbacks.
+
+- This registry records three source packages as **source material only**.
+- No package in this registry is promoted to scientific evidence or an RLL model claim by inclusion alone. `claim_allowed=false` until a dedicated validation route closes the relevant evidence gaps.
+- - SHA-256: `bf30da9182ae2472b2d18158a6f9e3bc1a179b5a63b422d9683941499a094fb5`
+- - contents observed: Markdown, LICENSE, DOCX/PDF and image assets
+- - sensitivity: contains personal/sensitive documentary material; public projection must be redacted
+- - SHA-256: `174b5db1a6698eb2fa8096572a4e9039b3fb6bed89822fbb7d0bf641f3a4aa30`
+- - contents observed: five PNG assets
+- - conceptual relations observed: plants, photosynthesis, atmosphere, ionization, magnetic field, aurora, life
+- - SHA-256: `a2f9632a9b538d609c4b6745f27725627a626246a770dd8a6881107c28fa1e5f`
+- - observed role: numerical vector/matrix source package
+- - inner object observed: `vetores_amor_cruzado.csv`
+- - observed matrix shape: `7777 x 128`
+- These sources may be used by RLL only through an explicit route:
+- Until such a route produces reproducible evidence, the source packages remain inputs/candidates rather than scientific validation.
+- ## Intended Drive custody
+- Raw ZIP bytes are kept outside Git history in Google Drive custody. GitHub stores only stable identities, roles, semantic state, provenance pointers and validation contracts.
+- - Drive object IDs: `TOKEN_VAZIO_PENDING_WRITE_READBACK`
+- - independent reproduction: `TOKEN_VAZIO`
