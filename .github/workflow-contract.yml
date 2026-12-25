@@ -71,7 +71,8 @@ github_platform_assurance:
   codeql_languages: [actions, python]
   external_settings_verified: true
   external_state: HISTORICAL_NEGATIVE_SUPERSEDED_CURRENT_ACTIVE_RULESETS
-  historical_external_evidence: artifacts/governance/RLL_GITHUB_EXTERNAL_SETTINGS_RECEIPT_20260808_RUN31244716847.json
+  external_evidence: artifacts/governance/RLL_GITHUB_EXTERNAL_SETTINGS_RECEIPT_20260808_RUN31244716847.json
+  external_evidence_temporality: HISTORICAL_SNAPSHOT_2026_08_08
   external_successor: TOKEN_VAZIO_GITHUB_PLATFORM_ENFORCEMENT
   branch_protection_observed: false
   repository_ruleset_count_observed: 3
