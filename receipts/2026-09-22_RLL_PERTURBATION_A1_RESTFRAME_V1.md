@@ -92,3 +92,7 @@ A1.1 survives the declared necessary-condition sweep only. This execution does n
 
 next_gate:
 regularize the momentum variable near 1+w -> 0 without arbitrary epsilon; freeze a gauge convention; derive C01/C02 plus super-horizon initial conditions; then execute constraint/Bianchi and transition-regularity gates.
+
+## Reconciliation limitation — current replay
+
+The historical Actions run and step readbacks are retained as historical execution evidence. The provider API currently exposes no retrievable artifact payload for runs `35698287683`, `35698287778` and `35797890689`; historical job-log reads return HTTP 410. Therefore these runs are not a current independent reproduction. Current artifact replay remains `TOKEN_VAZIO`; no new scientific validation, posterior update or publication claim is authorized by this receipt.
