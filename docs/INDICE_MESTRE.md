@@ -3,11 +3,20 @@
 
 **Atualizado em:** 2026-06-20
 **Atualizado em:** 2026-06-26
-**Atualizado em:** 2026-08-08
-**Atualizado em:** 2026-09-05
+**Atualizado em:** 2026-08-24
 **Atualizado em:** 2026-10-02
 **Atualizado em:** 2026-10-04
 **Regra:** secao principal lista apenas caminhos canonicos oficiais.
+
+---
+
+## Scientific review and publication-quality documentation · 2026-11-14 (DRAFT)
+
+- [Reader-facing research overview](presentation/30_SCIENTIFIC_RESEARCH_OVERVIEW_20261114.md): accessible research question, exact observed datasets, model limits and diagrams.
+- [Critical DESI DR2 × DES-Dovekie review](research/RLL_DESI_DOVEKIE_CRITICAL_REVIEW_20261114.md): published constraints, full sign/continuity mathematics, bibliographic references, falsifiers and separate model-inference states.
+- [Scientific editorial design standard](editorial/RLL_PUBLICATION_DESIGN_STANDARD_20261114.md): figure provenance, print/mobile accessibility, ethics, authorship and DOI-ready reference expectations.
+
+These are draft review surfaces. They do not supersede the scientific code, change likelihoods, create a release or promote a claim; existing documents remain history. `claim_allowed=false`.
 
 ---
 
@@ -20,6 +29,9 @@ Este arquivo e a **navegacao canonica** da documentacao do repositorio.
 - Nao substitui o README (porta de entrada) e nao tenta reproduzir o inventario bruto.
 
 Encaminhamentos complementares:
+- Hub de navegação por objetivo: [`docs/navigation/README.md`](navigation/README.md)
+- Arquivos soltos da raiz: [`docs/navigation/ROOT_FILES_INDEX.md`](navigation/ROOT_FILES_INDEX.md)
+- Privacidade/LGPD: [`docs/governance/LGPD_PRIVACY_NAVIGATION_V1.md`](governance/LGPD_PRIVACY_NAVIGATION_V1.md)
 - Porta de entrada: [`README.md`](../README.md)
 - Mapa central de rastreabilidade: [`docs/RLL_TRACEABILITY_MAP.md`](RLL_TRACEABILITY_MAP.md)
 - Estado de validacao atual: [`VALIDATION_STATUS.md`](../VALIDATION_STATUS.md)
@@ -52,6 +64,15 @@ Encaminhamentos complementares:
 
 ---
 
+
+## 0) Apresentacao e navegacao
+
+- [`docs/presentation/00_START_HERE_RLL.md`](presentation/00_START_HERE_RLL.md) - **START HERE Ω V2.1 DISPATCH**, bootstrap ativo e curto; roteia por CURRENT_STATE/μREAD/SOURCE_MIN.
+- [`docs/presentation/05_CURRENT_STATE_RLL.md`](presentation/05_CURRENT_STATE_RLL.md) - HOTSTATE compacto; máximo de três nós ativos.
+- [`docs/presentation/10_EVIDENCE_RESULTS.md`](presentation/10_EVIDENCE_RESULTS.md) - rota para dados, resultados e limites.
+- [`docs/presentation/20_PAPERS_REPRODUCIBILITY.md`](presentation/20_PAPERS_REPRODUCIBILITY.md) - papers, maturidade e reproducibilidade.
+- [`docs/presentation/index.html`](presentation/index.html) - interface navegavel com selecao por objetivo; publicacao em GitHub Pages depende da configuracao do provedor e permanece separada do conteudo.
+
 ## 1) Nucleo cientifico oficial
 
 - [`README.md`](../README.md)
@@ -81,6 +102,7 @@ Encaminhamentos complementares:
 - [`docs/CONVERGENCIA_ETH_HLS_TRANSICOES_FASE.md`](CONVERGENCIA_ETH_HLS_TRANSICOES_FASE.md) - convergência independente ETH/HLS para ruído-dissipação como variável de estado, sem promoção automática de claim
 - [`docs/C09_TRANSMUTACAO_NUCLEAR_CHRYSOPOEIA_MAPA_ROTAS.md`](C09_TRANSMUTACAO_NUCLEAR_CHRYSOPOEIA_MAPA_ROTAS.md) - C09 candidata: transmutação nuclear/chrysopoeia via nêutrons de fusão, mapa de rotas e pendências
 - [`docs/RLL_PRE_MOVEMENT_SCALE_BRIDGE.md`](RLL_PRE_MOVEMENT_SCALE_BRIDGE.md) - ponte de escala para pre-movimento, impactos vetoriais, memoria dinamica e limites de promocao cosmologica
+- [`docs/canonicos/24_SIGMA_E_FISSAO_MATERIA_CAMPO.md`](canonicos/24_SIGMA_E_FISSAO_MATERIA_CAMPO.md) - ΣE, defeito de massa na fissão, radiação, ponte espectral do som e hipótese claim-gated matéria↔campo
 - [`rll_equation_registry.yml`](../rll_equation_registry.yml)
 
 ## 1.1) Casos observacionais
@@ -92,6 +114,8 @@ Encaminhamentos complementares:
 ## 1.2) Métodos matemáticos e pontes claim-gated
 
 - [`docs/science/FIBONACCI_MODULAR_ICOSAHEDRAL_PHASE_LATTICE_BRIDGE_20260905.md`](science/FIBONACCI_MODULAR_ICOSAHEDRAL_PHASE_LATTICE_BRIDGE_20260905.md) - método modular/icosaédrico; sem promoção cosmológica.
+- [`docs/science/RLL_RETARDED_SPACETIME_STATE_V1.md`](science/RLL_RETARDED_SPACETIME_STATE_V1.md) - contrato light-cone/source-state: época, tempo próprio, trajetória da matéria, foreground dinâmico, lenteamento e propagação em plasma; claim-gated.
+- [`data/contracts/rll_retarded_spacetime_state.v1.yml`](../data/contracts/rll_retarded_spacetime_state.v1.yml) - contrato executável associado.
 
 
 ## 2) Governanca, organizacao e auditoria
@@ -143,6 +167,7 @@ Encaminhamentos complementares:
 - [`docs/canonicos/20_CHECKLIST_PUBLICACAO_RAFAELIA_RLL.md`](canonicos/20_CHECKLIST_PUBLICACAO_RAFAELIA_RLL.md) - checklist publico de documentos, governanca, seguranca e citabilidade
 - [`docs/canonicos/21_LIMITE_NULO_AION_E_CANCELAMENTO_DIFERENCIAL_RLL.md`](canonicos/21_LIMITE_NULO_AION_E_CANCELAMENTO_DIFERENCIAL_RLL.md) - limite nulo `Ωs0=0`, degenerescencia com ΛCDM e analogia metodologica com AION
 - [`docs/canonicos/21_MODELO_VETORIAL_INFORMACIONAL.md`](canonicos/21_MODELO_VETORIAL_INFORMACIONAL.md) - vetor V_info tipado, equacao de observacao (F_prop/F_med/T), FSM com falsificadores Popper, Fisher/Shannon, integracao claim_state
+- [`docs/canonicos/24_SIGMA_E_FISSAO_MATERIA_CAMPO.md`](canonicos/24_SIGMA_E_FISSAO_MATERIA_CAMPO.md) - balanço ΣE, `E=mc²`, defeito de massa, radiação e `H_MF` com TOKEN_VAZIO
 
 ---
 
@@ -150,6 +175,8 @@ Encaminhamentos complementares:
 
 - [`VALIDATION_STATUS.md`](../VALIDATION_STATUS.md) - estado atual separado entre artefato cientifico, CI e lacunas
 - [`docs/RLL_CURRENT_RESULTS_PAPER_TABLE.md`](RLL_CURRENT_RESULTS_PAPER_TABLE.md) - espelho exato do joint-real canônico, com claim gate e contradicao de label
+- [`docs/validation/README.md`](validation/README.md) - rotas tipadas para prompts, targets e casos falsificáveis migrados da raiz.
+
 - [`docs/DARKMATTER_RLL_LINK_MAP.md`](DARKMATTER_RLL_LINK_MAP.md) - links de validacao cosmologica real: DESI, Pantheon, CMB, H(z), fσ8, ZML e workflows
 - [`docs/VALIDATION_DATA_MATRIX_RLL_MCRP.md`](VALIDATION_DATA_MATRIX_RLL_MCRP.md)
 - [`data/governance/RLL_OBSERVATIONAL_TOPOLOGY_20260808_V1.json`](../data/governance/RLL_OBSERVATIONAL_TOPOLOGY_20260808_V1.json) - registro executavel da topologia e dos gates de promocao
