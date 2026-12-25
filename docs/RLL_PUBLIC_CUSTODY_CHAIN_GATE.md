@@ -266,3 +266,19 @@ F_ok   = public-only custody schema + non-causal event graph + toro X7/X14 trans
 F_gap  = source snapshots/hashes, normalized real time series, complete company histories, market/trade joins, independent causal tests.
 F_next = materialize source snapshots; bind monthly/quarterly datasets; emit hashed artifacts; run the Gate before any interpretation layer.
 ```
+
+## 8. Artifacts
+
+- `data/contracts/public_custody_chain_gate.v1.json`
+- `data/pipelines/audit/public_custody_chain_gate.py`
+- `tests/test_public_custody_chain_gate.py`
+
+Future generated evidence should be append-only and should include input/output hashes when source snapshots are materialized.
+
+## 9. R3
+
+```text
+F_ok   = public-only custody schema + non-causal event graph + toro X7/X14 transform + fail-closed tests.
+F_gap  = source snapshots/hashes, normalized real time series, complete company histories, market/trade joins, independent causal tests.
+F_next = materialize source snapshots; bind monthly/quarterly datasets; emit hashed artifacts; run the Gate before any interpretation layer.
+```
