@@ -2,7 +2,7 @@ schema: rll.workflow_contract.v1
 updated_at: "2026-12-25"
 
 inventory:
-  active_workflows: 128
+  active_workflows: 153
   inclusion: ".github/workflows/*.{yml,yaml}"
   exclusion:
     - ".github/To_add/**"
@@ -71,6 +71,11 @@ github_platform_assurance:
   codeql_languages: [actions, python]
   external_settings_verified: true
   external_state: HISTORICAL_NEGATIVE_SUPERSEDED_CURRENT_ACTIVE_RULESETS
+  historical_external_states:
+    - state: VERIFIED_LIMITED_ACTIVE_RULESET_NO_MATURITY_TOPOLOGY_ENFORCEMENT
+      observed_at: "2026-09-24"
+      evidence: artifacts/governance/RLL_GITHUB_PLATFORM_ENFORCEMENT_RECEIPT_20260924.json
+      note: "Historical main snapshot retained; superseded by the current three-ruleset readback."
   external_evidence: artifacts/governance/RLL_GITHUB_EXTERNAL_SETTINGS_RECEIPT_20260808_RUN31244716847.json
   external_evidence_temporality: HISTORICAL_SNAPSHOT_2026_08_08
   external_successor: TOKEN_VAZIO_GITHUB_PLATFORM_ENFORCEMENT
@@ -80,7 +85,8 @@ github_platform_assurance:
     observed_at: "2026-12-25"
     source: github_repository_rulesets_api
     active_count: 3
-    legacy_branch_protection_endpoint_enabled: false
+    legacy_branch_protection_endpoint_readback: TOKEN_VAZIO_HTTP_403_UNVERIFIED
+    legacy_branch_protection_endpoint_verified: false
     interpretation: "Legacy branch-protection endpoint disabled does not imply absence of active repository rulesets."
     active_rulesets:
       - id: 23116926
