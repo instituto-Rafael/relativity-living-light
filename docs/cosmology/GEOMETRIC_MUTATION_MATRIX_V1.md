@@ -183,3 +183,7 @@ runner, tests, workflow, or this navigation document regresses its gates:
 5. record the successor receipt rather than overwriting the failed history.
 
 No rollback may alter a historical receipt to make it appear successful.
+
+## Main-side receipt references retained
+
+- - environment freeze and SHA-256 checksums.
