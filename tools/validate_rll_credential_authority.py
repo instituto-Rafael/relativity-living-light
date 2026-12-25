@@ -489,13 +489,13 @@ def main() -> int:
     if args.write_report:
         write_report(payload, root / args.output)
 
+    # Never write credential-surface details, including presence booleans, to stdout.
+    # The complete receipt is available only through the explicitly requested report file.
     print(json.dumps({
         "schema": payload["schema"],
         "decision": payload["decision"],
         "errors": payload["errors"],
         "runtime_binding_checked": payload["runtime_binding_checked"],
-        "canonical_repository_secrets": payload["canonical_repository_secrets"],
-        "climate_actions_secret_present": payload["climate_actions_secret_present"],
         "secret_value_observed": False,
         "residuals": payload["residuals"],
     }, ensure_ascii=False, indent=2))

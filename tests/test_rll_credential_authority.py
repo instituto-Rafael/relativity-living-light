@@ -1,7 +1,9 @@
+import io
 import json
 import os
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -11,6 +13,7 @@ from tools.validate_rll_credential_authority import (
     GITHUB_ASSURANCE_WORKFLOW,
     GITHUB_SECRET,
     audit,
+    main,
     _payload,
 )
 
@@ -302,6 +305,20 @@ jobs:
         self.assertFalse(_contains_manual_guard(
             {"if": "github.event_name == 'workflow_dispatch' or true"}
         ))
+
+    def test_stdout_redacts_credential_binding_presence(self):
+        secret = "stdout-redaction-fixture-secret"
+        output = io.StringIO()
+        with patch.dict(os.environ, {CLIMATE_SECRET: secret}, clear=False):
+            with patch("sys.argv", ["validate_rll_credential_authority.py", "--runtime-binding-check"]):
+                with redirect_stdout(output):
+                    self.assertEqual(0, main())
+        encoded = output.getvalue()
+        self.assertNotIn("climate_actions_secret_present", encoded)
+        self.assertNotIn("actions_climate_binding_present_boolean", encoded)
+        self.assertNotIn(secret, encoded)
+        self.assertIn('"runtime_binding_checked": true', encoded)
+        self.assertIn('"secret_value_observed": false', encoded)
 
     def test_runtime_receipt_never_contains_secret_material(self):
         secret = "opaque-test-secret-never-persist"
