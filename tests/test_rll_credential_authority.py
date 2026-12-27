@@ -318,7 +318,7 @@ jobs:
         self.assertNotIn("actions_climate_binding_present_boolean", encoded)
         self.assertNotIn(secret, encoded)
         self.assertIn('"runtime_binding_checked": true', encoded)
-        self.assertIn('"secret_value_observed": false', encoded)
+        self.assertNotIn('"secret_value_observed"', encoded)
 
     def test_runtime_receipt_never_contains_secret_material(self):
         secret = "opaque-test-secret-never-persist"
