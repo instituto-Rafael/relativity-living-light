@@ -1,0 +1,23 @@
+{
+  "schema": "rll.release.promotion.receipt.v1",
+  "receipt_id": "RLL-RELEASE-PROMOTION-20261227-S1",
+  "source_branch": "rll/integration",
+  "source_head": "9b2ea3dc643d7d95f6165df022ddd8fc11e6085a",
+  "target_branch": "rll/release",
+  "target_base": "bed57f1a514490110e22562d9ab2e27a26adeb36",
+  "scope": [
+    "tools/validate_rll_credential_authority.py",
+    "tests/test_rll_credential_authority.py"
+  ],
+  "change": "remove sensitive-binding-presence field from stdout and update its contract assertion",
+  "upstream_prs": [1335, 1336],
+  "claim_allowed": false,
+  "publication_effect": "NONE",
+  "scientific_claim": "NOT_EVALUATED",
+  "external_settings": "TOKEN_VAZIO_EXTERNAL_SETTINGS",
+  "status": "EVIDENCE_SCOPED",
+  "limitations": [
+    "This receipt proves only the scoped software promotion provenance.",
+    "It does not certify the cosmological hypothesis, observational data, publication readiness, or global repository closure."
+  ]
+}
