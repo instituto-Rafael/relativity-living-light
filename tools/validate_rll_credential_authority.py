@@ -496,7 +496,6 @@ def main() -> int:
         "decision": payload["decision"],
         "errors": payload["errors"],
         "runtime_binding_checked": payload["runtime_binding_checked"],
-        "secret_value_observed": False,
         "residuals": payload["residuals"],
     }, ensure_ascii=False, indent=2))
 
