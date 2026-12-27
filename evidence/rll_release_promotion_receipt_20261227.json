@@ -5,6 +5,11 @@
   "source_head": "9b2ea3dc643d7d95f6165df022ddd8fc11e6085a",
   "target_branch": "rll/release",
   "target_base": "bed57f1a514490110e22562d9ab2e27a26adeb36",
+  "route": [
+    "work -> rll/lab",
+    "rll/lab -> rll/integration",
+    "rll/integration -> rll/release"
+  ],
   "scope": [
     "tools/validate_rll_credential_authority.py",
     "tests/test_rll_credential_authority.py"
