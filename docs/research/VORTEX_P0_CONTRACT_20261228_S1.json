@@ -1,0 +1,22 @@
+{
+  "schema_version": "VORTEX-P0-1.0",
+  "record_id": "VORTEX-P0-CONTRACT-20261228-S1",
+  "state": "GAP_TYPED_P0_EXECUTION_CONTRACT",
+  "claim_allowed": false,
+  "observable": "O_FORMAL_STATE_ROUNDTRIP",
+  "gates": {
+    "P0-1": "PASS_SCOPED",
+    "P0-2": "BLOCKED_TOKEN_VAZIO_RECURRENCE",
+    "P0-3": "PASS_SCOPED",
+    "P0-4": "PASS_SCOPED",
+    "P0-5": "BLOCKED_TOKEN_VAZIO_AUTHORITY_UNVERIFIED",
+    "P0-6": "PASS_SCOPED"
+  },
+  "local_checks_passed": 12,
+  "local_checks_total": 12,
+  "overall": "PASS_SCOPED_WITH_TYPED_BLOCKERS",
+  "hashes": {
+    "vortex_p0_contract.json": "64e08f218dce585561b501856f2bd0d8c445d57d786360ee3fe2b376d278b4c1",
+    "validate_vortex_p0.py": "306e2a2f4a129b2a4981ed5fcc33ebf65a1734763061bfcf06e9fb1f64ed5100"
+  }
+}
