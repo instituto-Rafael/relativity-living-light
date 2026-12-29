@@ -1,0 +1,160 @@
+{
+  "schema": "rll.wave2_reconciliation_receipt.v1",
+  "record_id": "RLL-WAVE2-RECONCILIATION-20261224-V1",
+  "observed_date": "2026-12-24",
+  "target": "rll/lab",
+  "target_base_sha": "2afbd1cbc0c9ca84c5c31c549db84c45d42c009e",
+  "source_dispositions": [
+    {
+      "source_branch": "review/rll-geometry-trig-orbit-fields-gate-20261115",
+      "disposition": "IDENTICAL_BLOBS_ALREADY_IN_LAB",
+      "paths": [
+        {
+          "path": "data/contracts/rll_geometry_orbit_fields.v1.json",
+          "blob": "2ea93899054a4532d98425e12fd074b8354a9227"
+        },
+        {
+          "path": "docs/science/RLL_GEOMETRY_ORBIT_FIELDS_DIAGNOSTIC_V1.md",
+          "blob": "e7a866a141758c708c054bba0b6ff94ec1efd02d"
+        },
+        {
+          "path": "scripts/validation/rll_geometry_orbit_fields_v1.py",
+          "blob": "ca1e4533b8d80844fc102e34740bef166c77c910"
+        },
+        {
+          "path": "tests/test_rll_geometry_orbit_fields_v1.py",
+          "blob": "7947778e20aeae879cd0981b119ba926d1522aed"
+        }
+      ],
+      "action": "No copy; four blob identities match."
+    },
+    {
+      "source_branch": "rll/age-cohort-gate-20261124",
+      "disposition": "CORE_ALREADY_IN_LAB_OLDER_WS01_SUPERSEDED",
+      "paths": [
+        {
+          "path": "data/chronology/oldest_gc_v1.json",
+          "blob": "c7e5410be0d6022ce2392309e9d07c68e4d70eb1"
+        },
+        {
+          "path": "tools/rll_age_gate.py",
+          "blob": "3f42288f3d99488ebfd6fb907e04a9651bab7c8f"
+        },
+        {
+          "path": "tests/test_rll_age_gate.py",
+          "blob": "67356320db88db560c9b86ffca7a0aebb9f9f4e9"
+        },
+        {
+          "path": "src/rll/cosmology_radiation.py",
+          "blob": "8cd5d18b3073a3bf4ec90d5bea5b940108e7726b"
+        }
+      ],
+      "action": "No copy of age core; older WS01 V2 not imported because lab has stricter canonical blob-identity successor.",
+      "scientific_scope": "13.39 Gyr central value, statistical 0.10 Gyr, systematic 0.23 Gyr, delay 0; central-value screening only."
+    },
+    {
+      "source_branch": "science/ws24-energy-momentum-typed-v2-20260927",
+      "disposition": "CANONICAL_CODE_ALREADY_IN_LAB_STRONGER_RECEIPTS",
+      "paths": [
+        {
+          "path": "data/contracts/RLL_ENERGY_MOMENTUM_BRIDGE_UNITS_V1.json",
+          "source_blob": "ec585803de7087d138fe068eb351800b94a8b32c",
+          "lab_blob": "ec585803de7087d138fe068eb351800b94a8b32c"
+        },
+        {
+          "path": "data/contracts/RLL_ENERGY_MOMENTUM_BRIDGE_UNITS_V2.json",
+          "source_blob": "ee2a106d0acae31a4b560a27828484e594338e05",
+          "lab_blob": "ee2a106d0acae31a4b560a27828484e594338e05"
+        },
+        {
+          "path": "data/pipelines/structure_d/energy_momentum_bridge.py",
+          "source_blob": "f726c4f8a5e4ed43c6cb324fb7f96ddf211839ba",
+          "lab_blob": "f726c4f8a5e4ed43c6cb324fb7f96ddf211839ba"
+        },
+        {
+          "path": "docs/evidence/RLL_ENERGY_MOMENTUM_DIMENSIONAL_BLOCKER_20260922.md",
+          "source_blob": "b0cddf6fc42eb29b912336d62dbe78a9a30b7e33",
+          "lab_blob": "b0cddf6fc42eb29b912336d62dbe78a9a30b7e33"
+        }
+      ],
+      "stronger_lab_successors": [
+        {
+          "path": "artifacts/science/energy/RLL_ENERGY_MOMENTUM_DIMENSIONAL_RECEIPT.json",
+          "older_source_blob": "52d43b1145af477e0f8bfee7aaa0e3f9c7f85554",
+          "lab_blob": "c17a19c5b5586cea3c1ba0c46ea84e31aa8e18ba",
+          "lab_state": "PASS_DIMENSIONAL_SOFTWARE_REPAIR_SCIENTIFIC_SELECTION_OPEN"
+        },
+        {
+          "path": "docs/evidence/RLL_ENERGY_MOMENTUM_TYPED_EXECUTOR_V2_20260927.md",
+          "older_source_blob": "edcef56d76d5ea8f79ce4db5913d7e20228bf008",
+          "lab_blob": "384f04121637e45741ec8ba18fa5c41d3cdf9ac6",
+          "lab_state": "focused dimensional tests pass; scientific stress-energy semantics remain TOKEN_VAZIO"
+        }
+      ],
+      "action": "No code/contract copy; do not replace stronger current receipts with older IMPLEMENTED_UNTESTED versions.",
+      "unresolved": "Physical choice of scalar pressure mechanism, covariant T_munu binding, metric frame and conservation law."
+    },
+    {
+      "source_branch": "science/growth-cs2-candidate-v1-20260912",
+      "disposition": "SUCCESSOR_GOVERNANCE_MATERIALIZED_IN_THIS_WAVE",
+      "source_files": {
+        "gap_decomposition_v1_blob": "a1925322643f09087635a72c03ebec311c40cf7d",
+        "gap_retrofeedback_v2_blob": "ab1bfe8d4766ee041e6d1162988a713885c76f71"
+      },
+      "predecessor_lab_files": {
+        "gap_decomposition_v1_blob": "a6bc688d4ce4b42dc036cbc07f6b3995c668641d",
+        "gap_retrofeedback_v2_blob": "38afdde5da094d6df0ff1e5517033c712d65af5c"
+      },
+      "successor_files": [
+        {
+          "path": "data/governance/RLL_GAP_DECOMPOSITION_V2.json",
+          "commit": "2956d58efb1b860bbaf4dc8c44a5e87645d6a242"
+        },
+        {
+          "path": "data/governance/RLL_GAP_RETROFEEDBACK_V3.json",
+          "commit": "ad517d7898f485c5157d260268119a3981d9fd0b"
+        }
+      ],
+      "delta": "GROWTH-CS2-001 moves to CONFIGURED_CANDIDATE_NOT_EFFECTIVE; GROWTH-QMU-001 becomes next P0 step. No solver effectiveness or physical claim follows."
+    }
+  ],
+  "wave2_payload": {
+    "pull_request": 1319,
+    "branch": "work/rll-science-evolution-wave2-lab-20261224",
+    "head_sha": "ad517d7898f485c5157d260268119a3981d9fd0b",
+    "original_four_packages": [
+      "P0 closure",
+      "H-CRIT H01-H72",
+      "Growth CS2 comparator",
+      "DESI/IceCube multimessenger bridge"
+    ],
+    "files_in_diff": 20,
+    "claim_allowed": false,
+    "publication_ready": false
+  },
+  "invariants": [
+    "Identical blobs are not copied again.",
+    "Stronger successor evidence is never replaced by older source receipts.",
+    "CONFIGURED_CANDIDATE_NOT_EFFECTIVE is not effective solver behavior.",
+    "DIMENSIONAL_SOFTWARE_REPAIR is not physical stress-energy validation.",
+    "No observed dataset is marked ingested without byte-level acquisition and provenance.",
+    "claim_allowed remains false."
+  ],
+  "next_inflection": {
+    "current_growth_p0": "GROWTH-QMU-001",
+    "required_policy_children": [
+      "GROWTH-QMU-001",
+      "GROWTH-SIGMA-001",
+      "GROWTH-GAUGE-001",
+      "GROWTH-IC-001"
+    ],
+    "only_after_children": "GROWTH-CONSERVATION-001",
+    "prohibited_shortcut": "Do not derive D(z), fσ8, posterior, or model selection from the background-only model or the non-effective cs2 comparator."
+  },
+  "epistemic_labels": {
+    "observed": "Blob SHAs were read from exact refs; selected artifacts were compared; newer lab receipts were read.",
+    "derived": "Successor priority is Q_mu because the cs2 comparator has moved out of unresolved configuration status but remains non-effective.",
+    "unresolved": "Q_mu, shear, gauge, initial conditions, conservation, perturbation solver, growth and physical stress-energy semantics.",
+    "not_claimed": "No cosmological validation or observational ingestion is asserted."
+  }
+}

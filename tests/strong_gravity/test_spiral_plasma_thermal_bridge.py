@@ -141,5 +141,46 @@ class SpiralPlasmaThermalBridgeTests(unittest.TestCase):
             invalid.validate()
 
 
+    def test_non_finite_plasma_inputs_are_rejected(self) -> None:
+        invalid_states = (
+            MODULE.PlasmaState(float("nan"), 1.0e4, 1.0e6, 0.0, 0.5),
+            MODULE.PlasmaState(1.0e18, float("inf"), 1.0e6, 0.0, 0.5),
+            MODULE.PlasmaState(1.0e18, 1.0e4, float("nan"), 0.0, 0.5),
+            MODULE.PlasmaState(1.0e18, 1.0e4, 1.0e6, float("inf"), 0.5),
+        )
+        for state in invalid_states:
+            with self.subTest(state=state), self.assertRaises(ValueError):
+                state.validate()
+
+    def test_non_finite_drive_and_thermal_inputs_are_rejected(self) -> None:
+        invalid_drives = (
+            MODULE.DriveComponent(float("nan"), 1.0),
+            MODULE.DriveComponent(1.0, float("inf")),
+            MODULE.DriveComponent(1.0, 1.0, float("nan")),
+        )
+        for drive in invalid_drives:
+            with self.subTest(drive=drive), self.assertRaises(ValueError):
+                drive.validate()
+
+        budget = MODULE.ThermalBudget(
+            heat_capacity_j_m3_k=1.0,
+            gravity_w_m3=float("inf"),
+        )
+        with self.assertRaises(ValueError):
+            budget.validate()
+
+    def test_non_finite_geometry_and_gradients_are_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            MODULE.spiral_radius(1.0, float("nan"))
+        with self.assertRaises(ValueError):
+            MODULE.biermann_source_t_s(
+                1.0e18,
+                (float("nan"), 0.0, 0.0),
+                (0.0, 1.0, 0.0),
+            )
+        with self.assertRaises(ValueError):
+            MODULE.harmonic_drive_value(float("inf"), self.fundamental, self.harmonic)
+
+
 if __name__ == "__main__":
     unittest.main()

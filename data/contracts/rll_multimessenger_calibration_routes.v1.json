@@ -1,0 +1,116 @@
+{
+  "schema": "rll.multimessenger_calibration_routes.v1",
+  "version": "1.0.0",
+  "status": "ADDITIVE_SHADOW_CONTRACT",
+  "claim_allowed": false,
+  "canonical_branch_base": "rll/lab",
+  "predecessors": [
+    "data/contracts/rll_observer_observation_science_routing.v1.json",
+    "data/contracts/rll_instrument_operator_routes.v1.json",
+    "data/contracts/rll_official_source_intake.v1.json",
+    "data/observational/cosmological_matter_spectrometry_registry.v1.json",
+    "data/manifests/rll_environmental_signal_manifest.v1.json",
+    "data/climate/rll_climate_multiphysics_registry.v1.json"
+  ],
+  "routes": [
+    {
+      "id": "DESI_DR1_PHOTON_SPECTRUM",
+      "status": "PUBLIC_SOURCE_AVAILABLE_NOT_INGESTED",
+      "messenger": "PHOTON",
+      "data_level": "CALIBRATED_SPECTRUM",
+      "source_release": "DESI_DR1",
+      "required_measurements": ["wavelength_A", "flux", "inverse_variance", "mask", "resolution_matrix"],
+      "required_calibration": ["wavelength_solution", "flux_calibration", "sky_subtraction", "instrument_response"],
+      "required_uncertainty": ["per_pixel_variance", "mask_semantics", "calibration_systematics"],
+      "environment_join": "OPTIONAL_TIME_AND_SITE_MATCHED_COVARIATE_ONLY",
+      "claim_boundary": "A spectrum is a calibrated detector product, not a direct measurement of a dark-sector ontology."
+    },
+    {
+      "id": "DESI_DR2_DERIVED_COSMOLOGY",
+      "status": "PUBLIC_DERIVED_RESULTS_AVAILABLE_SPECTRA_NOT_RELEASED",
+      "messenger": "PHOTON_DERIVED_STATISTIC",
+      "data_level": "DERIVED_BAO_OR_POSTERIOR_PRODUCT",
+      "source_release": "DESI_DR2",
+      "required_measurements": ["observable_vector", "data_vector_hash", "full_covariance_hash", "likelihood_definition", "release_version"],
+      "required_calibration": ["published_data_definition", "redshift_bin_definition", "fiducial_cosmology_definition"],
+      "required_uncertainty": ["full_covariance", "cross_block_covariance_or_explicit_exclusion", "nuisance_accounting"],
+      "environment_join": "NOT_A_DIRECT_WEATHER_LIKELIHOOD_INPUT",
+      "claim_boundary": "Derived cosmological constraints are not raw spectra; DESI DR2 spectra/redshifts must not be represented as publicly released when they are not."
+    },
+    {
+      "id": "ICECUBE_TRACK_NEUTRINO",
+      "status": "PUBLIC_ICETRACKS_DR2_AVAILABLE_NOT_INGESTED",
+      "messenger": "NEUTRINO",
+      "data_level": "RECONSTRUCTED_TRACK_EVENT",
+      "source_release": "ICETRACKS_DR2",
+      "required_measurements": ["event_time_utc", "right_ascension_deg", "declination_deg", "energy_estimator_GeV", "event_selection"],
+      "required_calibration": ["detector_geometry_version", "dom_response", "ice_optical_model"],
+      "required_uncertainty": ["angular_response", "energy_response", "effective_area", "atmospheric_muon_background", "atmospheric_neutrino_background"],
+      "environment_join": "ICE_AND_DETECTOR_CALIBRATION_NOT_OPTICAL_ATMOSPHERIC_REFRACTION",
+      "claim_boundary": "IceCube detects neutrino interactions through Cherenkov light in Antarctic ice; internal photons are detector response, not an optical-telescope sky spectrum."
+    },
+    {
+      "id": "ICECUBE_IN_ICE_OPTICAL_CALIBRATION",
+      "status": "CALIBRATION_ROUTE_DEFINED_PUBLIC_DATASET_SCOPE_TO_VERIFY",
+      "messenger": "CALIBRATION_PHOTON",
+      "data_level": "INSTRUMENT_OR_MEDIUM_CALIBRATION",
+      "source_release": "ICECUBE_DETECTOR_CALIBRATION",
+      "required_measurements": ["calibration_source_id", "dom_charge_or_time", "ice_absorption_model", "ice_scattering_model"],
+      "required_calibration": ["dom_calibration_version", "flasher_or_equivalent_source", "geometry_version"],
+      "required_uncertainty": ["dom_response_uncertainty", "ice_model_uncertainty"],
+      "environment_join": "LOCAL_DETECTOR_ENVIRONMENT_ONLY",
+      "claim_boundary": "In-ice optical calibration is a detector/medium response route, not a neutrino event spectrum."
+    },
+    {
+      "id": "ENVIRONMENTAL_EXPOSURE_CONTEXT",
+      "status": "SOURCES_EXIST_CALIBRATION_JOIN_NOT_EXECUTED",
+      "messenger": "ENVIRONMENTAL_STATE",
+      "data_level": "CALIBRATION_COVARIATE",
+      "source_release": "SITE_STATION_OR_REANALYSIS_VERSION_REQUIRED",
+      "required_measurements": ["site_id", "time_window_utc", "air_temperature", "pressure", "humidity", "wind", "aerosol_or_transparency_when_available"],
+      "required_calibration": ["sensor_id", "sensor_version", "site_coordinates", "unit_conversion", "time_alignment"],
+      "required_uncertainty": ["sensor_uncertainty", "representativeness_uncertainty", "missingness_mask"],
+      "environment_join": "CALIBRATION_COVARIATE_ONLY",
+      "claim_boundary": "Weather and microphysical variables may explain exposure quality or instrumental/environmental nuisance; they are not direct cosmological evidence or free cosmological predictors."
+    }
+  ],
+  "cross_route_invariants": [
+    "DESI_PHOTON_SPECTRUM != DESI_DERIVED_BAO_POSTERIOR",
+    "ICECUBE_NEUTRINO_EVENT != ICECUBE_DOM_CALIBRATION_PHOTON",
+    "ATMOSPHERIC_REFRACTION != CHERENKOV_PROPAGATION_IN_ICE",
+    "ENVIRONMENTAL_CONTEXT != COSMOLOGICAL_LIKELIHOOD_BY_DEFAULT",
+    "WEATHER_JOIN_REQUIRES_SITE_AND_TIME_OVERLAP",
+    "DIFFERENT_MESSENGERS_REQUIRE_DIFFERENT_RESPONSE_FUNCTIONS",
+    "CROSS_DATASET_COMBINATION_REQUIRES_SHARED_PARAMETER_AND_CROSS_COVARIANCE_OR_DECLARED_INDEPENDENCE",
+    "RAW_OBSERVATIONS_ARE_IMMUTABLE",
+    "MISSING_INPUTS_REMAIN_TYPED_TOKEN_VAZIO",
+    "CLAIM_ALLOWED_IS_ALWAYS_FALSE_IN_THIS_CONTRACT"
+  ],
+  "neuro_adaptation": {
+    "candidate_repository": "rafaelmeloreisnovo/Rafaelia_Private",
+    "candidate_component": "FRAMEWORKRAFAELIA/neuromorphic_core.py",
+    "status": "DISABLED_PENDING_PURE_READ_PATH_AND_PARITY_TESTS",
+    "allowed_future_outputs": ["route_suggestion", "missingness_priority_suggestion", "diagnostic_resolution_suggestion"],
+    "forbidden_outputs": ["raw_data_mutation", "covariance_mutation", "likelihood_mutation", "prior_mutation", "cosmological_parameter_update", "claim_promotion"],
+    "writeback_enabled": false,
+    "parameter_adaptation_enabled": false,
+    "human_review_required": true,
+    "reason": "The inspected private core mutates memory strengths/access metadata and context during processing; learn=false is not a demonstrated pure read-only execution path."
+  },
+  "execution_state": {
+    "real_desi_spectra_ingested": false,
+    "real_desi_dr2_spectra_available": false,
+    "real_icetracks_dr2_ingested": false,
+    "real_icecube_calibration_ingested": false,
+    "environmental_time_site_join_executed": false,
+    "cross_messenger_joint_likelihood_executed": false,
+    "neuromorphic_adapter_executed": false
+  },
+  "source_references": {
+    "DESI_DR1_PUBLIC_SPECTRA": "https://data.desi.lbl.gov/public/dr1/",
+    "DESI_DR2_PUBLICATION_AND_DERIVED_PRODUCTS": "https://data.desi.lbl.gov/doc/papers/",
+    "ICECUBE_ICETRACKS_DR2_RELEASE": "https://icecube.wisc.edu/science/data-releases/",
+    "ICECUBE_OPEN_DATA_FORMAT": "https://icecube.umd.edu/PublicData/",
+    "ENVIRONMENTAL_SOURCE_AUTHORITY": "data/climate/rll_climate_source_registry.v1.json"
+  }
+}

@@ -4,8 +4,8 @@
   "status": "implemented_bounded_bridge",
   "claim_allowed": false,
   "frequencies_hz": {
-    "fundamental": 144000.0,
-    "second_harmonic": 288000.0,
+    "fundamental": 144000,
+    "second_harmonic": 288000,
     "relation": "f2 = 2 * f1",
     "interpretation": "external AC drive only"
   },
@@ -53,5 +53,25 @@
     "power-scaling study",
     "uncertainty propagation",
     "independent reproduction"
-  ]
+  ],
+  "input_validation": {
+    "finite_numeric_fields": [
+      "electron_density_m3",
+      "electron_temperature_k",
+      "effective_collision_hz",
+      "magnetic_field_t",
+      "ionization_fraction",
+      "drive.frequency_hz",
+      "drive.electric_field_v_m",
+      "drive.phase_rad",
+      "thermal_budget.heat_capacity_j_m3_k",
+      "thermal_budget.*_w_m3",
+      "radius0_m",
+      "phi_rad",
+      "grad_density_m4[0..2]",
+      "grad_temperature_k_m[0..2]"
+    ],
+    "policy": "Reject NaN and positive/negative infinity before calculation; preserve signed finite source and sink terms.",
+    "claim_boundary": "Input validation is software hardening only; no plasma regime, laboratory result or cosmological claim is promoted."
+  }
 }

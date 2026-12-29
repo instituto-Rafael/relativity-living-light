@@ -72,3 +72,65 @@ def test_input_guards_block_superluminal_parameters():
         assert "propagation speed" in str(exc)
     else:
         raise AssertionError("superluminal speed must be rejected")
+
+
+def test_non_finite_node_and_edge_inputs_are_rejected():
+    for make_node in (
+        lambda: Node("A", float("nan"), 1.0),
+        lambda: Node("A", 1.0, float("inf")),
+    ):
+        try:
+            make_node()
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("non-finite node energy must fail closed")
+
+    for make_edge in (
+        lambda: Edge("A", "B", float("nan"), 0.5),
+        lambda: Edge("A", "B", 1.0, float("inf")),
+    ):
+        try:
+            make_edge()
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("non-finite edge values must fail closed")
+
+
+def test_non_finite_network_parameters_and_attenuation_are_rejected():
+    nodes = [Node("A", 1.0, 1.0)]
+    for kwargs in (
+        {"attenuation_scale_m": float("inf")},
+        {"attenuation_scale_m": 1.0, "attenuation_exponent": float("nan")},
+    ):
+        try:
+            CascadeNetwork(nodes, [], **kwargs)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("non-finite network parameters must fail closed")
+
+    net = CascadeNetwork(nodes, [], attenuation_scale_m=1.0)
+    try:
+        net.attenuation(float("nan"))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("non-finite distance must fail closed")
+
+
+def test_non_finite_propagation_delay_is_rejected():
+    nodes = [Node("A", 1.0, 1.0), Node("B", 1.0, 1.0)]
+    net = CascadeNetwork(
+        nodes,
+        [Edge("A", "B", 1.0, 1.0)],
+        attenuation_scale_m=1.0,
+        propagation_speed_m_s=1.0e-320,
+    )
+    try:
+        net.run({"A": 1.0})
+    except ValueError as exc:
+        assert "propagation delay" in str(exc)
+    else:
+        raise AssertionError("non-finite propagation delay must fail closed")

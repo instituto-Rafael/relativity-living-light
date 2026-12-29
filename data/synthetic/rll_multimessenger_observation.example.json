@@ -1,0 +1,16 @@
+{
+  "schema": "rll.multimessenger_observation.v1",
+  "manifest_id": "synthetic-environment-context-001",
+  "route_id": "ENVIRONMENTAL_EXPOSURE_CONTEXT",
+  "evidence_state": "SYNTHETIC",
+  "source": {"authority":"SYNTHETIC_FIXTURE","release":"not_a_real_release","uri":"https://example.invalid/synthetic-only","license":"synthetic_fixture","sha256":null},
+  "time_window": {"start_utc":"2026-01-01T00:00:00Z","end_utc":"2026-01-01T00:01:00Z"},
+  "instrument": {"name":"synthetic-weather-station","messenger":"ENVIRONMENTAL_STATE","site_id":"synthetic-observatory-site"},
+  "measurement": {"variables":[{"name":"air_temperature","value":10.0,"unit":"degC","uncertainty":0.2,"valid":true},{"name":"pressure","value":900.0,"unit":"hPa","uncertainty":1.0,"valid":true},{"name":"relative_humidity","value":50.0,"unit":"percent","uncertainty":2.0,"valid":true},{"name":"wind_speed","value":3.0,"unit":"m_s-1","uncertainty":0.5,"valid":true}]},
+  "calibration": {"version":"synthetic-v1"},
+  "uncertainty": {"statistical_declared":true,"systematics_declared":true,"covariance_state":"TOKEN_VAZIO"},
+  "use_policy": {"role":"instrument_calibration_covariate_only","direct_cosmological_likelihood":false,"mutates_raw_data":false,"updates_priors":false,"updates_parameters":false,"promotes_claim":false},
+  "epistemic_boundary": {"claim_allowed":false,"unresolved":"synthetic fixture only; no real DESI exposure or weather observation is ingested"},
+  "context_domain":"OPTICAL_SITE_ATMOSPHERE",
+  "linked_observations":[{"id":"synthetic-desi-exposure-001","route_id":"DESI_DR1_PHOTON_SPECTRUM","site_id":"synthetic-observatory-site","time_window":{"start_utc":"2026-01-01T00:00:00Z","end_utc":"2026-01-01T00:01:00Z"}}]
+}

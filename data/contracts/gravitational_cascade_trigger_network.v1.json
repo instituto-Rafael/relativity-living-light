@@ -24,7 +24,7 @@
   ],
   "effective_attenuation": {
     "equation": "A(d)=1/[1+(d/d0)^alpha]",
-    "default_alpha": 2.0,
+    "default_alpha": 2,
     "interpretation": "effective laboratory attenuation only",
     "forbidden_interpretation": "derived universal GR propagation law"
   },
@@ -35,7 +35,15 @@
     "coupling_budget": "sum_j K_ij <= 1 for each source i",
     "delay": "Delta t_ij = d_ij / v_prop"
   },
-  "observables": ["avalanche_size", "active_fraction", "max_depth", "duration_s", "total_seed_j", "total_released_j", "branching_potential"],
+  "observables": [
+    "avalanche_size",
+    "active_fraction",
+    "max_depth",
+    "duration_s",
+    "total_seed_j",
+    "total_released_j",
+    "branching_potential"
+  ],
   "promotion_requirements": [
     "identify concrete astrophysical node class",
     "derive threshold from a physical instability or transition",
@@ -45,5 +53,20 @@
     "run randomized topology and event-time null models",
     "obtain independent replication"
   ],
-  "claim_boundary": "The implementation demonstrates a causal threshold-cascade computation, not a demonstrated cosmic avalanche."
+  "claim_boundary": "The implementation demonstrates a causal threshold-cascade computation, not a demonstrated cosmic avalanche.",
+  "input_validation": {
+    "finite_numeric_fields": [
+      "threshold_j",
+      "reservoir_j",
+      "release_fraction",
+      "edge.distance_m",
+      "edge.coupling",
+      "attenuation_scale_m",
+      "attenuation_exponent",
+      "propagation_speed_m_s",
+      "seed_energy_j"
+    ],
+    "policy": "Reject non-finite numeric inputs; reject non-finite derived propagation delay; overflow-safe attenuation tends to zero at very large distance.",
+    "claim_boundary": "Finite-input guards and causal-delay validation do not derive physical GR/MHD couplings."
+  }
 }

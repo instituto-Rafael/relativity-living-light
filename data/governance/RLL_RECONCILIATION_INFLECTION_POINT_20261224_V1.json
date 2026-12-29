@@ -1,0 +1,142 @@
+{
+  "schema": "rll.reconciliation_inflection_point.v1",
+  "record_id": "RLL-RECONCILIATION-INFLECTION-POINT-20261224-V1",
+  "observed_date": "2026-12-24",
+  "provenance": {
+    "repository": "instituto-Rafael/relativity-living-light",
+    "pull_request": 1309,
+    "pull_request_url": "https://github.com/instituto-Rafael/relativity-living-light/pull/1309",
+    "source_branch": "work/rll-all-ref-reconciliation-20261224",
+    "source_head_sha": "a2f5c634f65ad7217ac799ac6931bb6e7c841175",
+    "target_branch": "rll/lab",
+    "target_base_sha": "326081820cb7f2ec19e21e7b690b5a8de59ac12a",
+    "workflow_run_ids": [
+      51563845505,
+      51563845574,
+      51563845638,
+      51563845592,
+      51563845601,
+      51563845671,
+      51563845738,
+      51563845526,
+      51563845760,
+      51563845668,
+      51563845525,
+      51563845590,
+      51563845533,
+      51563845537,
+      51563845570,
+      51563845617
+    ]
+  },
+  "inflection_point": {
+    "statement": "The complete live ref census, patch-equivalence audit, exact PR lineage audit, and protected-chain audit now provide a closed arithmetic partition of the 346-branch candidate cohort. The next bottleneck is not discovery; it is semantic review of 146 unique patches and resolution of 5 protected-chain cases.",
+    "candidate_cohort_size": 346,
+    "resolved_or_disposition_classified": 195,
+    "outstanding_review": 151,
+    "disposition_rate_percent": 56.36,
+    "components": {
+      "exact_head_merged_direct_to_main": 19,
+      "patch_equivalent_to_main": 16,
+      "exact_head_merged_non_main_absorbed_in_protected_chain": 160,
+      "exact_head_merged_non_main_chain_pending": 5,
+      "unique_patch_without_exact_merged_pr_head": 146
+    },
+    "arithmetic_checks": {
+      "cohort_partition_sum": 346,
+      "resolved_sum": 195,
+      "outstanding_sum": 151,
+      "partition_valid": true
+    }
+  },
+  "current_ref_census": {
+    "observed_refs_total": 1155,
+    "remote_branch_refs": 1149,
+    "tag_refs": 6,
+    "ancestor_or_identical_branches_excluded_from_review": 803,
+    "live_diverged_candidate_branches": 346,
+    "all_refs_topologically_classified": true,
+    "missing_or_non_commit_candidate_refs": 0
+  },
+  "patch_equivalence": {
+    "refs_with_unique_patches": 330,
+    "refs_without_unique_patch_after_equivalence": 16,
+    "total_patch_equivalent_commits": 6591,
+    "total_unique_patch_commits": 104833
+  },
+  "protected_chain_audit": {
+    "exact_merged_non_main_pr_rows": 165,
+    "absorbed_in_protected_chain": 160,
+    "chain_pending": 5,
+    "unique_merge_commits": 164
+  },
+  "required_checks_on_source_head": [
+    {
+      "context": "Branch maturity gate V2",
+      "conclusion": "success",
+      "workflow_run_id": 51563845592
+    },
+    {
+      "context": "Evolutionary semantic branch maturity gate",
+      "conclusion": "success",
+      "workflow_run_id": 51563845533
+    },
+    {
+      "context": "test",
+      "conclusion": "success",
+      "workflow_run_id": 51563845617
+    }
+  ],
+  "promotion_gate": {
+    "last_merge_attempt_http_status": 405,
+    "last_merge_attempt_message": "Repository rule violations found: 3 of 3 required status checks are expected.",
+    "observation": "The Checks API showed all three exact required check contexts successful on the exact PR head SHA, but the merge endpoint still rejected the merge. The reason for this discrepancy is unresolved.",
+    "bypass_used": false,
+    "claim_allowed": false,
+    "promotion_allowed": false,
+    "publication_ready": false
+  },
+  "related_blockers": {
+    "pr_1312": {
+      "state": "open_not_merged",
+      "head": "rll/literature-ledger",
+      "head_sha": "05b608bb5dae6f37c8a15e9276e7b61788898463",
+      "reported_commits": 1403,
+      "reported_changed_files": 1127,
+      "reported_additions": 131145,
+      "reported_deletions": 4381,
+      "declared_scope_in_body": "2 commits ahead, 0 behind, 7 paths",
+      "decision": "HOLD_FOR_DIFF_AND_BASE_RECONCILIATION"
+    },
+    "integration_release": {
+      "comparison_base": "rll/integration",
+      "comparison_head": "rll/release",
+      "status": "ahead",
+      "ahead_by": 3,
+      "behind_by": 0,
+      "file_diffs_returned": 0,
+      "decision": "NO_REVERSE_MERGE; HISTORY_DIFFERS_WITH_NO_FILE_DIFF_IN_COMPARE_RESULT"
+    }
+  },
+  "policy": {
+    "no_branch_delete": true,
+    "no_force_push": true,
+    "no_hard_reset": true,
+    "no_bulk_merge": true,
+    "no_protection_bypass": true,
+    "preserve_raw_receipts": true,
+    "semantic_review_before_unique_patch_promotion": true
+  },
+  "next_actions": [
+    "Resolve the 5 chain_pending rows using exact merge-base evidence and append a successor receipt.",
+    "Review 146 unique patches in bounded thematic groups; no promotion based solely on patch uniqueness.",
+    "Diagnose why required check runs are successful on the PR head but the merge endpoint reports all three as expected.",
+    "Keep PR 1312 on hold until its actual diff and base ancestry match its declared seven-path scope."
+  ],
+  "epistemic_labels": {
+    "observed": "Repository metadata, workflow runs/check runs, and census artifact summary read back in this session.",
+    "derived": "The 195/346 and 151/346 partition arithmetic.",
+    "unresolved": "Root cause of required-check mismatch; semantic value of the 146 unique patch sets; the 5 pending chain proofs.",
+    "not_claimed": "Scientific validity of any cosmological formulation; publication readiness; global repository closure."
+  }
+}

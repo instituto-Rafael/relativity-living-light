@@ -1,0 +1,38 @@
+{
+  "schema": "rll.branch_ancestry_sync_receipt.v1",
+  "record_id": "RLL-BRANCH-ANCESTRY-SYNC-20261224-V1",
+  "observed_date": "2026-12-24",
+  "repository": "instituto-Rafael/relativity-living-light",
+  "transition": "work -> rll/lab",
+  "purpose": "Integrate the existing rll/integration commit ancestry into rll/lab without changing the lab source tree, so the next protected promotion can follow the literal rll/lab -> rll/integration route.",
+  "provenance": {
+    "prior_lab_head": "22cf1f9b727959ebbddf303d6fc3627a94a94257",
+    "prior_integration_head": "d5e08e460860bf922b28ccea7053368c68cf8c50",
+    "common_ancestor": "55105ad7cd6889955c0df30183fe201a5d0faa20",
+    "integration_tree": "158a52287704260538b6fae3734c0b0c1c840dcf",
+    "common_ancestor_tree": "158a52287704260538b6fae3734c0b0c1c840dcf",
+    "lab_tree": "ffb40b9dae6ad828791e700cb8349f042838600d",
+    "ancestry_merge_commit": "3fbf20f0fa50e0dfdf56521682e169ce52bb9317",
+    "ancestry_merge_parents": [
+      "d5e08e460860bf922b28ccea7053368c68cf8c50",
+      "22cf1f9b727959ebbddf303d6fc3627a94a94257"
+    ],
+    "ancestry_merge_tree": "ffb40b9dae6ad828791e700cb8349f042838600d"
+  },
+  "invariants": {
+    "lab_tree_preserved": true,
+    "integration_tree_equals_common_ancestor": true,
+    "source_code_changed": false,
+    "equations_or_parameters_changed": false,
+    "data_or_likelihood_changed": false,
+    "claim_allowed": false,
+    "publication_ready": false
+  },
+  "remaining_gaps": [
+    "exact_head_tests_for_this_PR",
+    "literal_rll_lab_to_rll_integration_promotion",
+    "release_promotion_PR_1322_reexecution",
+    "main_contract_136_vs_135",
+    "scientific_G2_G6_and_independent_replication"
+  ]
+}

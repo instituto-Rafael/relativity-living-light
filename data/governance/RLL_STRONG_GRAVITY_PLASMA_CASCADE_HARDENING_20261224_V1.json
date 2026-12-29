@@ -1,0 +1,120 @@
+{
+  "schema": "rll.strong_gravity.plasma_cascade_hardening.v1",
+  "record_id": "RLL-STRONG-GRAVITY-PLASMA-CASCADE-HARDENING-20261224-V1",
+  "observed_date": "2026-12-24",
+  "base": {
+    "branch": "rll/lab",
+    "commit": "2afbd1cbc0c9ca84c5c31c549db84c45d42c009e",
+    "scope": "Existing current lab modules were hardened in place on the working PR branch; no divergent historical snapshot was copied wholesale."
+  },
+  "source_branch_triage": {
+    "branch": "agent/gravitational-cascade-trigger-network-v1-20260907",
+    "compare_to_lab": {
+      "ahead_by": 17,
+      "behind_by": 1714,
+      "merge_base": "46c9a70e4f1291251dfec040f9e58dd2ba75e1e2"
+    },
+    "decision": "NO_WHOLE_BRANCH_MERGE",
+    "verified_lab_paths": [
+      {
+        "path": "data/contracts/gravitational_cascade_trigger_network.v1.json",
+        "source_blob": "cc05e648ab20fb4cbb00513af3738e303ac37973",
+        "lab_blob": "13e7688770a406d592851e05a1a1a21b2e7718ea"
+      },
+      {
+        "path": "data/pipelines/strong_gravity/gravitational_cascade_network.py",
+        "source_blob": "a59a9724e155dc7283059da165ed170a374e00cf",
+        "lab_blob": "2cc97ac6707882cd460a6a27b6a758359811f1e5"
+      },
+      {
+        "path": "tests/strong_gravity/test_gravitational_cascade_network.py",
+        "source_blob": "d930b98544dab9d22a831e33f8e7b9fe3a17912f",
+        "lab_blob": "8b7e97b48f2dca00e81f5bd455d6d449d2317dbb"
+      },
+      {
+        "path": "docs/strong_gravity/GRAVITATIONAL_CASCADE_TRIGGER_NETWORK.md",
+        "source_blob": "34e2896b69057bbae0376a9df894a966fa0f33e7",
+        "lab_blob": "cbe2d7cbb811dac50b84ca5b484976cea642a397"
+      }
+    ],
+    "principle": "The branch represents a historical divergent variant. The current lab copies were the hardening base; their formulas and boundaries were retained."
+  },
+  "plasma_hardening": {
+    "module": "data/pipelines/strong_gravity/spiral_plasma_thermal_bridge.py",
+    "prior_lab_blob": "24509162a1c6b53d2e11f867efce037a8801266d",
+    "successor_blob": "5992818dfc3a3b920214ebf7dc5b8df9e92e4784",
+    "contract": "data/contracts/spiral_plasma_thermal_bridge.v1.json",
+    "prior_contract_blob": "d799e287d2ca60a51d8f9d3dabcc1a91be65f1a4",
+    "successor_contract_blob": "b6f551931752f4fb5efeead6d83f0ec36c1c0a16",
+    "changes": [
+      "Plasma density, temperature, collision rate, magnetic field and ionization fraction must be finite; positive/range restrictions preserved.",
+      "AC drive frequency, electric field and phase must be finite.",
+      "Thermal heat capacity and all source/sink power densities must be finite; signed finite contributions remain allowed.",
+      "Spiral radius, phase, Biermann density/gradient vectors and harmonic sample time must be finite.",
+      "Three-component gradients are validated for exactly three finite values."
+    ],
+    "no_formula_change": true
+  },
+  "cascade_hardening": {
+    "module": "data/pipelines/strong_gravity/gravitational_cascade_network.py",
+    "prior_lab_blob": "2cc97ac6707882cd460a6a27b6a758359811f1e5",
+    "successor_blob": "bbe4838affcaa18799f6ca26e787aef626024c3b",
+    "contract": "data/contracts/gravitational_cascade_trigger_network.v1.json",
+    "prior_contract_blob": "13e7688770a406d592851e05a1a1a21b2e7718ea",
+    "successor_contract_blob": "6df1a175bf01fa72249b560774c03c965c66b7a6",
+    "test": "tests/strong_gravity/test_gravitational_cascade_network.py",
+    "test_successor_blob": "3704dc49be6838dd03caad8675429a21ea05503b",
+    "changes": [
+      "Node threshold/reservoir and edge distance/coupling reject NaN and infinities.",
+      "Attenuation scale and exponent require finite bounded inputs.",
+      "Distance is checked at attenuation evaluation; overflowed attenuation tends to zero.",
+      "Non-finite propagation delay is rejected."
+    ],
+    "no_energy_or_physics_equation_change": true
+  },
+  "existing_plasma_gravity_vectorization": {
+    "module": "data/pipelines/strong_gravity/magnetorotational_jet_bridge.py",
+    "blob": "3f8e84b63bc2ef686186c3bd704f823cabca8a34",
+    "contract": "data/contracts/magnetorotational_jet_bridge.v1.json",
+    "contract_blob": "8e6274345f0d41d46ea97b0794f7a039160a0858",
+    "implemented_diagnostics": [
+      "electromagnetic force density vector rho_q E + J x B",
+      "Poynting flux vector E x B / mu0",
+      "magnetic pressure B^2 / (2 mu0)",
+      "ram pressure rho v_r^2",
+      "MAD-candidate arrest ratio",
+      "relativistic magnetization sigma",
+      "Kerr horizon angular frequency and light-cylinder radius",
+      "Blandford-Znajek power scaling proxy"
+    ],
+    "validation_boundary": "Diagnostics only; no GRMHD/force-free/PIC/radiative-transfer or source-specific likelihood validation; cosmological background explicitly disconnected."
+  },
+  "tests": {
+    "changed_files": [
+      "tests/strong_gravity/test_spiral_plasma_thermal_bridge.py",
+      "tests/strong_gravity/test_gravitational_cascade_network.py"
+    ],
+    "new_adversarial_test_functions": 6,
+    "categories": [
+      "NaN/Infinity state and source rejection",
+      "finite gradient vector enforcement",
+      "finite delay and attenuation"
+    ]
+  },
+  "epistemic": {
+    "observed": "Blob identities were read from the fixed base commit and the updated branch; relevant module/contracts were inspected.",
+    "derived": "Rejecting non-finite numeric input prevents invalid arithmetic from being accepted as physical data.",
+    "hypothesis": "A physical cascade could be tested in a concrete astrophysical node class after deriving its thresholds/reservoirs/couplings.",
+    "unknown": "Source-specific GR/MHD trigger law, observational signatures and data validation remain TOKEN_VAZIO.",
+    "claim_allowed": false,
+    "publication_ready": false
+  },
+  "preserved_boundaries": [
+    "144/288 kHz remain external AC drive, not atomic transition frequencies.",
+    "Magnetic conductivity remains a bounded classical transport model, not kinetic plasma/GRMHD.",
+    "A cascade seed does not supply all released energy; activated nodes contain pre-existing reservoirs.",
+    "Attenuation remains an effective network law, not a universal GR propagation law.",
+    "No cosmic web/strong-gravity avalanche is asserted.",
+    "No observational, cosmological, numerical-relativity or laboratory claim was promoted."
+  ]
+}

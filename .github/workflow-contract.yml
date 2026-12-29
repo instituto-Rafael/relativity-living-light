@@ -1,5 +1,5 @@
 schema: rll.workflow_contract.v1
-updated_at: "2026-12-22"
+updated_at: "2026-12-25"
 
 inventory:
   active_workflows: 128
@@ -70,11 +70,37 @@ github_platform_assurance:
   jobs: [platform-capability-contract, dependency-review, codeql]
   codeql_languages: [actions, python]
   external_settings_verified: true
-  external_state: RESOLVED_NEGATIVE_NO_BRANCH_PROTECTION_OR_RULESETS
+  external_state: HISTORICAL_NEGATIVE_SUPERSEDED_CURRENT_ACTIVE_RULESETS
   external_evidence: artifacts/governance/RLL_GITHUB_EXTERNAL_SETTINGS_RECEIPT_20260808_RUN31244716847.json
+  external_evidence_temporality: HISTORICAL_SNAPSHOT_2026_08_08
   external_successor: TOKEN_VAZIO_GITHUB_PLATFORM_ENFORCEMENT
   branch_protection_observed: false
-  repository_ruleset_count_observed: 0
+  repository_ruleset_count_observed: 3
+  current_ruleset_readback:
+    observed_at: "2026-12-25"
+    source: github_repository_rulesets_api
+    active_count: 3
+    legacy_branch_protection_endpoint_enabled: false
+    interpretation: "Legacy branch-protection endpoint disabled does not imply absence of active repository rulesets."
+    active_rulesets:
+      - id: 23116926
+        name: "RLL main protected promotion"
+        refs: ["~DEFAULT_BRANCH"]
+        required_status_checks: []
+        pull_request_required: true
+        required_review_thread_resolution: true
+      - id: 28157216
+        name: "RLL solo integration and release maturity"
+        refs: ["refs/heads/rll/integration", "refs/heads/rll/release"]
+        required_status_checks: ["Branch maturity gate V2", "Evolutionary semantic branch maturity gate"]
+        pull_request_required: true
+        required_review_thread_resolution: true
+      - id: 28157176
+        name: "RLL solo lab and main required checks"
+        refs: ["refs/heads/rll/lab", "refs/heads/main"]
+        required_status_checks: ["Branch maturity gate V2", "Evolutionary semantic branch maturity gate", "test"]
+        pull_request_required: true
+        required_review_thread_resolution: true
   claim_allowed: false
   publication_effect: NONE
 
@@ -225,6 +251,32 @@ branch_reconciliation:
     claim_allowed: false
     publication_effect: NONE
 
+
+release_promotion_route_contract:
+  required_contract_touch: .github/workflow-contract.yml
+  governed_route:
+    - "non-protected work branch -> rll/lab"
+    - "rll/lab -> rll/integration"
+    - "rll/integration -> rll/release"
+    - "rll/release -> main"
+  required_status_checks:
+    integration_and_release:
+      - "Branch maturity gate V2"
+      - "Evolutionary semantic branch maturity gate"
+    lab_and_main:
+      - "Branch maturity gate V2"
+      - "Evolutionary semantic branch maturity gate"
+      - "test"
+  merge_controls:
+    pull_request_required: true
+    review_thread_resolution_required: true
+    force_push_forbidden: true
+    protection_bypass_forbidden: true
+    expected_head_sha_required_for_operator_merge: true
+  scientific_boundary:
+    claim_allowed: false
+    publication_effect: NONE
+
 aliases:
   - path: .github/workflows/RLL-CI.yml
     job_id: canonical-science
@@ -335,3 +387,10 @@ main_deployment_path_v1:
     - "RESOLVED_NEGATIVE != PASS"
     - "IMPLEMENTED_UNTESTED != PASS"
     - "feature/research branch != direct main promotion"
+
+# Reconciliation note (2026-12-24):
+# pending release promotion candidate tracked by PR #1322; this note records a gate residual, not approval.
+# observed source: rll/integration @ d5e08e460860bf922b28ccea7053368c68cf8c50
+# observed target: rll/release @ 4fbfa6da706b046bfccd35acafbab65f693ae9fb
+# inventory verified on source: 128 active workflows; value preserved above.
+# scientific claims, publication readiness, and main promotion remain false / unapproved.

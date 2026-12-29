@@ -1,0 +1,98 @@
+{
+  "schema": "rll.reconciliation_inflection_point.v2",
+  "record_id": "RLL-RECONCILIATION-INFLECTION-20261224-V2",
+  "observed_date": "2026-12-24",
+  "predecessor": "RLL-RECONCILIATION-INFLECTION-20261224-V1",
+  "provenance": {
+    "repository": "instituto-Rafael/relativity-living-light",
+    "pull_request": 1309,
+    "branch": "work/rll-all-ref-reconciliation-20261224",
+    "source_run_id": 51595876018,
+    "source_artifact_id": 17771804545,
+    "source_artifact_sha256": "2486edb6681794cc8f9610c9c382d83928e41d5905663c21b8e45469a5ba01cb",
+    "workflow_fix_commit": "de5f20b7b2967b61b9d17eb3ab8b5ae12f5770c0",
+    "workflow_path": ".github/workflows/all-ref-topology-census.yml"
+  },
+  "current_census": {
+    "observed_refs": 1155,
+    "branch_refs": 1149,
+    "tag_refs": 6,
+    "topologically_classified_refs": 1155,
+    "excluded_ancestor_or_identical_branches": 803,
+    "candidate_branches": 346,
+    "missing_or_non_commit_candidate_refs": 0
+  },
+  "candidate_partition": {
+    "exact_head_merged_direct_to_main": 19,
+    "patch_equivalent_to_main": 16,
+    "exact_head_merged_to_non_main_requires_chain_audit": 166,
+    "unique_patch_no_exact_merged_pr_head": 145,
+    "partition_total": 346
+  },
+  "patch_equivalence": {
+    "refs_with_unique_patches": 330,
+    "refs_without_unique_patch_after_equivalence": 16,
+    "patch_equivalent_commits": 6591,
+    "unique_patch_commits": 104892
+  },
+  "protected_chain": {
+    "exact_merged_non_main_pr_rows": 166,
+    "absorbed_in_protected_chain": 160,
+    "chain_pending": 6,
+    "unique_merge_commits": 165,
+    "pending_pr_numbers": [
+      776,
+      850,
+      849,
+      608,
+      1213,
+      1311
+    ]
+  },
+  "disposition_progress": {
+    "classified_or_absorbed": 195,
+    "outstanding_semantic_or_chain_review": 151,
+    "percentage": 56.36,
+    "denominator": 346,
+    "arithmetic": {
+      "classified": 195,
+      "pending": 151,
+      "total": 346
+    }
+  },
+  "failed_check_diagnosis": {
+    "run_id": 51595876018,
+    "failed_step": "Prove exact merged PR ancestry through protected branch chain",
+    "chain_audit_status": "PASS",
+    "observed_summary": {
+      "absorbed_in_protected_chain": 160,
+      "chain_pending": 6,
+      "exact_merged_non_main_pr_rows": 166,
+      "unique_merge_commits": 165
+    },
+    "stale_assertions": {
+      "expected_exact_merged_non_main_pr_rows": 165,
+      "expected_unique_merge_commits": 164
+    },
+    "root_cause": "The workflow asserted historical fixed counts after the live census correctly discovered an additional merged non-main PR (PR #1311). The audit itself passed; the step then failed on stale hard-coded expectations.",
+    "corrected_policy": "Compare protected-chain row count to the exact PR-lineage receipt; compare unique merge commits to the set of exact merge SHAs in that receipt. Keep chain absorption strict: exact merge-base equality, behind_by=0, status ahead or identical.",
+    "bypass_used": false
+  },
+  "gates": {
+    "claim_allowed": false,
+    "promotion_allowed": false,
+    "publication_ready": false
+  },
+  "epistemic": {
+    "observed": "Counts and classifications from uploaded run artifact 17771804545; source bytes available and checksums recorded by workflow.",
+    "derived": "56.36% is (19 direct-main + 16 patch-equivalent-to-main + 160 chain-absorbed)/346.",
+    "unresolved": "Six chain-pending PRs and 145 unique patch branches still require bounded semantic/lineage review.",
+    "not_claimed": "No promotion of 346 branches, no repository-wide scientific certification, no cosmological model validation."
+  },
+  "next": {
+    "1": "Rerun All Ref Topology Census after the dynamic assertion fix.",
+    "2": "Verify artifact hashes and all receipt denominators on the new HEAD.",
+    "3": "Review six pending PR chains and 145 unique patch branches in small semantic groups.",
+    "4": "Merge only clean, strict-check-passing PRs into lab; never force or bypass protections."
+  }
+}

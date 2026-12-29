@@ -1,0 +1,89 @@
+{
+  "schema": "rll.wave2_reconciliation_receipt.v4",
+  "record_id": "RLL-WAVE2-RECONCILIATION-20261224-V4",
+  "observed_date": "2026-12-24",
+  "predecessor": {
+    "path": "data/governance/RLL_WAVE2_RECONCILIATION_RECEIPT_20261224_V3.json",
+    "blob_sha": "f5b32ebdfd37a1ded8506ac7d9a8028c0ec46d31"
+  },
+  "final_route_graph": {
+    "decomposition": {
+      "path": "data/governance/RLL_GAP_DECOMPOSITION_V3.json",
+      "blob_sha": "e196e069bea4c899bb8e9b5352a2df448c6a0f3c"
+    },
+    "retrofeedback": {
+      "path": "data/governance/RLL_GAP_RETROFEEDBACK_V4.json",
+      "blob_sha": "2dab1099ad678a6ba9364f1cf081133e206ad904"
+    },
+    "root": {
+      "id": "GROWTH-SEMANTICS-ROUTE-001",
+      "depends_on": []
+    },
+    "children": [
+      {
+        "id": "GROWTH-CS2-001",
+        "depends_on": [
+          "COSMO-CLOSURE-001",
+          "GROWTH-SEMANTICS-ROUTE-001"
+        ]
+      },
+      {
+        "id": "GROWTH-QMU-001",
+        "depends_on": [
+          "COSMO-CLOSURE-001",
+          "GROWTH-SEMANTICS-ROUTE-001"
+        ]
+      },
+      {
+        "id": "GROWTH-SIGMA-001",
+        "depends_on": [
+          "COSMO-CLOSURE-001",
+          "GROWTH-SEMANTICS-ROUTE-001"
+        ]
+      },
+      {
+        "id": "GROWTH-GAUGE-001",
+        "depends_on": [
+          "COSMO-CLOSURE-001",
+          "GROWTH-SEMANTICS-ROUTE-001"
+        ]
+      },
+      {
+        "id": "GROWTH-IC-001",
+        "depends_on": [
+          "COSMO-CLOSURE-001",
+          "GROWTH-SEMANTICS-ROUTE-001"
+        ]
+      }
+    ],
+    "conservation": {
+      "id": "GROWTH-CONSERVATION-001",
+      "depends_on": [
+        "GROWTH-CS2-001",
+        "GROWTH-QMU-001",
+        "GROWTH-SIGMA-001",
+        "GROWTH-GAUGE-001",
+        "GROWTH-IC-001"
+      ]
+    },
+    "cycle_check": "Acyclic by declared dependency direction: route root → five children → conservation."
+  },
+  "scientific_route_state": {
+    "selected": "TOKEN_VAZIO",
+    "operational_baseline": "C_PHENOMENOLOGICAL_BACKGROUND",
+    "A": "conserved effective fluid candidate; A1 cs2/Qmu=0 remain assumptions requiring route-specific tests",
+    "B": "interacting sector candidate; covariant Q_mu and receiving-sector equal/opposite accounting required",
+    "C": "background-only; exact dark-sector perturbation claims prohibited"
+  },
+  "epistemic": {
+    "observed": "Current branch files read back after dependency-graph correction.",
+    "derived": "The root/child/conservation ordering is now explicit and acyclic at the declared dependency layer.",
+    "unresolved": "Physical route selection and all route-specific derivation/test gates.",
+    "claim_allowed": false,
+    "publication_ready": false
+  },
+  "dependency_predecessor_verified": {
+    "path": "data/governance/RLL_WAVE2_RECONCILIATION_RECEIPT_20261224_V3.json",
+    "blob_sha": "f5b32ebdfd37a1ded8506ac7d9a8028c0ec46d31"
+  }
+}
