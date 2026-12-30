@@ -5,6 +5,7 @@ from pathlib import Path
 
 from tools.semiconductor_city_fft.semiconductor_city_fft import (
     analyze_image,
+    batch_analyze,
     compare_images,
     fft1,
     fft2_power,
@@ -68,6 +69,19 @@ class SemiconductorCityFFT(unittest.TestCase):
             self.assertFalse(record["claim_allowed"])
             self.assertEqual(record["interpretation"]["status"], "SCREENING_ONLY_IMAGE_CHANGE_NOT_CIRCUIT_TOPOLOGY")
             self.assertGreater(record["delta"]["mean_abs_gray_delta"], 0)
+
+    def test_batch_manifest_preserves_per_file_scope(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            inputs = root / "inputs"
+            inputs.mkdir()
+            (inputs / "gate.pgm").write_bytes(pgm_bytes([0, 255, 0, 255], 2))
+            (inputs / "not_an_image.txt").write_text("not an image\n", encoding="utf-8")
+            manifest = batch_analyze(inputs, root / "out", target_size=2)
+            self.assertFalse(manifest["claim_allowed"])
+            self.assertEqual(len(manifest["files"]), 1)
+            self.assertEqual(manifest["files"][0]["status"], "PROCESSED")
+            self.assertTrue((root / "out" / "batch_manifest.json").exists())
 
 
 if __name__ == "__main__":

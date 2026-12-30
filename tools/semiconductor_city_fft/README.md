@@ -48,6 +48,17 @@ python tools/semiconductor_city_fft/semiconductor_city_fft.py \
   --pixel-size-nm 2.0
 ```
 
+For a directory of inputs, each image receives its own output directory and
+the parent directory receives `batch_manifest.json`:
+
+```bash
+python tools/semiconductor_city_fft/semiconductor_city_fft.py \
+  --input-dir data/semiconductor_city_fft/inputs \
+  --output-dir results/semiconductor_city_fft_v1/batch \
+  --size 256 \
+  --pixel-size-nm 2.0
+```
+
 Each run emits `analysis.json` or `comparison.json`, normalized input images,
 and a log-scaled FFT image. `claim_allowed` is always `false`. The before/after
 mode is explicitly `SCREENING_ONLY_IMAGE_CHANGE_NOT_CIRCUIT_TOPOLOGY`.

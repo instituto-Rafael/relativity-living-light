@@ -26,6 +26,7 @@ from typing import Iterable, Sequence
 TAU = 2.0 * math.pi
 DEFAULT_SIZE = 128
 SCHEMA = "rll.semiconductor_city_fft.v1"
+SUPPORTED_SUFFIXES = {".pgm", ".ppm", ".png", ".jpg", ".jpeg", ".tif", ".tiff"}
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -540,10 +541,62 @@ def compare_images(
     return record
 
 
+def batch_analyze(
+    input_dir: Path,
+    outdir: Path,
+    target_size: int = DEFAULT_SIZE,
+    roi: tuple[int, int, int, int] | None = None,
+    pixel_size_nm: float | None = None,
+) -> dict[str, object]:
+    if not input_dir.is_dir():
+        raise ValueError("INPUT_DIR_NOT_FOUND")
+    files = sorted(
+        path for path in input_dir.rglob("*") if path.is_file() and path.suffix.lower() in SUPPORTED_SUFFIXES
+    )
+    if not files:
+        raise ValueError("INPUT_DIR_HAS_NO_SUPPORTED_IMAGES")
+    outdir.mkdir(parents=True, exist_ok=True)
+    items: list[dict[str, object]] = []
+    for path in files:
+        relative = path.relative_to(input_dir)
+        destination = outdir / relative.with_suffix("")
+        try:
+            record = analyze_image(
+                path,
+                destination,
+                target_size=target_size,
+                roi=roi,
+                pixel_size_nm=pixel_size_nm,
+                label=str(relative),
+            )
+            items.append({"relative_path": str(relative), "status": "PROCESSED", "analysis": record})
+        except (OSError, ValueError) as exc:
+            items.append(
+                {
+                    "relative_path": str(relative),
+                    "status": "BLOCKED",
+                    "error": f"{type(exc).__name__}:{exc}",
+                    "claim_allowed": False,
+                }
+            )
+    manifest: dict[str, object] = {
+        "schema": SCHEMA,
+        "kind": "BATCH_IMAGE_SPATIAL_STRUCTURE_SCREENING",
+        "claim_allowed": False,
+        "input_dir": str(input_dir),
+        "output_dir": str(outdir),
+        "files": items,
+        "interpretation": "Each item remains an image-feature receipt; no circuit or electron-flow claim is inferred.",
+    }
+    (outdir / "batch_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="RLL semiconductor micrograph FFT screening")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--input", type=Path, help="one image: PGM/PPM/PNG, or optional Pillow format")
+    source.add_argument("--input-dir", type=Path, help="directory batch: recursively process supported images")
     source.add_argument("--before", type=Path, help="before image for image-change screening")
     parser.add_argument("--after", type=Path, help="after image; required with --before")
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -561,6 +614,8 @@ def main(argv: Iterable[str] | None = None) -> int:
         if args.after is None:
             raise SystemExit("--after is required with --before")
         record = compare_images(args.before, args.after, args.output_dir, args.size, roi, args.pixel_size_nm)
+    elif args.input_dir is not None:
+        record = batch_analyze(args.input_dir, args.output_dir, args.size, roi, args.pixel_size_nm)
     else:
         record = analyze_image(args.input, args.output_dir, args.size, roi, args.pixel_size_nm, args.label)
     print(json.dumps({"status": "PASS_SCOPED_IMAGE_FEATURES_ONLY", "schema": SCHEMA, "claim_allowed": False, "kind": record["kind"]}))
