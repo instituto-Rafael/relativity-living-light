@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Como a FFT lê uma cidade de linhas no silício</title>
+  <desc id="desc">Fluxo conceitual de uma micrografia repetitiva para seu espectro espacial. Não é dado físico medido.</desc>
+  <defs>
+    <radialGradient id="fft" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3a6"/><stop offset="0.05" stop-color="#ffcf5c"/><stop offset="0.12" stop-color="#e96d3c"/><stop offset="0.35" stop-color="#752d8f"/><stop offset="1" stop-color="#100d35"/></radialGradient>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#65d7ff"/></marker>
+  </defs>
+  <rect width="1200" height="650" fill="#0b1118"/>
+  <text x="55" y="55" fill="#fff" font-family="sans-serif" font-size="29" font-weight="700">Da imagem à FFT: o que é visível e o que fica em aberto</text>
+  <text x="55" y="87" fill="#a9b8c7" font-family="sans-serif" font-size="17">Periodicidade espacial não é frequência de clock e não é velocidade do elétron</text>
+
+  <rect x="55" y="125" width="300" height="420" rx="16" fill="#14202b" stroke="#38546b" stroke-width="2"/>
+  <text x="205" y="160" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="21" font-weight="700">1. micrografia / ROI</text>
+  <rect x="95" y="190" width="220" height="220" fill="#151515" stroke="#8ca3b8"/>
+  <!-- repeated stripes -->
+  <g stroke="#dce9f4" stroke-width="9" opacity="0.9">
+    <line x1="115" y1="195" x2="115" y2="405"/><line x1="145" y1="195" x2="145" y2="405"/><line x1="175" y1="195" x2="175" y2="405"/><line x1="205" y1="195" x2="205" y2="405"/><line x1="235" y1="195" x2="235" y2="405"/><line x1="265" y1="195" x2="265" y2="405"/><line x1="295" y1="195" x2="295" y2="405"/>
+  </g>
+  <circle cx="175" cy="285" r="20" fill="#e7b95e"/><circle cx="265" cy="335" r="17" fill="#e7b95e"/>
+  <text x="205" y="452" text-anchor="middle" fill="#b7cadb" font-family="sans-serif" font-size="16">linhas / contatos repetidos</text>
+  <text x="205" y="486" text-anchor="middle" fill="#8da5ba" font-family="sans-serif" font-size="15">hash + pixel pitch + ROI</text>
+
+  <line x1="380" y1="335" x2="450" y2="335" stroke="#65d7ff" stroke-width="4" marker-end="url(#arr)"/>
+  <text x="414" y="312" text-anchor="middle" fill="#65d7ff" font-family="sans-serif" font-size="16">FFT 2-D</text>
+
+  <rect x="475" y="125" width="330" height="420" rx="16" fill="#14202b" stroke="#38546b" stroke-width="2"/>
+  <text x="640" y="160" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="21" font-weight="700">2. espectro espacial</text>
+  <rect x="535" y="190" width="210" height="210" fill="url(#fft)" stroke="#8ca3b8"/>
+  <circle cx="640" cy="295" r="8" fill="#fff"/>
+  <ellipse cx="640" cy="295" rx="75" ry="14" fill="none" stroke="#ffd166" stroke-width="4" opacity="0.9"/>
+  <ellipse cx="640" cy="295" rx="120" ry="22" fill="none" stroke="#65d7ff" stroke-width="2" opacity="0.8"/>
+  <text x="640" y="435" text-anchor="middle" fill="#ffd166" font-family="sans-serif" font-size="16">picos pareados → orientação / pitch</text>
+  <text x="640" y="465" text-anchor="middle" fill="#65d7ff" font-family="sans-serif" font-size="16">anel largo → banda de textura</text>
+  <text x="640" y="500" text-anchor="middle" fill="#8da5ba" font-family="sans-serif" font-size="15">DC removido • potência log</text>
+
+  <line x1="830" y1="335" x2="900" y2="335" stroke="#65d7ff" stroke-width="4" marker-end="url(#arr)"/>
+
+  <rect x="925" y="125" width="220" height="420" rx="16" fill="#14202b" stroke="#38546b" stroke-width="2"/>
+  <text x="1035" y="160" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="21" font-weight="700">3. limite</text>
+  <text x="950" y="210" fill="#9fe7ff" font-family="sans-serif" font-size="16">Pode indicar</text>
+  <text x="950" y="238" fill="#dce9f4" font-family="sans-serif" font-size="15">• repetição</text>
+  <text x="950" y="264" fill="#dce9f4" font-family="sans-serif" font-size="15">• orientação</text>
+  <text x="950" y="290" fill="#dce9f4" font-family="sans-serif" font-size="15">• textura</text>
+  <text x="950" y="344" fill="#ffcf87" font-family="sans-serif" font-size="16">Não prova</text>
+  <text x="950" y="372" fill="#dce9f4" font-family="sans-serif" font-size="15">• elétron em movimento</text>
+  <text x="950" y="398" fill="#dce9f4" font-family="sans-serif" font-size="15">• gate funcional</text>
+  <text x="950" y="424" fill="#dce9f4" font-family="sans-serif" font-size="15">• trilha cortada/unida</text>
+  <text x="950" y="450" fill="#dce9f4" font-family="sans-serif" font-size="15">• cache/core/buffer</text>
+  <text x="950" y="505" fill="#ff8e8e" font-family="sans-serif" font-size="15">claim_allowed=false</text>
+  <text x="1145" y="610" text-anchor="end" fill="#71869b" font-family="sans-serif" font-size="15">ESQUEMA CONCEITUAL • NÃO É MEDIÇÃO</text>
+</svg>

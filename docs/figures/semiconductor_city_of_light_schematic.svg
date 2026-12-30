@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Cidade de luz do silício: seção conceitual de um MOSFET</title>
+  <desc id="desc">Esquema educacional, não uma micrografia. Mostra metal, óxido, canal, fonte, dreno, substrato e o sentido convencional do movimento dos elétrons.</desc>
+  <defs>
+    <linearGradient id="si" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#394d67"/><stop offset="1" stop-color="#162332"/></linearGradient>
+    <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#9aa6b2"/><stop offset="0.5" stop-color="#f4f7f9"/><stop offset="1" stop-color="#697681"/></linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#ffd166"/></marker>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#61dafb"/></marker>
+  </defs>
+  <rect width="1200" height="700" fill="#0b1118"/>
+  <text x="55" y="55" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="700">Cidade de luz do silício</text>
+  <text x="55" y="88" fill="#a9b8c7" font-family="sans-serif" font-size="18">MOSFET em corte — esquema conceitual para localizar regiões que uma imagem/FFT pode examinar</text>
+  <rect x="60" y="120" width="1080" height="500" rx="18" fill="#101a25" stroke="#35495e" stroke-width="2"/>
+
+  <!-- metal gate -->
+  <rect x="440" y="170" width="320" height="72" rx="8" fill="url(#metal)" stroke="#e6eef5" stroke-width="2"/>
+  <text x="600" y="215" text-anchor="middle" fill="#121820" font-family="sans-serif" font-size="24" font-weight="700">metal — GATE</text>
+  <!-- oxide -->
+  <rect x="420" y="242" width="360" height="34" fill="#f0c674" stroke="#f9e7ae" stroke-width="2"/>
+  <text x="800" y="266" fill="#f9e7ae" font-family="sans-serif" font-size="18">dielétrico / óxido</text>
+  <!-- silicon body -->
+  <path d="M120 276 H1080 V575 H120 Z" fill="url(#si)" stroke="#6d8cad" stroke-width="2"/>
+  <text x="145" y="330" fill="#b7d4ef" font-family="sans-serif" font-size="22" font-weight="700">substrato de silício</text>
+  <!-- source/drain doped regions -->
+  <rect x="190" y="276" width="235" height="145" rx="16" fill="#a855f7" opacity="0.75" stroke="#e3b8ff" stroke-width="2"/>
+  <rect x="775" y="276" width="235" height="145" rx="16" fill="#a855f7" opacity="0.75" stroke="#e3b8ff" stroke-width="2"/>
+  <text x="307" y="355" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="25" font-weight="700">SOURCE</text>
+  <text x="892" y="355" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="25" font-weight="700">DRAIN</text>
+  <!-- channel -->
+  <rect x="425" y="276" width="350" height="42" rx="12" fill="#ffd166" opacity="0.9"/>
+  <text x="600" y="305" text-anchor="middle" fill="#382b00" font-family="sans-serif" font-size="19" font-weight="700">canal induzido quando GATE é polarizado</text>
+  <!-- contacts -->
+  <rect x="236" y="140" width="142" height="30" fill="url(#metal)"/>
+  <rect x="822" y="140" width="142" height="30" fill="url(#metal)"/>
+  <line x1="307" y1="170" x2="307" y2="276" stroke="#d7e0e7" stroke-width="7"/>
+  <line x1="893" y1="170" x2="893" y2="276" stroke="#d7e0e7" stroke-width="7"/>
+  <text x="307" y="133" text-anchor="middle" fill="#e8eef3" font-family="sans-serif" font-size="18">contato metálico</text>
+  <text x="893" y="133" text-anchor="middle" fill="#e8eef3" font-family="sans-serif" font-size="18">contato metálico</text>
+  <!-- electron arrows -->
+  <path d="M350 470 C445 400 500 360 575 320" fill="none" stroke="#ffd166" stroke-width="5" marker-end="url(#arrow)"/>
+  <path d="M850 470 C755 400 700 360 625 320" fill="none" stroke="#ffd166" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="600" y="500" text-anchor="middle" fill="#ffd166" font-family="sans-serif" font-size="20">elétrons: portadores; o sentido convencional da corrente é oposto</text>
+  <!-- measurement callouts -->
+  <rect x="150" y="535" width="900" height="54" rx="10" fill="#132838" stroke="#315873"/>
+  <text x="600" y="569" text-anchor="middle" fill="#a9e8ff" font-family="sans-serif" font-size="18">FFT da imagem → periodicidade, orientação e textura; não → corrente, tensão ou identidade elétrica</text>
+  <text x="1140" y="660" text-anchor="end" fill="#71869b" font-family="sans-serif" font-size="15">ESQUEMA CONCEITUAL • NÃO É MICROGRAFIA • claim_allowed=false</text>
+</svg>
