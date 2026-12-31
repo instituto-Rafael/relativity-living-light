@@ -32,3 +32,92 @@ papers:
     relation_role: baseline_context_not_RLL_validation
     metadata_state: VERIFIED_ON_OFFICIAL_ARXIV_ABSTRACT_PAGE
     claim_allowed: false
+  - graph_node_id: COMMUNICATION_CAUSAL_CONTROL
+    work_id: arxiv:1903.05168v1
+    title: On the Pitfalls of Measuring Emergent Communication
+    authors:
+    - Ryan Lowe
+    - Jakob Foerster
+    - Y-Lan Boureau
+    - Joelle Pineau
+    - Yann Dauphin
+    submitted: '2019-03-12'
+    arxiv_version: v1
+    arxiv_url: https://arxiv.org/abs/1903.05168v1
+    arxiv_doi: 10.48550/arXiv.1903.05168
+    relation_role: methodological_counterexample_not_RLL_validation
+    metadata_state: VERIFIED_ON_OFFICIAL_ARXIV_ABSTRACT_PAGE
+    claim_allowed: false
+  - graph_node_id: MULTILAYER_NETWORKS
+    work_id: arxiv:1309.7233v4
+    title: Multilayer Networks
+    authors:
+    - Mikko Kivelä
+    - Alexandre Arenas
+    - Marc Barthelemy
+    - James P. Gleeson
+    - Yamir Moreno
+    - Mason A. Porter
+    submitted: '2013-09-27'
+    arxiv_version: v4
+    arxiv_url: https://arxiv.org/abs/1309.7233v4
+    arxiv_doi: 10.48550/arXiv.1309.7233
+    relation_role: formalization_template_not_RLL_validation
+    metadata_state: VERIFIED_ON_OFFICIAL_ARXIV_ABSTRACT_PAGE
+    claim_allowed: false
+  - graph_node_id: SEQUENTIAL_UNCERTAINTY
+    work_id: arxiv:1810.08240v10
+    title: Time-uniform, nonparametric, nonasymptotic confidence sequences
+    authors:
+    - Steven R. Howard
+    - Aaditya Ramdas
+    - Jon McAuliffe
+    - Jasjeet Sekhon
+    submitted: '2018-10-18'
+    arxiv_version: v10
+    arxiv_url: https://arxiv.org/abs/1810.08240v10
+    arxiv_doi: 10.48550/arXiv.1810.08240
+    relation_role: methodological_context_not_RLL_validation
+    metadata_state: VERIFIED_ON_OFFICIAL_ARXIV_ABSTRACT_PAGE
+    claim_allowed: false
+  - graph_node_id: DESI_SN_CROSSING
+    work_id: arxiv:2604.19393v1
+    title: Model-independent consistency tests of DESI DR2 BAO and SN Ia
+    authors:
+    - Hyeok Woo
+    - William Luke Matthewson
+    - Arman Shafieloo
+    submitted: '2026-04-21'
+    arxiv_version: v1
+    arxiv_url: https://arxiv.org/abs/2604.19393v1
+    arxiv_doi: 10.48550/arXiv.2604.19393
+    relation_role: adversarial_context_not_RLL_validation
+    metadata_state: VERIFIED_ON_OFFICIAL_ARXIV_ABSTRACT_PAGE
+    claim_allowed: false
+  - graph_node_id: DESI_SN_CALIBRATION_FREE
+    work_id: arxiv:2509.19899v2
+    title: Calibration-independent consistency test of DESI DR2 BAO and SNIa
+    authors:
+    - Bikash R. Dinda
+    - Roy Maartens
+    - Chris Clarkson
+    submitted: '2025-09-24'
+    arxiv_version: v2
+    arxiv_url: https://arxiv.org/abs/2509.19899v2
+    arxiv_doi: 10.48550/arXiv.2509.19899
+    relation_role: adversarial_context_not_RLL_validation
+    metadata_state: VERIFIED_ON_OFFICIAL_ARXIV_ABSTRACT_PAGE
+    claim_allowed: false
+  - graph_node_id: DISTANCE_SVD
+    work_id: arxiv:2606.30527v1
+    title: 'Universal distance modes from DESI BAO and Type Ia supernovae: what do cosmological
+      rulers actually measure?'
+    authors:
+    - Matias Zaldarriaga
+    submitted: '2026-06-29'
+    arxiv_version: v1
+    arxiv_url: https://arxiv.org/abs/2606.30527v1
+    arxiv_doi: 10.48550/arXiv.2606.30527
+    relation_role: identifiability_context_not_RLL_validation
+    metadata_state: VERIFIED_ON_OFFICIAL_ARXIV_ABSTRACT_PAGE
+    claim_allowed: false
