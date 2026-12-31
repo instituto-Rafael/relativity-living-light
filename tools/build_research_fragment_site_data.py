@@ -76,6 +76,18 @@ def build_bundle(
         paper_ids.add(work_id)
         paper_by_node.setdefault(graph_node_id, []).append(work_id)
 
+    protocol = package.get("review_protocol")
+    if protocol is not None:
+        if not isinstance(protocol, dict):
+            raise ValueError("review protocol is not a mapping")
+        for work_id in protocol.get("reference_ids", []):
+            if work_id not in paper_ids:
+                raise ValueError("review protocol reference missing from bibliography")
+            bound_nodes = [node for node, works in paper_by_node.items() if work_id in works]
+            if not any(edge.get("from") in bound_nodes and edge.get("to") in node_id_set
+                       for edge in edges if isinstance(edge, dict)):
+                raise ValueError("review protocol reference lacks a graph relation")
+
     rendered_edges = []
     for edge in edges:
         if not isinstance(edge, dict) or edge.get("from") not in node_id_set or edge.get("to") not in node_id_set:

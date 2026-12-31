@@ -111,6 +111,24 @@ def test_site_bundle_links_references_and_keeps_pending_claim_boundary():
         candidate=candidate,
     )
     assert bundle["claim_allowed"] is False
-    assert len(bundle["bibliography"]) == 2
+    assert len(bundle["bibliography"]) == 8
+    assert {"arxiv:2503.14738v3", "arxiv:1807.06209v4"} <= {row["work_id"] for row in bundle["bibliography"]}
+    protocols = set(package["review_protocol"]["reference_ids"])
+    assert protocols <= {row["work_id"] for row in bundle["bibliography"]}
+    assert protocols <= {ref for edge in bundle["edges"] for ref in edge["evidence_work_ids"]}
     assert bundle["candidate_intake"]["source_sha256"] == candidate["source_sha256"]
     assert bundle["edges"][0]["review_state"] == "RELATIONAL_PENDING"
+
+
+def test_review_protocol_bibliography_binding():
+    graph, package, bibliography = load_inputs()
+    bibliography["papers"] = [p for p in bibliography["papers"] if p["work_id"] != "arxiv:1903.05168v1"]
+    with pytest.raises(ValueError, match="reference missing"):
+        build_bundle(graph, package, bibliography, {}, "test", "test")
+
+
+def test_review_protocol_graph_edge_binding():
+    graph, package, bibliography = load_inputs()
+    graph["edges"] = [e for e in graph["edges"] if e["from"] != "COMMUNICATION_CAUSAL_CONTROL"]
+    with pytest.raises(ValueError, match="lacks a graph relation"):
+        build_bundle(graph, package, bibliography, {}, "test", "test")
