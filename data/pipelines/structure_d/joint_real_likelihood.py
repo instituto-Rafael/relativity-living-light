@@ -293,6 +293,13 @@ def _chi2_diag(obs: np.ndarray, pred: np.ndarray, sigma: np.ndarray) -> float:
     return float(np.sum(((np.asarray(obs, dtype=float) - np.asarray(pred, dtype=float)) / np.asarray(sigma, dtype=float)) ** 2))
 
 
+def _cmb_observation_count(cmb: dict) -> int:
+    """Count the CMB components actually selected by the likelihood path."""
+    if cmb.get("covariance") is not None and cmb.get("parameter_order") == ["R", "la", "ob_h2"]:
+        return 3
+    return 2
+
+
 def _cmb_chi2(cmb: dict, e2_fn: Callable, params: tuple[float, ...], ob_h2: float, cache: dict | None = None) -> float:
     """CMB chi2 term: full [R, l_A, Ob_h2] covariance when committed, else diagonal [R, l_A].
 
@@ -304,8 +311,7 @@ def _cmb_chi2(cmb: dict, e2_fn: Callable, params: tuple[float, ...], ob_h2: floa
     z_cmb = float(cmb.get("z_CMB", Z_CMB_DEFAULT))
     pred = cmb_shift_prediction(e2_fn, params, ob_h2, z_cmb, cache=cache)
     covariance = cmb.get("covariance")
-    parameter_order = cmb.get("parameter_order")
-    if covariance is not None and parameter_order == ["R", "la", "ob_h2"]:
+    if _cmb_observation_count(cmb) == 3:
         obs = np.array([float(cmb["R_obs"]), float(cmb["la_obs"]), float(cmb["ob_h2_obs"])], dtype=float)
         cov = np.asarray(covariance, dtype=float)
         return chi2_with_covariance(obs, pred, cov)
@@ -595,7 +601,8 @@ def run_joint_likelihood(output_stem: str = "joint_real_likelihood") -> dict:
 
     registry = inputs["parameter_registry"]
     commit_sha = _git_sha()
-    n_obs = int(len(inputs["hz"]) + len(inputs["desi"]) + len(inputs["fs8"]) + 2)
+    cmb_count = _cmb_observation_count(inputs["cmb"])
+    n_obs = int(len(inputs["hz"]) + len(inputs["desi"]) + len(inputs["fs8"]) + cmb_count)
     rows = [_model_row(model, fitted[model][0], fitted[model][1], n_obs, registry=registry, commit_sha=commit_sha) for model in MODEL_ORDER]
     rows_by_model = {row["model"]: row for row in rows}
     rll_delta = _delta_against(rows_by_model, MODEL_RLL)
@@ -636,7 +643,7 @@ def run_joint_likelihood(output_stem: str = "joint_real_likelihood") -> dict:
         "bao_covariance_policy": inputs["desi_covariance_info"],
         "cmb_covariance_policy": {
             "path": str(CMB_SHIFT_PATH.relative_to(BASE_DIR)),
-            "mode": "full_3x3_R_la_Ob_h2" if inputs["cmb"].get("covariance") else "diagonal_R_la_only",
+            "mode": "full_3x3_R_la_Ob_h2" if cmb_count == 3 else "diagonal_R_la_only",
             "primary_source": inputs["cmb"].get("primary_source", {}),
             "sha256": _sha256_file(CMB_SHIFT_PATH),
         },
@@ -652,8 +659,8 @@ def run_joint_likelihood(output_stem: str = "joint_real_likelihood") -> dict:
         "covariance_claim_gates": {
             "desi_bao_claim_allowed": inputs["desi_covariance_info"].get("claim_allowed", False),
             "desi_bao_mode": inputs["desi_covariance_info"].get("mode", "unknown"),
-            "cmb_claim_allowed": bool(inputs["cmb"].get("covariance")),
-            "cmb_mode": "full_3x3_R_la_Ob_h2" if inputs["cmb"].get("covariance") else "diagonal_R_la_only",
+            "cmb_claim_allowed": cmb_count == 3,
+            "cmb_mode": "full_3x3_R_la_Ob_h2" if cmb_count == 3 else "diagonal_R_la_only",
             "growth_claim_allowed": bool(growth_benchmark.get("claim_allowed", False)),
             "growth_status": growth_benchmark.get("status", "unknown"),
             "fsigma8_claim_blocked_reason": (
