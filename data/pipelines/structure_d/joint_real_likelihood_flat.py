@@ -109,7 +109,12 @@ def fit_model(model: str, inputs: dict, seed: int, maxiter: int, tol: float) -> 
         polish=True,
     )
     vector = np.asarray(result.x, dtype=float)
-    return vector, evaluate_components(model, vector, inputs)
+    components = evaluate_components(model, vector, inputs)
+    if not result.success or not np.isfinite(components["total"]):
+        raise RuntimeError(
+            f"{model}: optimizer did not converge to a finite objective: {result.message}"
+        )
+    return vector, components
 
 
 def _model_row(
