@@ -1,0 +1,93 @@
+{
+  "uid": "MU-RLL-ADVERSARIAL-20270102-S4",
+  "predecessor": {
+    "uid": "MU-RLL-ADVERSARIAL-20270102-S3",
+    "commit": "a419027b1fb3ae583cdeb648dab548be62ceb918",
+    "blob": "036d32ac9de9ab7112102b50887696652588d410"
+  },
+  "observed_head": "a419027b1fb3ae583cdeb648dab548be62ceb918",
+  "pr": 1347,
+  "ci": [
+    {
+      "run": 53269503242,
+      "name": "RLL Academic Safety Route56",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run": 53269503163,
+      "name": "Branch Maturity Gate V2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run": 53269503224,
+      "name": "Python tests",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "run": 53269503145,
+      "name": "formulas-artifacts",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run": 53269503175,
+      "name": "claim-allowed-gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run": 53269503155,
+      "name": "RLL Cosmology E0 Preflight",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run": 53269503189,
+      "name": "repo-real-inventory",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run": 53269503199,
+      "name": "RLL FASE 24.1 — Gate Determinístico",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run": 53269503158,
+      "name": "H0 rd Ablation Gate",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "run": 53269503223,
+      "name": "Transit Tower Ω · pull_request · 1347/merge",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run": 53269503117,
+      "name": "Claim Boundary Quality Gates",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run": 53269503192,
+      "name": "RLL Knowledge Matrix — Orquestração de Fórmulas e Conceitos",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run": 53269503196,
+      "name": "Convention Consistency Check",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scientific_fit": "NOT_EXECUTED",
+  "claim_allowed": false,
+  "ALL_DONE": false
+}

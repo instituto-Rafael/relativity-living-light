@@ -1,0 +1,203 @@
+{
+  "schema": "rll.legacy_evidence_scanner_binding_receipt.v1",
+  "event_id": "MU-RLL-LEGACY-EVIDENCE-SCANNER-BINDING-20270102-S1",
+  "created_utc": "2027-01-02T02:33:53Z",
+  "state": "TESTED_LOCAL_SCOPED",
+  "claim_allowed": false,
+  "merge_allowed": false,
+  "publication_ready": false,
+  "predecessor": {
+    "pull_request": 1344,
+    "merge_commit_sha": "46ab6668b0f84f0021baa469b185df66483b86e6",
+    "event_id": "MU-RLL-CMB-OBSERVABLE-COUNT-20270101-S2",
+    "receipt_path": "receipts/RLL_CMB_OBSERVATION_COUNT_20270101_S2.json",
+    "receipt_sha256": "960bf1c05ed117f1c8a7dc24464f8f83ba91feb57ae5e7b497b4e6ef071241f2",
+    "upstream_audit_event_id": "RLL-READONLY-AUDIT-20270101-S1",
+    "relation": "DERIVES_FROM"
+  },
+  "root_cause": {
+    "introduced_by_commit": "8cf2f93675219760b255b23db2da6c1797e0d717",
+    "definition_dropped_by_merge": "267b45d46264d8c33da8f0b97bc299a9231e1450",
+    "merge_parent_1_state": {
+      "def_count": 0,
+      "call_count": 0
+    },
+    "merge_parent_2_state": {
+      "def_count": 1,
+      "call_count": 1
+    },
+    "merge_result_state": {
+      "def_count": 0,
+      "call_count": 1
+    },
+    "propagated_to_main_by_merge": "738dc6b656afd177c24435ca2f2dfaa7725c5986",
+    "main_observed_def_count": 0,
+    "lab_before_def_count": 0,
+    "lab_before_call_count": 1,
+    "partial_write_risk_before": "_atomic_write_text for CSV ran before NameError at scanner call, leaving CSV newer than JSON/manifest",
+    "evidence": "git show / merge-base checks and 7 failing runner tests on base sha",
+    "main_observed_call_count": 1
+  },
+  "source": {
+    "repository": "instituto-Rafael/relativity-living-light",
+    "base_branch": "rll/lab",
+    "base_sha": "46ab6668b0f84f0021baa469b185df66483b86e6",
+    "base_tree": "4f2eb6b5c643950051f527dc796166c8ea0bfb29",
+    "work_branch": "work/rll-legacy-evidence-scanner-binding-20270102",
+    "derives_from": "8cf2f93675219760b255b23db2da6c1797e0d717",
+    "relation": "DERIVES_FROM",
+    "main_sha_observed": "99ecccfe2e10c12e4caab635fddbe0df1639ae35",
+    "integration_sha_observed": "7717db624db2cbe894f4f052c846b9906a00990a",
+    "release_sha_observed": "4d45378ef6a76bfffbfcf1f57255142ff1ad4f77"
+  },
+  "file_sha256": {
+    "data/pipelines/structure_d/joint_real_likelihood.py": {
+      "before": "85d9ff529380d2ecae1d2c06a79cc4ed9080707be6ee758a34030206b8023e44",
+      "after": "4822a2d457192f123587b9b9627c49b7e5184132fa647e7d082bac63883b075a"
+    },
+    "tests/test_joint_evidence_scanner_binding.py": {
+      "before": null,
+      "after": "18723f9a459dae3c4bdd2e5b68076221f701d3d5a7dcfab9f94bcd72b4d988e2"
+    }
+  },
+  "preserved_files": {
+    "results/structure_d/joint_real_likelihood.json": {
+      "sha256": "9ebb44cc5f9f7f6be6b9d149b03e3cdb2f7a44cac60c57881b9c5e657b4107ec",
+      "mutated": false,
+      "regenerated": false
+    },
+    "results/audit/rll_model_evidence_scan.json": {
+      "sha256": "d342c3cd7b751ca3e78ca73fecf797399695b75a9cd78b37e6406b9d2b298f87",
+      "mutated": false
+    },
+    "results/audit/rll_model_evidence_scan.md": {
+      "sha256": "5d89c594de16b8e3ae427fc7613a4c63fbd4fe9de1b43075e8360f1e0dae3d2b",
+      "mutated": false
+    },
+    "LICENSE.md": {
+      "blob": "26c69bb3c850bc2b3063621a5f72a2badc1535c2",
+      "mutated": false
+    },
+    "pyproject.toml": {
+      "blob": "7b1bfc2bcaa7c48c4083cf2e0602a675cac49680",
+      "mutated": false
+    },
+    "data/CITATION.cff": {
+      "blob": "d76c0ed66d4f89a720ee478811b59fefa6a7ed92",
+      "mutated": false
+    }
+  },
+  "execution": {
+    "python": "3.12.12",
+    "numpy": "2.2.5",
+    "scipy": "1.16.2",
+    "pandas": "2.3.2",
+    "pytest_version": "9.2.0",
+    "new_tests_baseline_before_code_change": {
+      "passed": 0,
+      "failed": 7,
+      "junit_sha256": "d1134ef0ab6b30c1a1ebb2ded41bc48c312ff692618d7c15427358db91b8a567",
+      "stable_cases_sha256": "75053f1e1371d3ac50c96b95c7ae6c7351459adef16860360f402b9dad071cbe"
+    },
+    "same_new_tests_after_code_change": {
+      "passed": 7,
+      "failed": 0,
+      "junit_sha256": "9d5cad7fd1b41c144abc8927d7da927745b0e234d619951dbc4ee69a6392058b",
+      "stable_cases_sha256": "632e0bf580ab1badf912762ea2671acf4ca7518eb50e7e2b0dcc2cd850aeef55"
+    },
+    "preexisting_18_files_before": {
+      "passed": 165,
+      "failed": 0,
+      "junit_sha256": "3677db7ece7e6be25211e625774d307d72f6a2dcb5872b566751fbad54872735",
+      "stable_cases_sha256": "02c7bacf33519da53767b24dfba76d32ec820622ea5c8a70f2083a33b0a9ca87"
+    },
+    "preexisting_18_files_after": {
+      "passed": 165,
+      "failed": 0,
+      "junit_sha256": "102d315ba47eded14783cf7bab6ad97698ce4fe59073a1664f4cec22bb0460cb",
+      "stable_cases_sha256": "02c7bacf33519da53767b24dfba76d32ec820622ea5c8a70f2083a33b0a9ca87"
+    },
+    "identical_case_outcomes_on_preexisting_18_files": true,
+    "wider_regression_after": {
+      "passed": 208,
+      "failed": 0,
+      "files_count": 24,
+      "junit_sha256": "e27d2fc3f5ddb90249fb84177e4aa6fe2bf003cdf5aa5051cd722f9fab4fe02d"
+    },
+    "optimizer": "SYNTHETIC_TEST_FIXTURE_NOT_A_REAL_FIT",
+    "scanner": "REAL tools/scan_rll_model_evidence.py LOADED VIA _run_evidence_scan WITHOUT STUB IN NEW TESTS",
+    "book_links_script": "Validação de links: OK (zero links relativos quebrados); Capítulos validados: 39",
+    "ci": "PENDING_REMOTE_PR_EXECUTION",
+    "physical_device": "NOT_RUN"
+  },
+  "real_committed_csv_smoke_test": {
+    "input_csv": "results/structure_d/joint_real_likelihood.csv",
+    "outputs_written_to_tmp_only": true,
+    "summary": {
+      "claim_status": "CLAIM_BLOCKED",
+      "best_by_AICc": "CPL_w0waCDM_joint_real",
+      "best_by_BIC": "CPL_w0waCDM_joint_real",
+      "delta_AICc_rll_minus_cpl": 33.45845789082193,
+      "delta_BIC_rll_minus_cpl": 34.99915915599978
+    },
+    "scan_json_sha256": "170388f1bcb5247dc625df43e7c3b0ead51d5d950775c2be4f080b755d37a5ea",
+    "scan_md_sha256": "d16b08c66b6be8114f8ef4db7763338ec8b59d1e6bfa978a4eea3639a8903da7"
+  },
+  "science_preflight": {
+    "flags": [
+      "ARCHIVED_INTERPRETATION_LABEL_CONTRADICTS_BIC_ORDER",
+      "CMB_RD_VS_RS_RECOMBINATION_REVIEW",
+      "FSIGMA8_MISSING_EXPLICIT_GROWTH_FACTOR_REVIEW",
+      "H0_NORMALIZATION_REQUIRES_PHYSICAL_CONVENTION_CHECK",
+      "RLL_HIGH_Z_SCALING_VS_HISTORICAL_RADIATION_CLAIM_REVIEW",
+      "RLL_NULL_BOUNDARY_ZT_WT_NONIDENTIFIABLE"
+    ],
+    "flags_count": 6,
+    "all_original_flags_retained": true,
+    "claim_allowed": false
+  },
+  "license_review": {
+    "state": "NOT_TOUCHED_PENDING_OWNER_DECISION",
+    "license_files_changed": false,
+    "third_party_code_imported": false,
+    "note": "Helper derives from first-party repository code in commit 8cf2f936 and existing tools/scan_rll_model_evidence.py"
+  },
+  "behavioral_contract": {
+    "canonical_stem": "writes results/audit/rll_model_evidence_scan.{json,md}; payload.outputs appends scan paths only when both files exist on disk; unchanged 5-item outputs shape on normal success",
+    "noncanonical_stem": "writes sibling {output_stem}_evidence_scan.{json,md} in audit dir and never clobbers canonical scan files; payload.outputs shape unchanged (3 items)",
+    "sentinel_contract": "TOKEN_VAZIO on missing/erroring scanner with full summary key set; runner completes and writes consistent CSV+JSON+manifest; no NameError mid-write",
+    "monkeypatch_compatibility": "optional paths passed positionally so existing lambda *_ stubs remain compatible"
+  },
+  "gaps": [
+    "remote required CI on final exact PR head",
+    "explicit human approval of exact head SHA before merge (merge NOT authorized by this receipt)",
+    "legacy pipeline fit_model still runs only with synthetic fixture here; real fit convergence flags and r_s(z_*) physical repair remain open",
+    "README stale DataCite window and docs/REFERENCES.md REF-001 author errors remain separate micro-deltas to keep this diff minimal",
+    "67 main-vs-chain merge conflicts and license policy contradiction remain separate"
+  ],
+  "rollback": "Before merge: leave PR draft unmerged. After any explicitly authorized merge: reviewed successor/revert commit via work->rll/lab; preserve receipts and historical results. No reset or history rewrite.",
+  "self_hash_policy": "Receipt SHA-256 is computed externally and placed in PR body/readback; never embedded inside self.",
+  "remote_publication": {
+    "attempted": true,
+    "tool_action": "mcp github create_branch",
+    "target_repository": "instituto-Rafael/relativity-living-light",
+    "requested_branch": "work/rll-legacy-evidence-scanner-binding-20270102",
+    "from_branch": "rll/lab",
+    "from_head_verified_immediately_before": "46ab6668b0f84f0021baa469b185df66483b86e6",
+    "observed_result": "HTTP_404 on POST https://api.github.com/repos/instituto-Rafael/relativity-living-light/git/refs",
+    "get_repo_permissions_reported": {
+      "admin": true,
+      "maintain": true,
+      "push": true,
+      "pull": true
+    },
+    "user_collaborator_role": "admin",
+    "branch_created_remotely": false,
+    "branch_absence_verified_by": "subsequent GET file contents ref returned could not resolve ref (404)",
+    "pull_request_opened_remotely": false,
+    "remote_side_effects": "NONE",
+    "blocker_classification": "BLOCKED_TOKEN_WRITE_ROUTE_FOR_ORG_REPO",
+    "exact_internal_mechanism": "TOKEN_VAZIO (candidate causes: GitHub App write installation scope/selected repos for org instituto-Rafael, or fine-grained token policy; OAuth scope bypass not attempted per github skill rule)",
+    "policy_compliance": "Stopped remote write attempts; did not write to private backup repo (fork=false, cannot form official cross-repo PR) and did not create test issues."
+  }
+}

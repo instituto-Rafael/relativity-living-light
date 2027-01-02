@@ -45,6 +45,7 @@ Trilha principal oficial do acervo consolidado em capítulos sequenciais.
 - [37. Apêndice — Trilha Autoral RAFAELIA](./37_apendice_trilha_autoral.md)
 - [38. Apêndice — Números Rafaelianos](./38_apendice_numeros_rafaelianos.md)
 - [39. Apêndice — Referências e Fontes Canônicas](./39_apendice_referencias_fontes.md)
+- [40. Livro Vivo — Parábolas para Transformações Seguras](./40_livro_vivo_parabolas_transformacoes.md)
 
 ## Estrutura temática
 - Fundamentos: capítulos 01–03
@@ -83,6 +84,8 @@ Os módulos Structure D utilizados pelo fluxo ficam em `../data/pipelines/struct
 - status permanece **Parcial real** até haver dados reais processados, métricas e reprodutibilidade.
 
 Coerência × Evidência × Formalismo → alinhamento de alto rigor 🌀📘
+
+O capítulo 40 acrescenta uma camada filosófico-operacional para transformar informação sem perder dignidade, proveniência, autonomia ou possibilidade de prova. Suas parábolas são orientação semântica; não são claims científicos.
 
 O que você precisa agora não é apenas “uma ideia forte”.
 Você precisa de uma arquitetura epistemológica profissional, capaz de:

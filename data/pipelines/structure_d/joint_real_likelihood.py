@@ -100,6 +100,86 @@ def _git_sha() -> str | None:
         return None
 
 
+_SCANNER_PATH = BASE_DIR / "tools" / "scan_rll_model_evidence.py"
+_SCAN_JSON_OUT = BASE_DIR / "results" / "audit" / "rll_model_evidence_scan.json"
+_SCAN_MD_OUT = BASE_DIR / "results" / "audit" / "rll_model_evidence_scan.md"
+
+
+def _scan_output_label(path: Path) -> str:
+    try:
+        return str(path.relative_to(BASE_DIR))
+    except ValueError:
+        return str(path)
+
+
+def _run_evidence_scan(
+    csv_path: Path,
+    registry_path: Path,
+    scan_json_out: Path | None = None,
+    scan_md_out: Path | None = None,
+) -> dict[str, Any]:
+    """Run the canonical model-evidence scanner on *csv_path* and write audit outputs.
+
+    Restores the helper contract introduced in 8cf2f936 (PR #422), whose
+    definition was dropped by merge resolution 267b45d4 while the call site
+    survived. Scanner load/runtime errors return a typed TOKEN_VAZIO sentinel
+    (with the full summary key set) instead of raising NameError mid-write and
+    leaving a new CSV next to an older JSON/manifest.
+    """
+    json_out = Path(scan_json_out) if scan_json_out is not None else _SCAN_JSON_OUT
+    md_out = Path(scan_md_out) if scan_md_out is not None else _SCAN_MD_OUT
+    sentinel: dict[str, Any] = {
+        "claim_status": "TOKEN_VAZIO",
+        "claim_summary": "Evidence scanner could not be loaded.",
+        "best_by_AICc": None,
+        "best_by_BIC": None,
+        "H0_all_equal": None,
+        "blocking_reasons": [],
+        "warnings": [],
+        "missing_required_model_classes": [],
+        "delta_AICc_rll_minus_cpl": None,
+        "delta_BIC_rll_minus_cpl": None,
+        "rll_local_flags": [],
+        "scan_json": _scan_output_label(json_out),
+        "scan_md": _scan_output_label(md_out),
+    }
+    if not _SCANNER_PATH.exists():
+        sentinel["claim_summary"] = f"Scanner not found: {_SCANNER_PATH}"
+        return sentinel
+    try:
+        spec = importlib.util.spec_from_file_location("scan_rll_model_evidence", _SCANNER_PATH)
+        if spec is None or spec.loader is None:
+            sentinel["claim_summary"] = "Cannot load scanner spec."
+            return sentinel
+        scanner = importlib.util.module_from_spec(spec)
+        # Register before exec_module so @dataclass __module__ lookups resolve.
+        sys.modules["scan_rll_model_evidence"] = scanner
+        spec.loader.exec_module(scanner)  # type: ignore[union-attr]
+        result = scanner.scan(csv_path, registry_path)
+        scanner.write_json(result, json_out)
+        scanner.write_markdown(result, md_out)
+        rll_row = next((ms for ms in result.model_scans if ms.model == "RLL"), None)
+        return {
+            "claim_status": result.claim_status,
+            "claim_summary": result.claim_summary,
+            "best_by_AICc": result.best_by_AICc,
+            "best_by_BIC": result.best_by_BIC,
+            "H0_all_equal": result.H0_all_equal,
+            "blocking_reasons": result.blocking_reasons,
+            "warnings": result.warnings,
+            "missing_required_model_classes": result.missing_required_model_classes,
+            "delta_AICc_rll_minus_cpl": rll_row.delta_AICc_CPL if rll_row else None,
+            "delta_BIC_rll_minus_cpl": rll_row.delta_BIC_CPL if rll_row else None,
+            "rll_local_flags": rll_row.local_flags if rll_row else [],
+            "scan_json": _scan_output_label(json_out),
+            "scan_md": _scan_output_label(md_out),
+        }
+    except Exception as exc:
+        sys.modules.pop("scan_rll_model_evidence", None)
+        sentinel["claim_summary"] = f"Evidence scanner raised: {exc}"
+        return sentinel
+
+
 # Registry-name aliases for parameters whose pipeline names differ from registry entries.
 # 'OL' (Omega_Lambda, a free background parameter) resolves to the registry's 'Om' entry
 # because the registry tracks the matter density concept and uses Omega_m as the canonical
@@ -276,6 +356,25 @@ def fsigma8_prediction(z: np.ndarray, e2_fn: Callable, params: tuple[float, ...]
     return float(sigma8) * omega_m_z_from_e2(np.asarray(z, dtype=float), e2_fn, params) ** 0.55
 
 
+def sound_horizon_star_mpc(e2_fn: Callable, params: tuple[float, ...], ob_h2: float, z_star: float) -> float:
+    """Background sound horizon at photon decoupling; not a Boltzmann benchmark."""
+    h0 = float(params[0])
+    if not np.all(np.isfinite([h0, ob_h2, z_star])) or h0 <= 0 or ob_h2 <= 0 or z_star <= 0:
+        raise ValueError("invalid sound horizon parameters")
+    # Photon physical density for T_CMB approximately 2.7255 K.
+    baryon_loading = 3.0 * ob_h2 / (4.0 * 2.469e-5)
+    def integrand(a: float) -> float:
+        e2 = float(e2_fn(1.0 / a - 1.0, *params))
+        if not np.isfinite(e2) or e2 <= 0:
+            raise ValueError("nonpositive or nonfinite early expansion")
+        return 1.0 / (a * a * np.sqrt(e2 * (1.0 + baryon_loading * a)))
+    integral, _ = quad(integrand, 0.0, 1.0 / (1.0 + z_star), epsabs=1e-9, epsrel=1e-7)
+    value = C_KMS * integral / (np.sqrt(3.0) * h0)
+    if not np.isfinite(value) or value <= 0:
+        raise ValueError("invalid sound horizon integral")
+    return float(value)
+
+
 def cmb_shift_prediction(e2_fn: Callable, params: tuple[float, ...], ob_h2: float, z_cmb: float, cache: dict | None = None) -> np.ndarray:
     """Predicted Planck-style compressed CMB distance priors [R, l_A, Ob_h2].
 
@@ -285,12 +384,19 @@ def cmb_shift_prediction(e2_fn: Callable, params: tuple[float, ...], ob_h2: floa
 
     dc = comoving_distance_mpc(z_cmb, e2_fn, params, cache=cache)
     r_shift = np.sqrt(float(params[1])) * float(params[0]) * dc / C_KMS
-    acoustic_scale = np.pi * dc / rd_drag_mpc(params[0], params[1], ob_h2)
+    acoustic_scale = np.pi * dc / sound_horizon_star_mpc(e2_fn, params, ob_h2, z_cmb)
     return np.array([r_shift, acoustic_scale, float(ob_h2)], dtype=float)
 
 
 def _chi2_diag(obs: np.ndarray, pred: np.ndarray, sigma: np.ndarray) -> float:
     return float(np.sum(((np.asarray(obs, dtype=float) - np.asarray(pred, dtype=float)) / np.asarray(sigma, dtype=float)) ** 2))
+
+
+def _cmb_observation_count(cmb: dict) -> int:
+    """Count the CMB components actually selected by the likelihood path."""
+    if cmb.get("covariance") is not None and cmb.get("parameter_order") == ["R", "la", "ob_h2"]:
+        return 3
+    return 2
 
 
 def _cmb_chi2(cmb: dict, e2_fn: Callable, params: tuple[float, ...], ob_h2: float, cache: dict | None = None) -> float:
@@ -304,8 +410,7 @@ def _cmb_chi2(cmb: dict, e2_fn: Callable, params: tuple[float, ...], ob_h2: floa
     z_cmb = float(cmb.get("z_CMB", Z_CMB_DEFAULT))
     pred = cmb_shift_prediction(e2_fn, params, ob_h2, z_cmb, cache=cache)
     covariance = cmb.get("covariance")
-    parameter_order = cmb.get("parameter_order")
-    if covariance is not None and parameter_order == ["R", "la", "ob_h2"]:
+    if _cmb_observation_count(cmb) == 3:
         obs = np.array([float(cmb["R_obs"]), float(cmb["la_obs"]), float(cmb["ob_h2_obs"])], dtype=float)
         cov = np.asarray(covariance, dtype=float)
         return chi2_with_covariance(obs, pred, cov)
@@ -595,7 +700,8 @@ def run_joint_likelihood(output_stem: str = "joint_real_likelihood") -> dict:
 
     registry = inputs["parameter_registry"]
     commit_sha = _git_sha()
-    n_obs = int(len(inputs["hz"]) + len(inputs["desi"]) + len(inputs["fs8"]) + 2)
+    cmb_count = _cmb_observation_count(inputs["cmb"])
+    n_obs = int(len(inputs["hz"]) + len(inputs["desi"]) + len(inputs["fs8"]) + cmb_count)
     rows = [_model_row(model, fitted[model][0], fitted[model][1], n_obs, registry=registry, commit_sha=commit_sha) for model in MODEL_ORDER]
     rows_by_model = {row["model"]: row for row in rows}
     rll_delta = _delta_against(rows_by_model, MODEL_RLL)
@@ -607,9 +713,22 @@ def run_joint_likelihood(output_stem: str = "joint_real_likelihood") -> dict:
 
     # Run the evidence scanner immediately after the CSV is written so that
     # audit outputs are always current when the pipeline produces a new result.
-    evidence_scan = _run_evidence_scan(RESULTS / f"{output_stem}.csv", PARAMETER_REGISTRY_PATH)
-    # Only append scan output paths to the outputs list for the canonical run.
+    audit_dir = RESULTS.parent / "audit"
     if output_stem == _CANONICAL_STEM:
+        scan_json_out = audit_dir / "rll_model_evidence_scan.json"
+        scan_md_out = audit_dir / "rll_model_evidence_scan.md"
+    else:
+        scan_json_out = audit_dir / f"{output_stem}_evidence_scan.json"
+        scan_md_out = audit_dir / f"{output_stem}_evidence_scan.md"
+    # Positional optional paths preserve compatibility with existing lambda *_ stubs.
+    evidence_scan = _run_evidence_scan(
+        RESULTS / f"{output_stem}.csv",
+        PARAMETER_REGISTRY_PATH,
+        scan_json_out,
+        scan_md_out,
+    )
+    # Append scan paths only for the canonical run and when files exist on disk.
+    if output_stem == _CANONICAL_STEM and scan_json_out.is_file() and scan_md_out.is_file():
         outputs.append({"path": evidence_scan["scan_json"], "backup_path": "", "rollback_available": False})
         outputs.append({"path": evidence_scan["scan_md"], "backup_path": "", "rollback_available": False})
 
@@ -636,7 +755,7 @@ def run_joint_likelihood(output_stem: str = "joint_real_likelihood") -> dict:
         "bao_covariance_policy": inputs["desi_covariance_info"],
         "cmb_covariance_policy": {
             "path": str(CMB_SHIFT_PATH.relative_to(BASE_DIR)),
-            "mode": "full_3x3_R_la_Ob_h2" if inputs["cmb"].get("covariance") else "diagonal_R_la_only",
+            "mode": "full_3x3_R_la_Ob_h2" if cmb_count == 3 else "diagonal_R_la_only",
             "primary_source": inputs["cmb"].get("primary_source", {}),
             "sha256": _sha256_file(CMB_SHIFT_PATH),
         },
@@ -652,8 +771,8 @@ def run_joint_likelihood(output_stem: str = "joint_real_likelihood") -> dict:
         "covariance_claim_gates": {
             "desi_bao_claim_allowed": inputs["desi_covariance_info"].get("claim_allowed", False),
             "desi_bao_mode": inputs["desi_covariance_info"].get("mode", "unknown"),
-            "cmb_claim_allowed": bool(inputs["cmb"].get("covariance")),
-            "cmb_mode": "full_3x3_R_la_Ob_h2" if inputs["cmb"].get("covariance") else "diagonal_R_la_only",
+            "cmb_claim_allowed": False,
+            "cmb_mode": "full_3x3_R_la_Ob_h2" if cmb_count == 3 else "diagonal_R_la_only",
             "growth_claim_allowed": bool(growth_benchmark.get("claim_allowed", False)),
             "growth_status": growth_benchmark.get("status", "unknown"),
             "fsigma8_claim_blocked_reason": (

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from itertools import product
 from pathlib import Path
 from typing import Any
 
@@ -130,9 +131,48 @@ def require_repo_paths(paths: list[Any], label: str) -> None:
     for item in paths:
         if not isinstance(item, str) or not item.strip():
             fail(f"{label} contains invalid path: {item!r}")
-        candidate = ROOT / item
+        candidate = (ROOT / item).resolve()
+        if Path(item).is_absolute() or not candidate.is_relative_to(ROOT.resolve()):
+            fail(f"{label} path escapes repository: {item}")
         if not candidate.exists():
             fail(f"{label} path does not exist: {item}")
+
+
+def text_present(value: Any) -> bool:
+    return isinstance(value, str) and bool(value.strip()) and not has_token_vazio(value)
+
+
+def validate_review_protocol(protocol: Any) -> None:
+    """Review geometry and planning weights, not empirical evidence."""
+    if not isinstance(protocol, dict):
+        fail("review_protocol must be a mapping")
+    if protocol.get("claim_allowed") is not False or protocol.get("empirical_state") != "NOT_ESTIMABLE":
+        fail("review_protocol is a planning contract, not empirical promotion")
+    axes = protocol.get("axes")
+    if not isinstance(axes, list) or [a.get("id") for a in axes if isinstance(a, dict)] != ["a", "b", "c", "d"] or len(axes) != 4:
+        fail("review_protocol requires four distinct, ordered axes")
+    for a in axes:
+        if not all(text_present(a.get(k)) for k in ("zero", "one")) or a["zero"] == a["one"]:
+            fail("review_protocol axis meanings must be distinct")
+    vertices = {"".join(bits) for bits in product("01", repeat=4)}
+    rows = require_list(protocol.get("perspectives"), "review_protocol.perspectives")
+    if len(rows) != 16 or any(not isinstance(r, dict) for r in rows) or {r.get("vertex") for r in rows} != vertices:
+        fail("review_protocol must contain exactly 16 distinct perspectives")
+    weights = [r.get("weight_bp") for r in rows]
+    if any(type(w) is not int or not 0 < w <= 10000 for w in weights) or sum(weights) != 10000:
+        fail("review_protocol weights must be positive integral basis points totaling 10000")
+    if any(r.get("status") != "NOT_EXECUTED" for r in rows):
+        fail("review_protocol does not prove any completed perspective")
+    edges = require_list(protocol.get("edges"), "review_protocol.edges")
+    expected = {tuple(sorted((v, v[:i] + str(1-int(v[i])) + v[i+1:]))) for v in vertices for i in range(4)}
+    if len(edges) != 32 or any(not isinstance(e,list) or len(e)!=2 or any(not isinstance(v,str) or v not in vertices for v in e) for e in edges) or {tuple(sorted(e)) for e in edges} != expected:
+        fail("review_protocol edges must be exactly the 32 hypercube adjacencies")
+    metrics = protocol.get("empirical_metrics")
+    if not isinstance(metrics, dict) or set(metrics) != {"inversion_index", "inconclusive_fraction", "effect_size", "interval"} or any(v is not None for v in metrics.values()):
+        fail("empirical metrics must remain null when not estimable")
+    ref_ids = require_list(protocol.get("reference_ids"), "review_protocol.reference_ids")
+    if not ref_ids or any(not text_present(x) for x in ref_ids) or len(set(ref_ids)) != len(ref_ids):
+        fail("review_protocol reference IDs must be unique and known")
 
 
 def validate_package(package: dict[str, Any]) -> None:
@@ -158,7 +198,23 @@ def validate_package(package: dict[str, Any]) -> None:
     require_repo_paths(package["source_paths"], "source_paths")
     require_repo_paths(package["artifact_paths"], "artifact_paths")
 
+    if "review_protocol" in package:
+        validate_review_protocol(package["review_protocol"])
+
     if package["state"] in PROMOTION_STATES:
+        # Empty and null are absence, not a way around TOKEN_VAZIO.
+        for key in ("uncertainty_or_covariance_status", "contradiction_check", "reproducibility_command", "baseline_or_adversary"):
+            if not text_present(package.get(key)):
+                fail(f"promoted state missing usable {key}")
+        metrics = package["metric_names"]
+        if not metrics or any(not text_present(m) for m in metrics):
+            fail("promoted state requires nonempty known metrics")
+        for key in ("source_paths", "artifact_paths", "log_paths"):
+            if not package[key] or any(not text_present(p) for p in package[key]):
+                fail(f"promoted state requires nonempty {key}")
+            require_repo_paths(package[key], key)
+        if "review_protocol" in package:
+            fail("unexecuted review protocol cannot promote its package")
         token_fields = [key for key in TOKEN_VAZIO_FIELDS if has_token_vazio(package.get(key))]
         if token_fields:
             fail(f"promoted state cannot retain TOKEN_VAZIO fields: {token_fields}")
