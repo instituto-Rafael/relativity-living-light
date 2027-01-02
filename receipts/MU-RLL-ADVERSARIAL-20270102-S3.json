@@ -1,0 +1,60 @@
+{
+  "uid": "MU-RLL-ADVERSARIAL-20270102-S3",
+  "schema_version": 1,
+  "predecessor": {
+    "uid": "MU-RLL-ADVERSARIAL-20270102-S2",
+    "ref": "https://app.notion.com/p/449ef4140522818aaeb9ee2927f31558"
+  },
+  "producer": "instituto-Rafael/relativity-living-light",
+  "branch": "work/rll-cmb-physical-horizon-20270102",
+  "pr": 1347,
+  "negative_evidence": {
+    "head": "30e48a736e559057e49614210d5bdd9bc095e084",
+    "run": 53269085675,
+    "passed": 5,
+    "failed": 1,
+    "reason": "old test required rd substitution"
+  },
+  "delta": [
+    {
+      "commit": "d377c47fe343c4a2a395407612ee8fcf0a3ab0e7",
+      "blob": "db96f6ea5cbbc33db9da32ffc8e9d8c5c168defd",
+      "type": "fail_closed_preflight"
+    },
+    {
+      "commit": "bd28dc8fbb7675fa91b89d437840cc77e8b0a222",
+      "blob": "8aae83757f1f82559e00fe44feb2acdadf5fb155",
+      "type": "test_contract_reconciliation"
+    }
+  ],
+  "routes": {
+    "P01": "NOT_EXECUTED",
+    "P02": "IMPLEMENTED_UNTESTED",
+    "P03": "RECOVERED",
+    "P04": "PENDING_IDENTIFIABILITY",
+    "P05": "PARTIAL_DIAGNOSTICS",
+    "P06": "PENDING_GROWTH",
+    "P07": "PENDING_67_CONFLICTS",
+    "P08": "IMPLEMENTED_UNTESTED",
+    "P09": "RECOVERED_NOT_DISPATCHED",
+    "P10": "RECEIPT_WRITTEN_ON_SUCCESS"
+  },
+  "edges": [
+    [
+      "negative_evidence",
+      "motivates",
+      "fail_closed_preflight"
+    ],
+    [
+      "fail_closed_preflight",
+      "validated_by_pending",
+      "test_contract_reconciliation"
+    ]
+  ],
+  "unknown": {
+    "corrected_ranking": null,
+    "corrected_percentages": null
+  },
+  "claim_allowed": false,
+  "ALL_DONE": false
+}
