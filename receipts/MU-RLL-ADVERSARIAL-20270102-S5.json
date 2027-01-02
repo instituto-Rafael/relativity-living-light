@@ -1,0 +1,62 @@
+{
+  "uid": "MU-RLL-ADVERSARIAL-20270102-S5",
+  "predecessor": {
+    "uid": "MU-RLL-ADVERSARIAL-20270102-S4",
+    "commit": "5451d0817f85d5cffa4d88bd5f9d6fe3d00eb6e0",
+    "blob": "f99dee5dc5b943a248d8d04c9d99178d834b357d"
+  },
+  "negative_evidence": {
+    "run": 53269743813,
+    "job": 164967417875,
+    "artifact": 18455135528,
+    "artifact_sha256_reported": "635b4249691d436f62114ebec502c88c6f0cdb014cdd0f776ea5485659f9cfbd",
+    "passed": 3339,
+    "failed": 8,
+    "subtests_passed": 239,
+    "causes": [
+      "claim_gate_contract",
+      "source_adapter_legacy_binding"
+    ]
+  },
+  "delta": [
+    {
+      "commit": "6442826b4830ef4b861f0169eaf48bf16a09edde",
+      "type": "source_adapter_reconciliation"
+    },
+    {
+      "commit": "932412abd5deaa0535b199bcedff7d5d74ccebac",
+      "type": "observation_claim_contract"
+    }
+  ],
+  "routes": {
+    "F01": "BACKGROUND_IMPLEMENTED_INDEPENDENT_BENCHMARK_PENDING",
+    "F02": "FLAT_RECOVERED_LEGACY_DIAGNOSTIC",
+    "F03": "LCDM_CONTROL_RECOVERED_RLL_PENDING",
+    "F04": "NULL_BOUNDARY_OBSERVED",
+    "F05": "DIAGNOSTICS_IMPLEMENTED_MULTISEED_PENDING",
+    "F06": "COVARIANCE_VALIDATION_PENDING",
+    "F07": "RANKING_IMPLEMENTED_FIT_PENDING",
+    "F08": "67_CONFLICTS_RECOVERED_RECONCILIATION_PENDING",
+    "F09": "AUTHORIAL_PRIOR_ART_PENDING",
+    "F10": "OUT_OF_SAMPLE_PENDING",
+    "RX11": "LITERATURE_CANDIDATE",
+    "RX12": "LITERATURE_CANDIDATE",
+    "RX13": "LITERATURE_CANDIDATE",
+    "RX14": "LITERATURE_CANDIDATE"
+  },
+  "edges": [
+    [
+      "negative_evidence",
+      "motivates",
+      "source_adapter_reconciliation"
+    ],
+    [
+      "negative_evidence",
+      "motivates",
+      "observation_claim_contract"
+    ]
+  ],
+  "implementation": "IMPLEMENTED_UNTESTED",
+  "claim_allowed": false,
+  "ALL_DONE": false
+}
