@@ -2,6 +2,7 @@
 """Source-bound G0/G1/G2 experiment; no change to likelihood or historical fit."""
 from __future__ import annotations
 import argparse
+import ast
 import hashlib
 import json
 import math
@@ -72,7 +73,10 @@ def analyze(source=SOURCE,archived=ARCHIVE):
         facts=previous.source_facts(source_bytes.decode('utf-8'))
     except (UnicodeDecodeError, SyntaxError, ValueError):
         return _blocked('TOKEN_VAZIO_SOURCE_DRIFT',reason='SOURCE_SYNTAX_OR_ENCODING')
-    if not all(facts['functions_present'].values()) or not facts['cmb_uses_rd_drag_mpc'] or not facts['growth_uses_omega_m_z_approximation']:
+    tree = ast.parse(source_bytes.decode('utf-8'))
+    cmb = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'cmb_shift_prediction'), None)
+    facts['cmb_uses_sound_horizon_star_mpc'] = bool(cmb and any(isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == 'sound_horizon_star_mpc' for n in ast.walk(cmb)))
+    if not all(facts['functions_present'].values()) or not (facts['cmb_uses_rd_drag_mpc'] ^ facts['cmb_uses_sound_horizon_star_mpc']) or not facts['growth_uses_omega_m_z_approximation']:
         return _blocked('TOKEN_VAZIO_SOURCE_DRIFT',facts=facts)
     # A caller-supplied source file cannot describe a separately imported executable.
     # Same-path binding is a minimum gate; in-memory module bytecode equivalence is not proven.
@@ -107,7 +111,9 @@ def analyze(source=SOURCE,archived=ARCHIVE):
     d_m=joint.comoving_distance_mpc(zstar,joint.e2_lcdm,params)
     rb=3*obh2/(4*2.4728e-5)
     r_star=(joint.C_KMS/(h0*math.sqrt(3)))*quad(lambda a:1/math.sqrt((float(joint.ORAD)+om*a+ol*a**4)*(1+rb*a)),0,1/(1+zstar),epsrel=1e-9)[0]
-    l_drag=float(joint.cmb_shift_prediction(joint.e2_lcdm,params,obh2,zstar)[1])
+    # Reconstruct the historical drag proxy explicitly, not from the changed runtime.
+    l_drag=math.pi*d_m/r_drag
+    l_current=float(joint.cmb_shift_prediction(joint.e2_lcdm,params,obh2,zstar)[1])
     l_star=math.pi*d_m/r_star
     gp=SimpleNamespace(omega_m=om,sigma8_0=.8,a_min=.01,steps=1200)
     gr=growth.integrate_growth('lcdm',gp)
@@ -126,7 +132,7 @@ def analyze(source=SOURCE,archived=ARCHIVE):
         'historical_created_utc':data.get('created_utc'),'source_facts':facts,
         'g0':models,
         'g1':{'scope':'flat_normalized_LCDM_proxy_only_no_recombination_solver','z_star':zstar,'rd_drag_mpc':r_drag,
-              'rs_star_background_proxy_mpc':r_star,'lA_drag_in_joint':l_drag,'lA_recombination_proxy':l_star,
+              'rs_star_background_proxy_mpc':r_star,'lA_drag_in_joint':l_drag if facts['cmb_uses_rd_drag_mpc'] else None,'lA_drag_historical_reconstruction':l_drag,'lA_current_runtime':l_current,'lA_recombination_proxy':l_star,
               'absolute_delta_lA':abs(l_star-l_drag),'Boltzmann_backend':'TOKEN_VAZIO_NOT_RUN'},
         'g2':{'scope':'smooth_LCDM_GR_ode_control_radiation_omitted_in_growth_solver','rows':growth_rows,
               'RLL_perturbations':'TOKEN_VAZIO_NOT_RUN'},
