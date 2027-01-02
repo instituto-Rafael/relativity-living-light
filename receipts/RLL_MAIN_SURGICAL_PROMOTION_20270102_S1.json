@@ -1,0 +1,40 @@
+{
+  "schema": "rll.main_surgical_promotion_receipt.v1",
+  "status": "PROMOTION_CANDIDATE_SCOPED",
+  "claim_allowed": false,
+  "publication_effect": "NONE",
+  "repository": "instituto-Rafael/relativity-living-light",
+  "target": "main",
+  "predecessor": "main@99ecccfe2e10c12e4caab635fddbe0df1639ae35",
+  "source_evidence": [
+    {"pr": 1346, "head": "a1a8acf36e1021e419cf46f2b457949b3ef8d5e7", "scope": "fail_closed_flat_optimizer_guard"},
+    {"pr": 1351, "head": "a58df7f1d6b464c0b9785c657829af07648e32dd", "scope": "append_only_attempt_syslog"},
+    {"pr": 1352, "head": "50f57d39ae2f0660f3ba1666aafaf41bf00dc7f2", "scope": "book_chapter_transformations_safe"}
+  ],
+  "surgical_scope": [
+    "data/pipelines/structure_d/joint_real_likelihood_flat.py",
+    "tests/test_flat_optimizer_convergence_gate.py",
+    ".github/workflow-contract.yml",
+    ".github/workflows/rll-attempt-syslog-gate.yml",
+    "001_PONTEIRO/RLL_ATTEMPT_SYSLOG_V1_CURRENT.md",
+    "docs/governance/RLL_ATTEMPT_SYSLOG_V1.md",
+    "tests/test_rll_attempt_syslog.py",
+    "tools/rll_attempt_syslog.py",
+    "book/40_livro_vivo_parabolas_transformacoes.md",
+    "book/README.md"
+  ],
+  "controls": {
+    "source_artifact_execution_evidence_claim_separation": true,
+    "no_bulk_release_merge": true,
+    "no_deletion": true,
+    "rollback": "close PR and retain main predecessor unchanged"
+  },
+  "typed_unknowns": [
+    "TOKEN_VAZIO_MAIN_LAB_SEMANTIC_EQUIVALENCE",
+    "TOKEN_VAZIO_FINAL_MAIN_REVIEW",
+    "TOKEN_VAZIO_EXTERNAL_PROTECTION_ENFORCEMENT",
+    "TOKEN_VAZIO_DEVICE_EXECUTION",
+    "TOKEN_VAZIO_INDEPENDENT_REPLICATION"
+  ],
+  "next": "run_fresh_main_checks_then_review_and_merge_only_if_exact_head_remains"
+}
