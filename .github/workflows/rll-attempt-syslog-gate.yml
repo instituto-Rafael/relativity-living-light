@@ -1,0 +1,25 @@
+name: RLL attempt syslog local contract
+
+on:
+  pull_request:
+    paths:
+      - 'tools/rll_attempt_syslog.py'
+      - 'tests/test_rll_attempt_syslog.py'
+      - 'docs/governance/RLL_ATTEMPT_SYSLOG_V1.md'
+      - '001_PONTEIRO/RLL_ATTEMPT_SYSLOG_V1_CURRENT.md'
+      - '.github/workflows/rll-attempt-syslog-gate.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  syslog-negative-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout without persisted credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Exercise real CLI and negative controls
+        run: python3 -m unittest discover -s tests -p 'test_rll_attempt_syslog.py' -v
