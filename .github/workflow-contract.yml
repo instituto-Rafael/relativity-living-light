@@ -1,8 +1,8 @@
 schema: rll.workflow_contract.v1
-updated_at: "2026-12-25"
+updated_at: "2027-01-02"
 
 inventory:
-  active_workflows: 128
+  active_workflows: 129
   inclusion: ".github/workflows/*.{yml,yaml}"
   exclusion:
     - ".github/To_add/**"
@@ -394,3 +394,8 @@ main_deployment_path_v1:
 # observed target: rll/release @ 4fbfa6da706b046bfccd35acafbab65f693ae9fb
 # inventory verified on source: 128 active workflows; value preserved above.
 # scientific claims, publication readiness, and main promotion remain false / unapproved.
+
+# Successor reconciliation (2027-01-02, PR #1348):
+# executable workflow count 128 -> 129 after adding rll-attempt-syslog-gate.yml.
+# The historical 2026-12-24 source count of 128 remains a dated observation.
+# Gate scope is operational syslog only; claim_allowed=false; publication_effect=NONE.
