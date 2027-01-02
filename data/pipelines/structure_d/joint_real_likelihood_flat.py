@@ -196,6 +196,7 @@ def run_joint_likelihood_flat(output_stem: str = DEFAULT_OUTPUT_STEM) -> dict:
             "tol": tol,
             "maxiter": default_maxiter,
             "models": list(MODEL_ORDER),
+            "per_model": {model: fitted[model][1].get("optimizer_diagnostics") for model in MODEL_ORDER},
         },
         "datasets": {
             "Hz": str(legacy.HZ_PATH.relative_to(legacy.BASE_DIR)),
@@ -213,6 +214,7 @@ def run_joint_likelihood_flat(output_stem: str = DEFAULT_OUTPUT_STEM) -> dict:
         "model_selection_claim_allowed": False,
         "rows": legacy._json_safe(rows),
         "model_deltas_vs_lcdm": legacy._json_safe(model_deltas),
+        "diagnostic_rankings": {metric: [row["model"] for row in sorted(rows, key=lambda row: row[metric])] for metric in ("chi2", "AICc", "BIC")},
         "invariants": [
             "SOURCE != ARTEFACT != EXECUTION != EVIDENCE != CLAIM",
             "TOKEN_VAZIO != 0",
