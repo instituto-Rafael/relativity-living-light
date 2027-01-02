@@ -79,4 +79,4 @@ def test_reported_n_matches_cmb_terms_used_by_likelihood(
         expected_mode = "full_3x3_R_la_Ob_h2" if cmb_count == 3 else "diagonal_R_la_only"
         assert payload["cmb_covariance_policy"]["mode"] == expected_mode
         assert payload["covariance_claim_gates"]["cmb_mode"] == expected_mode
-        assert payload["covariance_claim_gates"]["cmb_claim_allowed"] is (cmb_count == 3)
+        assert payload["covariance_claim_gates"]["cmb_claim_allowed"] is False

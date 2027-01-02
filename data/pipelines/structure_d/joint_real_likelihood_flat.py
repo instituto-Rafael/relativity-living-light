@@ -109,7 +109,15 @@ def fit_model(model: str, inputs: dict, seed: int, maxiter: int, tol: float) -> 
         polish=True,
     )
     vector = np.asarray(result.x, dtype=float)
-    return vector, evaluate_components(model, vector, inputs)
+    components = evaluate_components(model, vector, inputs)
+    components["optimizer_diagnostics"] = {
+        "success": bool(result.success),
+        "message": str(result.message),
+        "nit": int(result.nit),
+        "nfev": int(result.nfev),
+        "seed": int(seed),
+    }
+    return vector, components
 
 
 def _model_row(
@@ -191,6 +199,7 @@ def run_joint_likelihood_flat(output_stem: str = DEFAULT_OUTPUT_STEM) -> dict:
             "tol": tol,
             "maxiter": default_maxiter,
             "models": list(MODEL_ORDER),
+            "per_model": {model: fitted[model][1].get("optimizer_diagnostics") for model in MODEL_ORDER},
         },
         "datasets": {
             "Hz": str(legacy.HZ_PATH.relative_to(legacy.BASE_DIR)),
@@ -208,6 +217,7 @@ def run_joint_likelihood_flat(output_stem: str = DEFAULT_OUTPUT_STEM) -> dict:
         "model_selection_claim_allowed": False,
         "rows": legacy._json_safe(rows),
         "model_deltas_vs_lcdm": legacy._json_safe(model_deltas),
+        "diagnostic_rankings": {metric: [row["model"] for row in sorted(rows, key=lambda row: row[metric])] for metric in ("chi2", "AICc", "BIC")},
         "invariants": [
             "SOURCE != ARTEFACT != EXECUTION != EVIDENCE != CLAIM",
             "TOKEN_VAZIO != 0",

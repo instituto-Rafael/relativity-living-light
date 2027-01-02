@@ -356,6 +356,25 @@ def fsigma8_prediction(z: np.ndarray, e2_fn: Callable, params: tuple[float, ...]
     return float(sigma8) * omega_m_z_from_e2(np.asarray(z, dtype=float), e2_fn, params) ** 0.55
 
 
+def sound_horizon_star_mpc(e2_fn: Callable, params: tuple[float, ...], ob_h2: float, z_star: float) -> float:
+    """Background sound horizon at photon decoupling; not a Boltzmann benchmark."""
+    h0 = float(params[0])
+    if not np.all(np.isfinite([h0, ob_h2, z_star])) or h0 <= 0 or ob_h2 <= 0 or z_star <= 0:
+        raise ValueError("invalid sound horizon parameters")
+    # Photon physical density for T_CMB approximately 2.7255 K.
+    baryon_loading = 3.0 * ob_h2 / (4.0 * 2.469e-5)
+    def integrand(a: float) -> float:
+        e2 = float(e2_fn(1.0 / a - 1.0, *params))
+        if not np.isfinite(e2) or e2 <= 0:
+            raise ValueError("nonpositive or nonfinite early expansion")
+        return 1.0 / (a * a * np.sqrt(e2 * (1.0 + baryon_loading * a)))
+    integral, _ = quad(integrand, 0.0, 1.0 / (1.0 + z_star), epsabs=1e-9, epsrel=1e-7)
+    value = C_KMS * integral / (np.sqrt(3.0) * h0)
+    if not np.isfinite(value) or value <= 0:
+        raise ValueError("invalid sound horizon integral")
+    return float(value)
+
+
 def cmb_shift_prediction(e2_fn: Callable, params: tuple[float, ...], ob_h2: float, z_cmb: float, cache: dict | None = None) -> np.ndarray:
     """Predicted Planck-style compressed CMB distance priors [R, l_A, Ob_h2].
 
@@ -365,7 +384,7 @@ def cmb_shift_prediction(e2_fn: Callable, params: tuple[float, ...], ob_h2: floa
 
     dc = comoving_distance_mpc(z_cmb, e2_fn, params, cache=cache)
     r_shift = np.sqrt(float(params[1])) * float(params[0]) * dc / C_KMS
-    acoustic_scale = np.pi * dc / rd_drag_mpc(params[0], params[1], ob_h2)
+    acoustic_scale = np.pi * dc / sound_horizon_star_mpc(e2_fn, params, ob_h2, z_cmb)
     return np.array([r_shift, acoustic_scale, float(ob_h2)], dtype=float)
 
 
@@ -752,7 +771,7 @@ def run_joint_likelihood(output_stem: str = "joint_real_likelihood") -> dict:
         "covariance_claim_gates": {
             "desi_bao_claim_allowed": inputs["desi_covariance_info"].get("claim_allowed", False),
             "desi_bao_mode": inputs["desi_covariance_info"].get("mode", "unknown"),
-            "cmb_claim_allowed": cmb_count == 3,
+            "cmb_claim_allowed": False,
             "cmb_mode": "full_3x3_R_la_Ob_h2" if cmb_count == 3 else "diagonal_R_la_only",
             "growth_claim_allowed": bool(growth_benchmark.get("claim_allowed", False)),
             "growth_status": growth_benchmark.get("status", "unknown"),
