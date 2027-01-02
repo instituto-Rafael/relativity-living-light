@@ -565,3 +565,7 @@ X — FECHAMENTO FORMAL
 
 ---
 
+
+## Livro Vivo — Transformações Seguras
+
+Capítulo 40: [Parábolas para Transformações Seguras](./40_livro_vivo_parabolas_transformacoes.md). Este capítulo é orientação filosófico-operacional, não claim científico.
