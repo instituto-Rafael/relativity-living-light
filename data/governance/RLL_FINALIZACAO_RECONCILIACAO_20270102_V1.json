@@ -1,0 +1,145 @@
+{
+  "schema": "rll.finalizacao_reconciliacao.v1",
+  "state": "OBSERVED_CURRENT_PARTIAL",
+  "claim_allowed": false,
+  "publication_effect": "NONE",
+  "observed_on": "2027-01-02",
+  "repository": "instituto-Rafael/relativity-living-light",
+  "baseline": {
+    "branch": "rll/lab",
+    "sha": "8bc07e2d4f6b7a931845eb99d8e306a696ae6966",
+    "main_sha": "99ecccfe2e10c12e4caab635fddbe0df1639ae35",
+    "merge_base": "c5d1f5b4ef249f7b59043ae1325b4d7a0d6637a1",
+    "compare_status": "diverged",
+    "lab_ahead_by": 1242,
+    "lab_behind_by": 1401,
+    "semantic_dependency": "TOKEN_VAZIO_MAIN_LAB_SEMANTIC_DEPENDENCY_GRAPH",
+    "external_protection": "TOKEN_VAZIO_EXTERNAL_PROTECTION_ENFORCEMENT"
+  },
+  "open_prs": [
+    {
+      "number": 1346,
+      "title": "fix(structure-d): fail closed on unconverged flat fits",
+      "head": "a1a8acf36e1021e419cf46f2b457949b3ef8d5e7",
+      "base": "rll/lab@8bc07e2d4f6b7a931845eb99d8e306a696ae6966",
+      "state": "OPEN",
+      "draft": false,
+      "merge_state": "clean",
+      "classification": "P1_READY_FOR_REVIEW",
+      "evidence_state": "PASS_SCOPED",
+      "checks": {"success": 16, "skipped": 1, "failure": 0, "pending": 0},
+      "next": "human_review_then_fresh_exact_head_gate",
+      "url": "https://github.com/instituto-Rafael/relativity-living-light/pull/1346"
+    },
+    {
+      "number": 1348,
+      "title": "feat(governance): rascunho e syslog append-only de tentativas",
+      "head": "1b9d51c43ec4c83bc9f9bb9d6fffec94ae438a71",
+      "base": "rll/lab@8bc07e2d4f6b7a931845eb99d8e306a696ae6966",
+      "state": "OPEN",
+      "draft": true,
+      "merge_state": "clean",
+      "classification": "P1_READY_FOR_REVIEW",
+      "evidence_state": "PASS_SCOPED",
+      "checks": {"success": 22, "skipped": 3, "failure": 0, "pending": 0},
+      "next": "scope_review_then_mark_ready_and_revalidate",
+      "url": "https://github.com/instituto-Rafael/relativity-living-light/pull/1348"
+    },
+    {
+      "number": 1349,
+      "title": "docs(book): livro vivo para transformações seguras",
+      "head": "f9863eb41bab0b1b439f468c82f40e3c006f646b",
+      "base": "rll/lab@8bc07e2d4f6b7a931845eb99d8e306a696ae6966",
+      "state": "OPEN",
+      "draft": true,
+      "merge_state": "blocked_or_clean_observed",
+      "classification": "P2_PENDING_TEST",
+      "evidence_state": "IMPLEMENTED_UNTESTED",
+      "checks": {"success": 10, "skipped": 1, "failure": 0, "pending": 1},
+      "next": "wait_test_then_scope_review",
+      "url": "https://github.com/instituto-Rafael/relativity-living-light/pull/1349"
+    },
+    {
+      "number": 1341,
+      "title": "chore(actions): bump actions/setup-python from 7.0.0 to 7.1.0",
+      "head": "46ba42ef248667926fa6f4d11c86241366e0682c",
+      "base": "rll/lab@9ea1275d71e951487a37b33c78a38b20b2a3770b",
+      "current_compare": {"status": "diverged", "ahead_by": 1, "behind_by": 18, "merge_base": "9ea1275d71e951487a37b33c78a38b20b2a3770b"},
+      "state": "OPEN",
+      "draft": false,
+      "merge_state": "behind",
+      "classification": "P0_BLOCKED_STALE",
+      "evidence_state": "BLOCKED",
+      "checks": {"success": 20, "skipped": 4, "failure": 0, "pending": 0, "fresh_for_current_base": false},
+      "next": "dependabot_refresh_or_rebase_then_fresh_checks",
+      "url": "https://github.com/instituto-Rafael/relativity-living-light/pull/1341"
+    }
+  ],
+  "realized": [
+    "exact_lab_head_observed",
+    "open_pr_inventory_and_classification",
+    "main_lab_divergence_measured_without_bulk_merge",
+    "existing_governance_routes_reused",
+    "pr1346_scoped_checks_success",
+    "pr1348_scoped_checks_success"
+  ],
+  "pending": [
+    "human_review_1346_1348_1349",
+    "fresh_checks_after_each_integration",
+    "pr1349_pending_test",
+    "pr1341_refresh",
+    "bounded_main_lab_semantic_reconciliation",
+    "fresh_historical_census",
+    "scientific_identity_covariance_reproduction_and_device_gates"
+  ],
+  "urgency": [
+    {"priority": "P0", "item": "do_not_merge_stale_pr1341_or_bulk_merge_main_lab"},
+    {"priority": "P1", "item": "review_and_revalidate_pr1346_then_pr1348"},
+    {"priority": "P2", "item": "finish_pr1349_after_test_and_refresh_historical_census"}
+  ],
+  "typed_unknowns": [
+    "TOKEN_VAZIO_EXTERNAL_PROTECTION_ENFORCEMENT",
+    "TOKEN_VAZIO_MAIN_LAB_SEMANTIC_DEPENDENCY_GRAPH",
+    "TOKEN_VAZIO_HISTORICAL_CENSUS_FRESHNESS",
+    "TOKEN_VAZIO_PR1341_REFRESHED_HEAD",
+    "TOKEN_VAZIO_REVIEW_AUTHORIZATION",
+    "TOKEN_VAZIO_SCIENTIFIC_DATA_COVARIANCE",
+    "TOKEN_VAZIO_DEVICE_EXECUTION",
+    "TOKEN_VAZIO_INDEPENDENT_REPLICATION"
+  ],
+  "route": [
+    {"stage": 0, "action": "freeze_exact_lab_head_and_predecessor"},
+    {"stage": 1, "action": "review_1346_revalidate_then_integrate_only_with_authorization"},
+    {"stage": 2, "action": "review_1348_revalidate_then_integrate_only_with_authorization"},
+    {"stage": 3, "action": "complete_1349_test_and_scope_review"},
+    {"stage": 4, "action": "refresh_1341_and_run_fresh_checks"},
+    {"stage": 5, "action": "reconcile_main_lab_by_bounded_semantic_batches"},
+    {"stage": 6, "action": "run_scientific_closure_gates_separately"},
+    {"stage": 7, "action": "readback_receipts_and_emit_final_current_state"}
+  ],
+  "acceptance": [
+    "every_open_pr_has_classification_and_next_gate",
+    "no_stale_pr_promoted",
+    "fresh_checks_at_each_new_base",
+    "append_only_reconstructible_history",
+    "receipt_has_predecessor_sha_evidence_and_rollback",
+    "typed_unknowns_preserved",
+    "no_global_claim_from_this_report"
+  ],
+  "provenance": {
+    "source": "GitHub connector observations in this execution",
+    "repository_url": "https://github.com/instituto-Rafael/relativity-living-light",
+    "internal_predecessors": [
+      "AGENTS.md",
+      "001_PONTEIRO/RLL_STATE_RECONCILIATION_V1_CURRENT.md",
+      "docs/governance/RLL_MAIN_LAB_RECONCILIATION_PLAN_V1.md"
+    ],
+    "source_artifact_execution_evidence_claim_separation": true,
+    "receipt_type": "reconciliation_report_not_merge_receipt"
+  },
+  "r3": {
+    "F_ok": "baseline_pr_inventory_checks_and_route_recorded",
+    "F_gap": "review_authorization_protection_semantic_dag_stale_refresh_scientific_gates",
+    "F_next": "1346_then_1348_then_1349_then_1341_refresh_then_bounded_main_lab_then_science_closure"
+  }
+}
