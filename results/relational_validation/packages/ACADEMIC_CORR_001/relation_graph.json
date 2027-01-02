@@ -15,7 +15,13 @@
     {"id": "CHAOS_SYNCHRONIZATION", "kind": "metric_candidate"},
     {"id": "FORMAL_PROOF", "kind": "proof_obligation_anchor"},
     {"id": "BASE_ZERO_BASE_ONE", "kind": "notation_semantics_seed"},
-    {"id": "NEGATIVE_LEDGER", "kind": "contradiction_check_required"}
+    {"id": "NEGATIVE_LEDGER", "kind": "contradiction_check_required"},
+    {"id": "COMMUNICATION_CAUSAL_CONTROL", "kind": "external_literature_anchor"},
+    {"id": "MULTILAYER_NETWORKS", "kind": "external_literature_anchor"},
+    {"id": "SEQUENTIAL_UNCERTAINTY", "kind": "external_literature_anchor"},
+    {"id": "DESI_SN_CROSSING", "kind": "external_literature_anchor"},
+    {"id": "DESI_SN_CALIBRATION_FREE", "kind": "external_literature_anchor"},
+    {"id": "DISTANCE_SVD", "kind": "external_literature_anchor"}
   ],
   "edges": [
     {"from": "DESI_DR2", "to": "RLL", "edge_type": "adversarial_context"},
@@ -25,7 +31,13 @@
     {"from": "CHAOS_SYNCHRONIZATION", "to": "RAFAELIA", "edge_type": "metric_candidate"},
     {"from": "FORMAL_PROOF", "to": "RAFAELIA", "edge_type": "proof_path_required"},
     {"from": "BASE_ZERO_BASE_ONE", "to": "FORMAL_PROOF", "edge_type": "notation_semantics"},
-    {"from": "NEGATIVE_LEDGER", "to": "RLL", "edge_type": "promotion_guard"}
+    {"from": "NEGATIVE_LEDGER", "to": "RLL", "edge_type": "promotion_guard"},
+    {"from": "COMMUNICATION_CAUSAL_CONTROL", "to": "RAFAELIA", "edge_type": "methodological_counterexample"},
+    {"from": "MULTILAYER_NETWORKS", "to": "ADAPTIVE_NETWORKS", "edge_type": "formalization_template"},
+    {"from": "SEQUENTIAL_UNCERTAINTY", "to": "NEGATIVE_LEDGER", "edge_type": "methodological_context"},
+    {"from": "DESI_SN_CROSSING", "to": "DESI_DR2", "edge_type": "adversarial_context"},
+    {"from": "DESI_SN_CALIBRATION_FREE", "to": "DESI_DR2", "edge_type": "adversarial_context"},
+    {"from": "DISTANCE_SVD", "to": "DESI_DR2", "edge_type": "identifiability_context"}
   ],
   "next_gate": "Create validator and one tested axis package with metrics, baseline, uncertainty and contradiction check."
 }

@@ -80,3 +80,21 @@ def test_dispatch_choices_inputs_and_actions_are_bounded():
     assert academic["jobs"]["validate-and-preview"]["timeout-minutes"] == 15
     actions = [step["uses"] for step in academic["jobs"]["validate-and-preview"]["steps"] if "uses" in step]
     assert all(len(action.rsplit("@", 1)[-1]) == 40 for action in actions)
+
+
+def test_research_preview_checkout_and_codeql_pin_contract():
+    academic=yaml.safe_load(ACADEMIC_WORKFLOW.read_text(encoding="utf-8"))
+    steps=academic["jobs"]["validate-and-preview"]["steps"]
+    checkout=next(s for s in steps if s.get("name")=="Checkout")
+    assert checkout["with"]["persist-credentials"] is False
+    refs=[]
+    for name in ("github-platform-assurance.yml","github-platform-assurance-v2.yml"):
+        doc=yaml.safe_load((ROOT/".github/workflows"/name).read_text(encoding="utf-8"))
+        actions=[s["uses"] for job in doc["jobs"].values() for s in job.get("steps",[])
+                 if s.get("uses","").startswith("github/codeql-action/")]
+        init=[a.split("@")[-1] for a in actions if "/init@" in a]
+        analyze=[a.split("@")[-1] for a in actions if "/analyze@" in a]
+        assert len(init)==len(analyze)==1 and init==analyze
+        assert len(init[0])==40 and all(c in "0123456789abcdef" for c in init[0])
+        refs.extend(init)
+    assert len(set(refs))==1

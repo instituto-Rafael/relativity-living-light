@@ -1,0 +1,123 @@
+{
+  "schema": "rll.cmb_observation_count_receipt.v1",
+  "event_id": "MU-RLL-CMB-OBSERVABLE-COUNT-20270101-S2",
+  "created_utc": "2027-01-01T19:41:31.809Z",
+  "state": "TESTED_LOCAL_SCOPED",
+  "claim_allowed": false,
+  "merge_allowed": false,
+  "publication_ready": false,
+  "predecessor": {
+    "event_id": "RLL-READONLY-AUDIT-20270101-S1",
+    "kind": "user_supplied_receipt_bytes",
+    "sha256": "393b10465247c7d097e6d61c6029ba1bb0ad16e717bf043d34be86e9fd24034a",
+    "container_sha256": "32a7c1d2d1ae2a31e3c7f373469d42e39c880141436363ea1e3ad13af81c7dfb",
+    "operator_identity_independently_authenticated": false
+  },
+  "source": {
+    "repository": "instituto-Rafael/relativity-living-light",
+    "base_branch": "rll/lab",
+    "base_sha": "dd29340543f76ca086a0e5b28273a6f09398fcf9",
+    "base_tree": "9208622941cec4566ce60fc6c4476ef289d997f4",
+    "work_branch": "work/rll-cmb-observable-count-20270101",
+    "derives_from": "fcf4b5c1cd0bfa1b18e0ae2cac6e9f2defe7065b",
+    "relation": "DERIVES_FROM",
+    "main_sha_observed": "99ecccfe2e10c12e4caab635fddbe0df1639ae35",
+    "integration_sha_observed": "7717db624db2cbe894f4f052c846b9906a00990a",
+    "release_sha_observed": "4d45378ef6a76bfffbfcf1f57255142ff1ad4f77"
+  },
+  "file_sha256": {
+    "data/pipelines/structure_d/joint_real_likelihood.py": {
+      "before": "071de6bec99f11fd872ee07f97e97eedded21f8750738af55ac6656c4e0e69bc",
+      "after": "85d9ff529380d2ecae1d2c06a79cc4ed9080707be6ee758a34030206b8023e44"
+    },
+    "data/pipelines/structure_d/joint_real_likelihood_flat.py": {
+      "before": "f0c5bd7f03eb76a4ad94d128f6c910878473ef573a2b451ae4db1d40adb5cf47",
+      "after": "d75efb222f3a5668a81876d60879fa337ba78456662f5433afb7af82870467eb"
+    },
+    "tests/test_joint_cmb_observation_count.py": {
+      "before": null,
+      "after": "5723a9c37b0230e4ef613c4147ebe6e4d5d14621f3ac4b0ac5a76d8c92388867"
+    }
+  },
+  "execution": {
+    "initial_fixture_attempt": {
+      "passed": 26,
+      "setup_failures": 10,
+      "cause": "missing _run_evidence_scan name; fixture isolation subsequently made explicit",
+      "junit_sha256": "4125f47cc281ca6729a036e0548b8a3f0acbadc7bd0d04aaf67050667766cd91"
+    },
+    "stable_before": {
+      "passed": 32,
+      "failed": 4,
+      "junit_sha256": "4256e8a59030fccb0b46cf0e477de5c073c975d830ba1bcbfbe0b995ae2abcd3"
+    },
+    "same_after": {
+      "passed": 36,
+      "failed": 0,
+      "junit_sha256": "0e197a6e111d604562fa07551c346d3af80022997f1e5224691c99bc98dc315d"
+    },
+    "broader_regression": {
+      "passed": 155,
+      "failed": 0,
+      "test_files": 18,
+      "junit_sha256": "1e4c1f9cbc10a1e3671bae8d860f1cd9d1d0c6862a75559de8f4c9e55ddad6d7"
+    },
+    "optimizer": "SYNTHETIC_TEST_STUB_NOT_A_FIT",
+    "scanner": "IN_MEMORY_TEST_STUB_NOT_VALIDATED",
+    "outputs": "IN_MEMORY_ONLY",
+    "ci": "NOT_OBSERVED_AT_RECEIPT_CREATION",
+    "physical_device": "NOT_RUN"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "pytest": "9.2.0"
+  },
+  "counting_result": {
+    "non_cmb_dimensions": [28, 13, 16],
+    "full_covariance_N_before": 59,
+    "full_covariance_N_after": 60,
+    "diagonal_fallback_N": 59,
+    "likelihood_formula_changed": false
+  },
+  "historical_artifact": {
+    "path": "results/structure_d/joint_real_likelihood.json",
+    "sha256_before_and_after": "9ebb44cc5f9f7f6be6b9d149b03e3cdb2f7a44cac60c57881b9c5e657b4107ec",
+    "mutated": false,
+    "regenerated": false
+  },
+  "conflict_replay": {
+    "command": "git merge-tree -z --write-tree origin/main <target>",
+    "targets": ["origin/rll/lab", "origin/rll/integration", "origin/rll/release"],
+    "exit_codes": [1, 1, 1],
+    "conflict_paths_each": 67,
+    "add_add_each": 43,
+    "modify_modify_each": 24,
+    "all_path_sets_equal_supplied_csv": true,
+    "lab_stage_blob_mismatches": 0,
+    "csv_sha256": "a39429022d225834b10a2e556ca8e8f8c86d1cae1723cdb8182c0c304344082c"
+  },
+  "science_preflight": {
+    "state": "FALSIFIER_CANDIDATES_NOT_RECOMPUTED_FIT",
+    "retained_flags": 6,
+    "sha256": "ac7dab3585db8d209eb8d13274d54fe150514c39516f815df63e258b601b20ea"
+  },
+  "license_review": {
+    "state": "METADATA_CONTRADICTION_PRESERVED",
+    "license_files_changed": false,
+    "third_party_implementation_imported": false,
+    "owner_license_selection": "NOT_PERFORMED"
+  },
+  "gaps": [
+    "required remote checks on final commit",
+    "explicit human approval of final commit before merge",
+    "legacy runner references undefined _run_evidence_scan",
+    "six scientific preflight flags remain open",
+    "branch-lineage reconciliation remains separate",
+    "repository-wide license reconciliation remains separate"
+  ],
+  "rollback": "Leave draft unmerged; after any authorized merge use reviewed successor/revert and preserve receipts.",
+  "self_hash_policy": "SHA-256 is external in PR handoff and routing pointer; never embed a self-referential digest."
+}

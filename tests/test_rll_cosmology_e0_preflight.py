@@ -51,10 +51,12 @@ def test_growth_proxy_is_explicitly_claim_blocked() -> None:
     assert growth["pass"] is False
 
 
-def test_cmb_acoustic_scale_rd_substitution_is_claim_blocked() -> None:
+def test_cmb_corrected_binding_remains_claim_blocked() -> None:
     cmb = e0.build_report()["checks"]["cmb_acoustic_scale"]
 
-    assert cmb["acoustic_scale_uses_rd_drag"] is True
+    assert cmb["acoustic_scale_uses_rd_drag"] is False
+    assert cmb["background_binding_detected"] is True
+    assert cmb["independent_benchmark_validated"] is False
     assert cmb["requires_rs_at_recombination"] is True
     assert cmb["pass"] is False
 

@@ -109,7 +109,12 @@ def fit_model(model: str, inputs: dict, seed: int, maxiter: int, tol: float) -> 
         polish=True,
     )
     vector = np.asarray(result.x, dtype=float)
-    return vector, evaluate_components(model, vector, inputs)
+    components = evaluate_components(model, vector, inputs)
+    if not result.success or not np.isfinite(components["total"]):
+        raise RuntimeError(
+            f"{model}: optimizer did not converge to a finite objective: {result.message}"
+        )
+    return vector, components
 
 
 def _model_row(
@@ -151,7 +156,7 @@ def run_joint_likelihood_flat(output_stem: str = DEFAULT_OUTPUT_STEM) -> dict:
 
     registry = inputs["parameter_registry"]
     commit_sha = legacy._git_sha()
-    n_obs = int(len(inputs["hz"]) + len(inputs["desi"]) + len(inputs["fs8"]) + 2)
+    n_obs = int(len(inputs["hz"]) + len(inputs["desi"]) + len(inputs["fs8"]) + legacy._cmb_observation_count(inputs["cmb"]))
     rows = [
         _model_row(model, fitted[model][0], fitted[model][1], n_obs, registry, commit_sha)
         for model in MODEL_ORDER
@@ -191,6 +196,7 @@ def run_joint_likelihood_flat(output_stem: str = DEFAULT_OUTPUT_STEM) -> dict:
             "tol": tol,
             "maxiter": default_maxiter,
             "models": list(MODEL_ORDER),
+            "per_model": {model: fitted[model][1].get("optimizer_diagnostics") for model in MODEL_ORDER},
         },
         "datasets": {
             "Hz": str(legacy.HZ_PATH.relative_to(legacy.BASE_DIR)),
@@ -208,6 +214,7 @@ def run_joint_likelihood_flat(output_stem: str = DEFAULT_OUTPUT_STEM) -> dict:
         "model_selection_claim_allowed": False,
         "rows": legacy._json_safe(rows),
         "model_deltas_vs_lcdm": legacy._json_safe(model_deltas),
+        "diagnostic_rankings": {metric: [row["model"] for row in sorted(rows, key=lambda row: row[metric])] for metric in ("chi2", "AICc", "BIC")},
         "invariants": [
             "SOURCE != ARTEFACT != EXECUTION != EVIDENCE != CLAIM",
             "TOKEN_VAZIO != 0",
