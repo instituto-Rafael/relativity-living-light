@@ -1,0 +1,46 @@
+{
+  "schema": "rll.reconciliation_receipt.v1",
+  "receipt_id": "RLL-FINALIZACAO-RECONCILIACAO-20270102-S1",
+  "status": "PR_DRAFT_PENDING_CI",
+  "claim_allowed": false,
+  "repository": "instituto-Rafael/relativity-living-light",
+  "branch": "work/rll-finalizacao-reconciliacao-20270102",
+  "predecessor": "rll/lab@8bc07e2d4f6b7a931845eb99d8e306a696ae6966",
+  "branch_head_before_receipt": "71c7ce8fe328429550efc106a51d51eaa91d9f00",
+  "action": "created_append_only_reconciliation_report_pointer_and_machine_record",
+  "artifacts": [
+    "docs/governance/RLL_FINALIZACAO_RECONCILIACAO_20270102_V1.md",
+    "data/governance/RLL_FINALIZACAO_RECONCILIACAO_20270102_V1.json",
+    "001_PONTEIRO/RLL_FINALIZACAO_RECONCILIACAO_CURRENT.md"
+  ],
+  "readback": {
+    "performed": true,
+    "authority": "GitHub contents API on the named branch",
+    "baseline_present": true,
+    "claim_boundary_present": true,
+    "json_validated_local": true
+  },
+  "checks_at_observation": {
+    "completed_success": 11,
+    "in_progress": ["Python tests"],
+    "failure": 0,
+    "interpretation": "CI_SUCCESS_SCOPED_PENDING_FINAL_GATE"
+  },
+  "rollback": {
+    "method": "do_not_merge_or_promote_pr_1350; preserve predecessor and close draft if review rejects",
+    "destructive_action": false
+  },
+  "provenance": {
+    "source": "GitHub connector observations in this execution",
+    "pr": "https://github.com/instituto-Rafael/relativity-living-light/pull/1350",
+    "source_artifact_execution_evidence_claim_separation": true
+  },
+  "typed_unknowns": [
+    "TOKEN_VAZIO_REVIEW_AUTHORIZATION",
+    "TOKEN_VAZIO_EXTERNAL_PROTECTION_ENFORCEMENT",
+    "TOKEN_VAZIO_MAIN_LAB_SEMANTIC_DEPENDENCY_GRAPH",
+    "TOKEN_VAZIO_SCIENTIFIC_DATA_COVARIANCE",
+    "TOKEN_VAZIO_DEVICE_EXECUTION"
+  ],
+  "next": "await_final_ci_then_human_review; do_not_merge_automatically"
+}
