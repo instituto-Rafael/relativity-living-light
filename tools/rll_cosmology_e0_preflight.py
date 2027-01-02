@@ -121,7 +121,9 @@ def _cmb_check() -> dict[str, Any]:
         "function": "joint_real_likelihood.cmb_shift_prediction",
         "acoustic_scale_uses_rd_drag": uses_rd_for_acoustic_scale,
         "requires_rs_at_recombination": True,
-        "pass": not uses_rd_for_acoustic_scale,
+        "pass": False,
+        "background_binding_detected": "sound_horizon_star_mpc" in source,
+        "independent_benchmark_validated": False,
         "reason": (
             "l_A currently substitutes the drag horizon r_d for the recombination sound horizon r_s(z*); compressed-CMB model-selection claims remain blocked."
             if uses_rd_for_acoustic_scale
