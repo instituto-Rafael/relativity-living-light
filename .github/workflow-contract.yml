@@ -1,8 +1,8 @@
 schema: rll.workflow_contract.v1
-updated_at: "2026-08-30"
+updated_at: "2027-01-02"
 
 inventory:
-  active_workflows: 135
+  active_workflows: 136
   inclusion: ".github/workflows/*.{yml,yaml}"
   exclusion:
     - ".github/To_add/**"
@@ -289,3 +289,7 @@ documentation:
       - "sem certificação"
       - "auditoria absoluta"
       - "claim_allowed=true"
+
+# Surgical successor (2027-01-02):
+# added only the validated append-only syslog gate; inventory 135 -> 136.
+# PR sources: #1346, #1351, #1352; claim_allowed=false; publication_effect=NONE.
