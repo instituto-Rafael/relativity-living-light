@@ -1,0 +1,406 @@
+{
+  "version": "1.0.0",
+  "base": "99ecccfe2e10c12e4caab635fddbe0df1639ae35",
+  "claim_allowed": false,
+  "antecedents": [
+    "Rafafinsnce.md",
+    "MathRaf.md",
+    "docs/legacy/root/concepts/docs_toroidal_knowledge.md"
+  ],
+  "coordinates": [
+    "u",
+    "v",
+    "psi",
+    "chi",
+    "rho",
+    "delta",
+    "sigma"
+  ],
+  "hypotheses": [
+    {
+      "id": "H01",
+      "name": "ROI/ROIC",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H02",
+      "name": "Payback",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H03",
+      "name": "VPL/TIR",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H04",
+      "name": "WACC",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H05",
+      "name": "ROE/ROA",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H06",
+      "name": "CAPEX/OPEX/EBITDA",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H07",
+      "name": "FX USD BRL EUR GBP",
+      "source": "BCB",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H08",
+      "name": "Equities NASDAQ NYSE B3 LSE",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H09",
+      "name": "Crypto Binance",
+      "source": "BINANCE",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H10",
+      "name": "Commodities",
+      "source": "EIA",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H11",
+      "name": "Derivatives",
+      "source": "CFTC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H12",
+      "name": "Inflation/rates",
+      "source": "BCB",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H13",
+      "name": "Aircraft production/delivery",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H14",
+      "name": "Refinery inventory",
+      "source": "TCU",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H15",
+      "name": "Aerospace public contracts",
+      "source": "USASPENDING",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H16",
+      "name": "CAD mass/yield",
+      "source": "PUBLIC_SPEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H17",
+      "name": "Recall aggregate disposition",
+      "source": "NHTSA",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H18",
+      "name": "Bullwhip",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H19",
+      "name": "AUM reconciliation",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H20",
+      "name": "Holdings/subsidiaries",
+      "source": "GLEIF",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H21",
+      "name": "M&A/goodwill",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H22",
+      "name": "Custody/title",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H23",
+      "name": "Inventory/amortization",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H24",
+      "name": "Insurance/hedge",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H25",
+      "name": "Brazil tax/IRPF public law",
+      "source": "RFB",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H26",
+      "name": "International tax",
+      "source": "OECD",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H27",
+      "name": "Public procurement",
+      "source": "PNCP",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H28",
+      "name": "Related parties",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H29",
+      "name": "Judicial/regulatory decisions",
+      "source": "TCU",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H30",
+      "name": "Independent audit",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H31",
+      "name": "Toroidal stability",
+      "source": "RLL",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H32",
+      "name": "Graph nullspace",
+      "source": "RLL",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H33",
+      "name": "Statistical anomalies",
+      "source": "RLL",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H34",
+      "name": "Fibonacci null models",
+      "source": "RLL",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H35",
+      "name": "Semantic provenance",
+      "source": "RLL",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H36",
+      "name": "Cognitive feedback",
+      "source": "RLL",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H37",
+      "name": "Historical orbital/environmental aggregate research",
+      "source": "NASA",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H38",
+      "name": "Launch reliability public aggregate",
+      "source": "FAA",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H39",
+      "name": "Monetary metals/coin issuance",
+      "source": "BCB",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H40",
+      "name": "Intraday event studies",
+      "source": "LICENSED_MARKET",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H41",
+      "name": "Corporate capacity/training",
+      "source": "SEC",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    },
+    {
+      "id": "H42",
+      "name": "Ownership counts verification",
+      "source": "GLEIF",
+      "state": "FORMALIZED_PENDING_EMPIRICAL_TEST",
+      "null_hypothesis": "No incremental explanatory or predictive value beyond domain baseline, where applicable; accounting identities require reconciliation instead.",
+      "falsifier": "Independent source mismatch, invalid units or timing, or failure against preregistered domain baseline.",
+      "claim_allowed": false
+    }
+  ],
+  "rules": [
+    "Preserve prior positive and negative evidence; never turn pending integration into unknown.",
+    "No private tax records, operational targeting, or allegations from anomaly scores.",
+    "No synthetic data promoted as real.",
+    "No cosmological core changes.",
+    "No automatic merge or license changes."
+  ]
+}
